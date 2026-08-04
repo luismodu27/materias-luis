@@ -47,7 +47,7 @@ completa de calificación.
 
 1. 🔴 **Meter rpm en $P=\tau\omega$.** La fórmula exige **rad/s**. Si tu resultado sale ~9.5
    veces más grande de lo esperado, es esto.
-2. 🔴 **Sumar magnitudes de fasores.** $100\angle0°+100\angle90°=141.4$, no 200.
+2. 🔴 **Sumar magnitudes de fasores.** $100\angle0^\circ+100\angle90^\circ=141.4$, no 200.
 3. 🔴 **Confundir valor pico con eficaz.** Todo dato de placa es **eficaz**.
 4. 🔴 **Restar 30° otra vez en $P=\sqrt3V_LI_L\cos\varphi$.** El $\sqrt3$ ya se comió el
    desfase línea-fase. El $\varphi$ es el **de la impedancia de fase**.
@@ -98,8 +98,8 @@ Marca mentalmente estos 8 puntos en cada problema:
 - [ ] **¿Las unidades son coherentes?** (rad/s, no rpm, en $P=\tau\omega$)
 - [ ] **¿El resultado es físicamente sensato?** Compara con la tabla de valores típicos del
       [formulario](07-formulario.md): $B<1.8$ T, $\eta$ entre 85 y 99 %, $s<0.05$, fp entre
-      0.7 y 0.95, $\delta<40°$…
-- [ ] **¿Cierra el balance de potencia?** $P_{ent}=P_{sal}+\sum P_{p\acute erdidas}$
+      0.7 y 0.95, $\delta<40^\circ$…
+- [ ] **¿Cierra el balance de potencia?** $P_{ent}=P_{sal}+\sum P_{\text{pérdidas}}$
 - [ ] **¿Cierra la conversión?** $E_AI_A=\tau\omega$ (CD) o $P_{AG}=\tau_{ind}\omega_s$ (inducción)
 - [ ] **¿Puse el "atrasado / adelantado"** en todo factor de potencia?
 - [ ] **¿Multipliqué por 3** donde el problema es trifásico?

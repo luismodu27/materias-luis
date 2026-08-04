@@ -45,7 +45,9 @@ Cada lado activo de la espira genera $e = Blv\sin\theta$, donde $\theta$ es el �
 la velocidad y el campo. Los dos lados están en posiciones opuestas, así que sus voltajes
 **se suman** al recorrer la espira:
 
-$$e_{total}(t)=2Blv\sin(\omega t)$$
+```math
+e_{total}(t)=2Blv\sin(\omega t)
+```
 
 **Es una senoide.** ⬅️ **Esta es la clave de toda la unidad:** *la máquina de CD genera CA
 internamente.* Siempre. Sin excepción.
@@ -56,7 +58,9 @@ Si en vez de girarla le metes corriente, cada lado siente $F=Bil$ en sentidos op
 (porque las corrientes van en direcciones opuestas). Dos fuerzas opuestas separadas por una
 distancia = **par**:
 
-$$\tau=2\,(Bil)\,r\sin\theta$$
+```math
+\tau=2\,(Bil)\,r\sin\theta
+```
 
 **Ambos efectos ocurren simultáneamente y en la misma espira** (recuerda §0.4.7).
 
@@ -74,7 +78,9 @@ un **anillo partido** en dos mitades aisladas (las **delgas**), sobre el que roz
 por invertirse (cuando pasa por cero), las escobillas **cambian de delga**. El resultado:
 la escobilla positiva siempre toca el lado de la espira que en ese momento es positivo.
 
-$$\text{CA en la espira} \xrightarrow{\text{conmutador}} \text{CD pulsante en las escobillas}$$
+```math
+\text{CA en la espira} \xrightarrow{\text{conmutador}} \text{CD pulsante en las escobillas}
+```
 
 ```
  Sin conmutador (CA):        Con conmutador (CD pulsante):
@@ -107,11 +113,15 @@ revés con conmutación electrónica.
 
 Sumando la contribución de **todos** los conductores del inducido (armadura):
 
-$$\boxed{E_A=K\,\phi\,\omega} \qquad\qquad \boxed{\tau_{ind}=K\,\phi\,I_A}$$
+```math
+\boxed{E_A=K\,\phi\,\omega} \qquad\qquad \boxed{\tau_{ind}=K\,\phi\,I_A}
+```
 
 con la **constante de máquina**:
 
-$$K=\frac{Z\,P}{2\pi\,a}$$
+```math
+K=\frac{Z\,P}{2\pi\,a}
+```
 
 | Símbolo | Nombre | Unidad |
 |---|---|---|
@@ -127,7 +137,9 @@ Versión con rpm, común en libros: $E_A=\dfrac{Z\,P\,\phi\,n}{60\,a}$
 
 ### 🔑 La verificación que debe salir siempre
 
-$$P_{conv}=E_AI_A=(K\phi\omega)I_A=(K\phi I_A)\omega=\tau_{ind}\,\omega$$
+```math
+P_{conv}=E_AI_A=(K\phi\omega)I_A=(K\phi I_A)\omega=\tau_{ind}\,\omega
+```
 
 **Potencia eléctrica convertida = potencia mecánica desarrollada.** Si en un problema estos
 dos números no coinciden, te equivocaste. **Úsalo como control de calidad en cada ejercicio.**
@@ -138,7 +150,9 @@ En la mayoría de los problemas $\phi$ es constante (motor shunt o de imán perm
 que $K\phi$ se maneja como **un solo número** con unidades de **V·s/rad** (o
 equivalentemente **N·m/A**).
 
-$$E_A=(K\phi)\,\omega \qquad \tau=(K\phi)\,I_A$$
+```math
+E_A=(K\phi)\,\omega \qquad \tau=(K\phi)\,I_A
+```
 
 🔧 En catálogos de motores de CD y BLDC verás esa constante con dos nombres:
 
@@ -158,10 +172,16 @@ de que $E_AI_A=\tau\omega$. Es el mismo número visto desde dos lados.
 ```
 
 **Como MOTOR** (la corriente entra, $E_A<V_T$):
-$$\boxed{V_T=E_A+I_AR_A}\quad\Longrightarrow\quad I_A=\frac{V_T-E_A}{R_A}$$
+
+```math
+\boxed{V_T=E_A+I_AR_A}\quad\Longrightarrow\quad I_A=\frac{V_T-E_A}{R_A}
+```
 
 **Como GENERADOR** (la corriente sale, $E_A>V_T$):
-$$\boxed{V_T=E_A-I_AR_A}$$
+
+```math
+\boxed{V_T=E_A-I_AR_A}
+```
 
 > 🔴 **Error clásico:** poner el signo al revés. **Regla mental:** en un motor, la máquina
 > "se opone" a la fuente ⇒ $E_A$ es **menor** que $V_T$. En un generador, la máquina
@@ -171,11 +191,25 @@ $$\boxed{V_T=E_A-I_AR_A}$$
 **Ejemplo 3.1** — Motor de CD de 250 V con $R_A=0.25\ \Omega$. A plena carga toma
 $I_A=40$ A y gira a 1200 rpm. Halla $K\phi$, el par y la potencia convertida.
 
-$$E_A=250-40(0.25)=240\ \text{V}$$
-$$\omega=\frac{2\pi(1200)}{60}=125.66\ \text{rad/s}$$
-$$K\phi=\frac{E_A}{\omega}=\frac{240}{125.66}=\mathbf{1.910\ \text{V·s/rad}}$$
-$$\tau_{ind}=K\phi\,I_A=1.910(40)=\mathbf{76.4\ \text{N·m}}$$
-$$P_{conv}=E_AI_A=240(40)=\mathbf{9600\ W}$$
+```math
+E_A=250-40(0.25)=240\ \text{V}
+```
+
+```math
+\omega=\frac{2\pi(1200)}{60}=125.66\ \text{rad/s}
+```
+
+```math
+K\phi=\frac{E_A}{\omega}=\frac{240}{125.66}=\mathbf{1.910\ \text{V·s/rad}}
+```
+
+```math
+\tau_{ind}=K\phi\,I_A=1.910(40)=\mathbf{76.4\ \text{N·m}}
+```
+
+```math
+P_{conv}=E_AI_A=240(40)=\mathbf{9600\ W}
+```
 
 Verificación: $\tau\omega=76.4(125.66)=9600$ W ✔
 
@@ -309,7 +343,9 @@ vestida de otra forma, porque $E_A\propto\phi$ y $\phi\propto B$, mientras que $
 
 **Si te dan la curva a $n_0$ y necesitas $E_A$ a otra velocidad $n$:**
 
-$$\boxed{\frac{E_A}{E_{A0}}=\frac{n}{n_0}}$$
+```math
+\boxed{\frac{E_A}{E_{A0}}=\frac{n}{n_0}}
+```
 
 Esto es de las cosas que más se preguntan. Sale directo de $E_A=K\phi\omega$ con $\phi$ fijo.
 
@@ -377,11 +413,15 @@ de un motor.**
 
 📐 **Derivación de la ecuación de velocidad** (hazla tú una vez y ya no se te olvida):
 
-$$V_T=E_A+I_AR_A=K\phi\,\omega+I_AR_A \quad\Longrightarrow\quad \omega=\frac{V_T-I_AR_A}{K\phi}$$
+```math
+V_T=E_A+I_AR_A=K\phi\,\omega+I_AR_A \quad\Longrightarrow\quad \omega=\frac{V_T-I_AR_A}{K\phi}
+```
 
 Y como $I_A=\dfrac{\tau_{ind}}{K\phi}$:
 
-$$\boxed{\omega=\frac{V_T}{K\phi}-\frac{R_A}{(K\phi)^2}\,\tau_{ind}}$$
+```math
+\boxed{\omega=\frac{V_T}{K\phi}-\frac{R_A}{(K\phi)^2}\,\tau_{ind}}
+```
 
 **¡Es una RECTA de pendiente negativa!**
 
@@ -402,7 +442,10 @@ décimas de ohm. Por eso:
 > pongas toda la carga nominal, la velocidad cae solo 3–5 %.
 
 **Regulación de velocidad:**
-$$\text{RV}_n=\frac{n_{vacío}-n_{pc}}{n_{pc}}\times100\ \%$$
+
+```math
+\text{RV}_n=\frac{n_{vacío}-n_{pc}}{n_{pc}}\times100\ \%
+```
 
 **Ejemplo 3.2** — Motor del Ejemplo 3.1 ($V_T=250$ V, $R_A=0.25\ \Omega$, $K\phi=1.910$).
 Construye la característica:
@@ -415,7 +458,9 @@ Construye la característica:
 | 40 (nominal) | 240.0 | **1200** | 76.4 |
 | 60 (sobrecarga) | 235.0 | 1175 | 114.6 |
 
-$$\text{RV}_n=\frac{1250-1200}{1200}=\mathbf{4.17\ \%}$$
+```math
+\text{RV}_n=\frac{1250-1200}{1200}=\mathbf{4.17\ \%}
+```
 
 **Duplicar el par (de 38 a 76 N·m) baja la velocidad solo 2 %.** Esa es la firma del shunt.
 
@@ -423,15 +468,21 @@ $$\text{RV}_n=\frac{1250-1200}{1200}=\mathbf{4.17\ \%}$$
 
 Aquí $\phi\propto I_A$ (hasta la saturación). Sea $\phi=cI_A$:
 
-$$E_A=K c I_A\omega \qquad \tau_{ind}=KcI_A^2$$
+```math
+E_A=K c I_A\omega \qquad \tau_{ind}=KcI_A^2
+```
 
 **Las dos consecuencias enormes:**
 
-$$\boxed{\tau\propto I_A^2}\qquad\qquad \boxed{\omega\propto\frac{1}{\sqrt{\tau}}}$$
+```math
+\boxed{\tau\propto I_A^2}\qquad\qquad \boxed{\omega\propto\frac{1}{\sqrt{\tau}}}
+```
 
 📐 Combinando: $I_A=\sqrt{\tau/(Kc)}$, y de $V_T=KcI_A\omega+I_A(R_A+R_S)$:
 
-$$\omega=\frac{V_T}{\sqrt{Kc\,\tau}}-\frac{R_A+R_S}{Kc}$$
+```math
+\omega=\frac{V_T}{\sqrt{Kc\,\tau}}-\frac{R_A+R_S}{Kc}
+```
 
 ```
   ω │╲
@@ -494,19 +545,24 @@ Con carga suficiente, **inestable y embala**. Solo aparece como pregunta concept
 
 En reposo, $\omega=0$, luego **$E_A=0$**, y entonces:
 
-$$I_{arranque}=\frac{V_T}{R_A}$$
+```math
+I_{arranque}=\frac{V_T}{R_A}
+```
 
 **Ejemplo 3.4** — Con el motor del Ejemplo 3.1:
 
-$$I_{arr}=\frac{250}{0.25}=1000\ \text{A}=\mathbf{25\times I_{nominal}}$$
+```math
+I_{arr}=\frac{250}{0.25}=1000\ \text{A}=\mathbf{25\times I_{nominal}}
+```
 
 Eso quema el inducido, funde las escobillas y hunde el voltaje de la red.
 
 **Las soluciones:**
 
 1. **Resistencia de arranque en serie**, retirada por pasos conforme el motor acelera y
-   $E_A$ crece. Para limitar a $2I_{nom}=80$ A:
-   $$R_{total}=\frac{250}{80}=3.125\ \Omega\quad\Rightarrow\quad R_{arranque}=3.125-0.25=\mathbf{2.875\ \Omega}$$
+   $E_A$ crece. Para limitar a $2I_{nom}=80$ A se necesita
+   $R_{total}=250/80=3.125\ \Omega$, es decir
+   $R_{arranque}=3.125-0.25=\mathbf{2.875\ \Omega}$.
    Los arrancadores clásicos tienen 3–5 pasos con contactores temporizados.
 2. **Arranque a voltaje reducido** (fuente variable, rampa). Es lo moderno.
 3. 🔧 **Control PWM con puente H** — lo que usarás en robótica. Se arranca con ciclo de
@@ -593,21 +649,42 @@ Las mismas cuatro familias de §1.9:
 
 **Flujo de potencia de un MOTOR de CD:**
 
-$$P_{ent}=V_TI_L \xrightarrow{-P_{Cu,campo}-P_{Cu,ind}-P_{esc}} P_{conv}=E_AI_A=\tau_{ind}\omega \xrightarrow{-P_{n\acute u}-P_{mec}-P_{disp}} P_{sal}=\tau_{carga}\,\omega$$
+```math
+P_{ent}=V_TI_L \xrightarrow{-P_{Cu,campo}-P_{Cu,ind}-P_{esc}} P_{conv}=E_AI_A=\tau_{ind}\omega \xrightarrow{-P_{\text{núcleo}}-P_{mec}-P_{disp}} P_{sal}=\tau_{carga}\,\omega
+```
 
 **Flujo de potencia de un GENERADOR de CD:** exactamente el mismo diagrama **leído de
 derecha a izquierda**.
 
-$$\eta=\frac{P_{sal}}{P_{ent}}\times100\ \%$$
+```math
+\eta=\frac{P_{sal}}{P_{ent}}\times100\ \%
+```
 
-**Ejemplo 3.5** — Motor shunt del Ejemplo 3.1 con $R_F=125\ \Omega$, $P_{n\acute u}+P_{mec}=400$ W.
+**Ejemplo 3.5** — Motor shunt del Ejemplo 3.1 con $R_F=125\ \Omega$, $P_{\text{núcleo}}+P_{mec}=400$ W.
 
-$$I_F=\frac{250}{125}=2\ \text{A}\qquad I_L=I_A+I_F=40+2=42\ \text{A}$$
-$$P_{ent}=250(42)=10\,500\ \text{W}$$
-$$P_{Cu,campo}=250(2)=500\ \text{W}\qquad P_{Cu,ind}=40^2(0.25)=400\ \text{W}$$
-$$P_{conv}=E_AI_A=240(40)=9600\ \text{W}\quad\checkmark\ (10\,500-500-400=9600)$$
-$$P_{sal}=9600-400=9200\ \text{W}=12.3\ \text{HP}$$
-$$\eta=\frac{9200}{10\,500}=\mathbf{87.6\ \%}$$
+```math
+I_F=\frac{250}{125}=2\ \text{A}\qquad I_L=I_A+I_F=40+2=42\ \text{A}
+```
+
+```math
+P_{ent}=250(42)=10\,500\ \text{W}
+```
+
+```math
+P_{Cu,campo}=250(2)=500\ \text{W}\qquad P_{Cu,ind}=40^2(0.25)=400\ \text{W}
+```
+
+```math
+P_{conv}=E_AI_A=240(40)=9600\ \text{W}\quad\checkmark\ (10\,500-500-400=9600)
+```
+
+```math
+P_{sal}=9600-400=9200\ \text{W}=12.3\ \text{HP}
+```
+
+```math
+\eta=\frac{9200}{10\,500}=\mathbf{87.6\ \%}
+```
 
 ---
 
@@ -618,22 +695,37 @@ Analógica/Digital** y con la materia de **Control** que llevarás después.
 
 ### Las cuatro ecuaciones del motor de CD de imán permanente
 
-$$\text{(1) Eléctrica:}\quad v(t)=R_Ai(t)+L_A\frac{di}{dt}+K_e\,\omega(t)$$
-$$\text{(2) Par:}\quad \tau_e(t)=K_t\,i(t)$$
-$$\text{(3) Mecánica:}\quad J\frac{d\omega}{dt}=\tau_e(t)-B\omega(t)-\tau_L(t)$$
-$$\text{(4) Posición:}\quad \frac{d\theta}{dt}=\omega(t)$$
+```math
+\text{(1) Eléctrica:}\quad v(t)=R_Ai(t)+L_A\frac{di}{dt}+K_e\,\omega(t)
+```
+
+```math
+\text{(2) Par:}\quad \tau_e(t)=K_t\,i(t)
+```
+
+```math
+\text{(3) Mecánica:}\quad J\frac{d\omega}{dt}=\tau_e(t)-B\omega(t)-\tau_L(t)
+```
+
+```math
+\text{(4) Posición:}\quad \frac{d\theta}{dt}=\omega(t)
+```
 
 Es un **sistema de EDOs lineales acopladas**. Justamente lo de tu materia de Ecuaciones
 Diferenciales, pero con nombres de ingeniería.
 
 ### Función de transferencia (aplicando Laplace, con $\tau_L=0$)
 
-$$\frac{\Omega(s)}{V(s)}=\frac{K_t}{(L_As+R_A)(Js+B)+K_tK_e}$$
+```math
+\frac{\Omega(s)}{V(s)}=\frac{K_t}{(L_As+R_A)(Js+B)+K_tK_e}
+```
 
 **Es un sistema de segundo orden.** Y como casi siempre $L_A/R_A \ll J/B$ (la constante de
 tiempo **eléctrica** es mucho más rápida que la **mecánica**), se aproxima a primer orden:
 
-$$\frac{\Omega(s)}{V(s)}\approx\frac{K_t/(R_AB+K_tK_e)}{\tau_m s+1}, \qquad \tau_m=\frac{R_AJ}{R_AB+K_tK_e}$$
+```math
+\frac{\Omega(s)}{V(s)}\approx\frac{K_t/(R_AB+K_tK_e)}{\tau_m s+1}, \qquad \tau_m=\frac{R_AJ}{R_AB+K_tK_e}
+```
 
 **Las dos constantes de tiempo:**
 - **Eléctrica** $\tau_e=L_A/R_A$: típicamente **0.1–5 ms**.
@@ -730,7 +822,11 @@ El motor **se estabiliza solo** en un nuevo punto: esa es la ventaja del shunt.
 
 **P3.7** A 1000 rpm con $I_A=50$ A: $E_{A1}=240-50(0.4)=220$ V → $K\phi=220/104.7=2.101$.
 A 1300 rpm: $E_{A2}=2.101(136.1)=286\ \text{V} > 240$ V.
-$$I_A=\frac{240-286}{0.4}=\mathbf{-115\ A}$$
+
+```math
+I_A=\frac{240-286}{0.4}=\mathbf{-115\ A}
+```
+
 **La corriente se invirtió: la máquina pasó a GENERADOR.** Devuelve
 $P=240(115)=\mathbf{27.6\ kW}$ a la fuente y produce un **par de frenado** de
 $2.101(115)=241.6$ N·m. Esto es **frenado regenerativo**: exactamente lo que ocurre cuando
@@ -744,8 +840,15 @@ $\mathbf{5640\ \text{rpm}}$ (= $470\times12$ ✔).
 (c) *Stall*: $\omega=0$, $I_{stall}=12/0.35=34.3$ A → $\tau_{stall}=0.02032(34.3)=\mathbf{0.697\ \text{N·m}}$.
 (d) La curva $\tau$-$\omega$ de un PMDC es una **recta** entre $(\tau_{stall},0)$ y
 $(0,\omega_0)$. La potencia $P=\tau\omega$ es una parábola con máximo **justo a la mitad**:
-$$\omega=\frac{\omega_0}{2}=295.3\ \text{rad/s}=\mathbf{2820\ \text{rpm}},\quad \tau=\frac{\tau_{stall}}{2}=0.348\ \text{N·m}$$
-$$P_{max}=0.348(295.3)=\mathbf{102.9\ W}$$
+
+```math
+\omega=\frac{\omega_0}{2}=295.3\ \text{rad/s}=\mathbf{2820\ \text{rpm}},\quad \tau=\frac{\tau_{stall}}{2}=0.348\ \text{N·m}
+```
+
+```math
+P_{max}=0.348(295.3)=\mathbf{102.9\ W}
+```
+
 *(La eficiencia máxima ocurre en otro punto, a velocidad más alta — normalmente a ~80–90 %
 de $\omega_0$. Máxima potencia ≠ máxima eficiencia: en el punto de $P_{max}$ la eficiencia es
 apenas ~50 %.)* 🔧

@@ -68,7 +68,9 @@ así que necesita muchos polos para dar 60 Hz (§4.2), y muchos polos ⇒ salien
 
 ## 4.2 Velocidad síncrona
 
-$$\boxed{n_s=\frac{120\,f}{P}\ [\text{rpm}] \qquad\qquad \omega_s=\frac{4\pi f}{P}\ [\text{rad/s}]}$$
+```math
+\boxed{n_s=\frac{120\,f}{P}\ [\text{rpm}] \qquad\qquad \omega_s=\frac{4\pi f}{P}\ [\text{rad/s}]}
+```
 
 donde $P$ = número de **polos** (siempre par) y $f$ = frecuencia eléctrica [Hz].
 
@@ -76,9 +78,11 @@ donde $P$ = número de **polos** (siempre par) y $f$ = frecuencia eléctrica [Hz
 completa (360° eléctricos). Con $P$ polos hay $P/2$ pares, así que una vuelta mecánica son
 $P/2$ ciclos eléctricos:
 
-$$f = \frac{n\ [\text{rpm}]}{60}\cdot\frac{P}{2}\quad\Longrightarrow\quad n=\frac{120f}{P}$$
+```math
+f = \frac{n\ [\text{rpm}]}{60}\cdot\frac{P}{2}\quad\Longrightarrow\quad n=\frac{120f}{P}
+```
 
-**Relación de ángulos:** $\theta_{el\acute ectrico}=\dfrac{P}{2}\,\theta_{mec\acute anico}$.
+**Relación de ángulos:** $\theta_{\text{eléctrico}}=\dfrac{P}{2}\,\theta_{\text{mecánico}}$.
 
 ### Tabla que debes tener en la cabeza
 
@@ -116,38 +120,62 @@ Es decir: **un campo que gira, sin que nada se mueva mecánicamente**.
 Sean tres devanados $aa'$, $bb'$, $cc'$ cuyos ejes magnéticos apuntan a 0°, 120° y 240° en
 el espacio. Les inyectamos:
 
-$$i_a=I_M\sin\omega t,\qquad i_b=I_M\sin(\omega t-120°),\qquad i_c=I_M\sin(\omega t-240°)$$
+```math
+i_a=I_M\sin\omega t,\qquad i_b=I_M\sin(\omega t-120^\circ),\qquad i_c=I_M\sin(\omega t-240^\circ)
+```
 
 Cada devanado produce una densidad de flujo **pulsante** a lo largo de su propio eje:
 
-$$\vec B_a=B_M\sin(\omega t)\,\angle0°,\quad \vec B_b=B_M\sin(\omega t-120°)\,\angle120°,\quad \vec B_c=B_M\sin(\omega t-240°)\,\angle240°$$
+```math
+\vec B_a=B_M\sin(\omega t)\,\angle0^\circ,\quad \vec B_b=B_M\sin(\omega t-120^\circ)\,\angle120^\circ,\quad \vec B_c=B_M\sin(\omega t-240^\circ)\,\angle240^\circ
+```
 
 **Descomponemos en componentes cartesianas.** Con
-$\angle0°=(1,0)$, $\angle120°=(-\tfrac12,\tfrac{\sqrt3}{2})$, $\angle240°=(-\tfrac12,-\tfrac{\sqrt3}{2})$:
+$\angle0^\circ=(1,0)$, $\angle120^\circ=(-\tfrac12,\tfrac{\sqrt3}{2})$, $\angle240^\circ=(-\tfrac12,-\tfrac{\sqrt3}{2})$:
 
-$$B_x=B_M\left[\sin\omega t-\tfrac12\sin(\omega t-120°)-\tfrac12\sin(\omega t-240°)\right]$$
-$$B_y=B_M\left[\tfrac{\sqrt3}{2}\sin(\omega t-120°)-\tfrac{\sqrt3}{2}\sin(\omega t-240°)\right]$$
+```math
+B_x=B_M\left[\sin\omega t-\tfrac12\sin(\omega t-120^\circ)-\tfrac12\sin(\omega t-240^\circ)\right]
+```
+
+```math
+B_y=B_M\left[\tfrac{\sqrt3}{2}\sin(\omega t-120^\circ)-\tfrac{\sqrt3}{2}\sin(\omega t-240^\circ)\right]
+```
 
 Expandimos con $\sin(A-B)=\sin A\cos B-\cos A\sin B$:
 
-$$\sin(\omega t-120°)=-\tfrac12\sin\omega t-\tfrac{\sqrt3}{2}\cos\omega t$$
-$$\sin(\omega t-240°)=-\tfrac12\sin\omega t+\tfrac{\sqrt3}{2}\cos\omega t$$
+```math
+\sin(\omega t-120^\circ)=-\tfrac12\sin\omega t-\tfrac{\sqrt3}{2}\cos\omega t
+```
+
+```math
+\sin(\omega t-240^\circ)=-\tfrac12\sin\omega t+\tfrac{\sqrt3}{2}\cos\omega t
+```
 
 Sustituyendo en $B_x$:
 
-$$B_x=B_M\left[\sin\omega t+\tfrac14\sin\omega t+\tfrac{\sqrt3}{4}\cos\omega t+\tfrac14\sin\omega t-\tfrac{\sqrt3}{4}\cos\omega t\right]=\boxed{\tfrac32 B_M\sin\omega t}$$
+```math
+B_x=B_M\left[\sin\omega t+\tfrac14\sin\omega t+\tfrac{\sqrt3}{4}\cos\omega t+\tfrac14\sin\omega t-\tfrac{\sqrt3}{4}\cos\omega t\right]=\boxed{\tfrac32 B_M\sin\omega t}
+```
 
 Y en $B_y$:
 
-$$B_y=B_M\tfrac{\sqrt3}{2}\left[(-\tfrac12\sin\omega t-\tfrac{\sqrt3}{2}\cos\omega t)-(-\tfrac12\sin\omega t+\tfrac{\sqrt3}{2}\cos\omega t)\right]=\boxed{-\tfrac32B_M\cos\omega t}$$
+```math
+B_y=B_M\tfrac{\sqrt3}{2}\left[(-\tfrac12\sin\omega t-\tfrac{\sqrt3}{2}\cos\omega t)-(-\tfrac12\sin\omega t+\tfrac{\sqrt3}{2}\cos\omega t)\right]=\boxed{-\tfrac32B_M\cos\omega t}
+```
 
 **El resultado:**
 
-$$\vec B_{neto}=\tfrac32B_M\left(\sin\omega t\,,\,-\cos\omega t\right)$$
+```math
+\vec B_{neto}=\tfrac32B_M\left(\sin\omega t\,,\,-\cos\omega t\right)
+```
 
-$$|\vec B_{neto}|=\tfrac32B_M\sqrt{\sin^2\omega t+\cos^2\omega t}=\boxed{1.5\,B_M=\text{CONSTANTE}}$$
+```math
+\lvert \vec B_{neto} \rvert=\tfrac32B_M\sqrt{\sin^2\omega t+\cos^2\omega t}=\boxed{1.5\,B_M=\text{CONSTANTE}}
+```
 
-$$\angle\vec B_{neto}=\arctan\!\left(\frac{-\cos\omega t}{\sin\omega t}\right)=\omega t-90°\ \Longrightarrow\ \textbf{gira a } \omega$$
+```math
+\angle\vec B_{neto}=\arctan\!\left(\frac{-\cos\omega t}{\sin\omega t}\right)=\omega t-90^\circ\ \Longrightarrow\ \text{gira a }\omega
+```
 
 ### 🔑 Las tres conclusiones (memorízalas)
 
@@ -177,7 +205,9 @@ girar, pero **siempre un poco más lento**: **ese es el motor de inducción**. T
 
 ## 4.4 Voltaje generado
 
-$$\boxed{E_A=K\,\phi\,\omega} \qquad\text{o en forma práctica:}\qquad E_A=4.44\,f\,N_\phi\,\phi\,k_w$$
+```math
+\boxed{E_A=K\,\phi\,\omega} \qquad\text{o en forma práctica:}\qquad E_A=4.44\,f\,N_\phi\,\phi\,k_w
+```
 
 | Símbolo | Significado |
 |---|---|
@@ -196,10 +226,11 @@ voltajes se suman **aritméticamente**. En una máquina de CA las bobinas están
 en varias ranuras** y a menudo **acortadas de paso**, así que sus voltajes están desfasados
 y se suman **fasorialmente**: la suma es menor.
 
-- **$k_d$ (factor de distribución):** por repartir el devanado en $q$ ranuras por polo y fase.
-  $$k_d=\frac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$$ con $\gamma$ = ángulo eléctrico entre ranuras.
-- **$k_p$ (factor de paso):** por acortar el paso de bobina un ángulo $\rho$.
-  $$k_p=\cos\frac{\rho}{2}$$
+- **$k_d$ (factor de distribución):** por repartir el devanado en $q$ ranuras por polo y
+  fase. Vale $k_d=\dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$, donde $\gamma$ es el ángulo
+  eléctrico entre ranuras.
+- **$k_p$ (factor de paso):** por acortar el paso de bobina un ángulo $\rho$. Vale
+  $k_p=\cos(\rho/2)$.
 
 **¿Por qué se hace, si reduce el voltaje?** Porque **elimina armónicas**: el paso acortado
 mata selectivamente la 5.ª y 7.ª armónica y la distribución suaviza la onda. Se sacrifica
@@ -225,7 +256,9 @@ $E_A\propto n$. Con eso resuelves todos los problemas.
 
 Las dos reactancias se juntan en la **reactancia síncrona**:
 
-$$\boxed{X_s=X_{ar}+X_l}$$
+```math
+\boxed{X_s=X_{ar}+X_l}
+```
 
 ### El circuito equivalente por fase
 
@@ -239,8 +272,13 @@ $$\boxed{X_s=X_{ar}+X_l}$$
 
 **Ecuación fundamental (¡el signo depende del modo!):**
 
-$$\textbf{GENERADOR:}\quad \boxed{\mathbf E_A=\mathbf V_\phi+(R_A+jX_s)\mathbf I_A}$$
-$$\textbf{MOTOR:}\quad \boxed{\mathbf E_A=\mathbf V_\phi-(R_A+jX_s)\mathbf I_A}$$
+```math
+\text{GENERADOR:}\quad \boxed{\mathbf E_A=\mathbf V_\phi+(R_A+jX_s)\mathbf I_A}
+```
+
+```math
+\text{MOTOR:}\quad \boxed{\mathbf E_A=\mathbf V_\phi-(R_A+jX_s)\mathbf I_A}
+```
 
 > 🔴 Es el mismo criterio de §3.3: en el generador la corriente **sale** de la máquina
 > ($E_A>V_\phi$ típicamente); en el motor **entra** ($E_A<V_\phi$ si está subexcitado).
@@ -282,7 +320,9 @@ perfecta.
 
 ### Cálculo de $X_s$
 
-$$\boxed{X_s(I_F)=\frac{E_{A,\,OCC}(I_F)}{I_{A,\,SCC}(I_F)}}\qquad\text{(ambos al MISMO }I_F)$$
+```math
+\boxed{X_s(I_F)=\frac{E_{A,\,OCC}(I_F)}{I_{A,\,SCC}(I_F)}}\qquad\text{(ambos al MISMO }I_F)
+```
 
 Si se quiere incluir $R_A$: $Z_s=E_A/I_A$ y $X_s=\sqrt{Z_s^2-R_A^2}$.
 $R_A$ se mide aparte con una **prueba de CD** (aplicar CD entre dos terminales y medir; en Y,
@@ -297,7 +337,9 @@ $R_A=R_{medida}/2$).
 
 ### Relación de cortocircuito (SCR)
 
-$$SCR=\frac{I_F\ \text{para }V_{nom}\ \text{en vacío}}{I_F\ \text{para }I_{nom}\ \text{en corto}}=\frac{1}{X_{s,sat}\ [\text{p.u.}]}$$
+```math
+SCR=\frac{I_F\ \text{para }V_{nom}\ \text{en vacío}}{I_F\ \text{para }I_{nom}\ \text{en corto}}=\frac{1}{X_{s,sat}\ [\text{p.u.}]}
+```
 
 Un SCR alto (≈1) significa $X_s$ baja: **máquina "rígida"**, buena regulación, más estable,
 pero **más cara** (más hierro). Los turbogeneradores modernos tienen SCR de 0.5–0.7.
@@ -313,17 +355,28 @@ Opera a plena carga. Halla $E_A$, $\delta$ y la regulación de voltaje para tres
 potencia.
 
 **Paso 0:**
-$$V_\phi=\frac{480}{\sqrt3}=277.1\ \text{V}\qquad I_A=\frac{50\,000}{\sqrt3(480)}=60.14\ \text{A}$$
 
-**Caso 1 — fp = 0.8 atrasado** ($\mathbf I_A=60.14\angle{-36.87°}=48.11-j36.08$):
+```math
+V_\phi=\frac{480}{\sqrt3}=277.1\ \text{V}\qquad I_A=\frac{50\,000}{\sqrt3(480)}=60.14\ \text{A}
+```
 
-$$\mathbf E_A=277.1+j(1.0)(48.11-j36.08)=277.1+36.08+j48.11=313.2+j48.11$$
-$$|\mathbf E_A|=\mathbf{316.9\ V},\quad \delta=\mathbf{8.73°}$$
-$$\text{RV}=\frac{316.9-277.1}{277.1}=\mathbf{+14.35\ \%}$$
+**Caso 1 — fp = 0.8 atrasado** ($\mathbf I_A=60.14\angle{-36.87^\circ}=48.11-j36.08$):
+
+```math
+\mathbf E_A=277.1+j(1.0)(48.11-j36.08)=277.1+36.08+j48.11=313.2+j48.11
+```
+
+```math
+\lvert \mathbf E_A \rvert=\mathbf{316.9\ V},\quad \delta=\mathbf{8.73^\circ}
+```
+
+```math
+\text{RV}=\frac{316.9-277.1}{277.1}=\mathbf{+14.35\ \%}
+```
 
 **Los tres casos juntos:**
 
-| Factor de potencia | $|\mathbf E_A|$ | $\delta$ | **RV** | ¿Qué hace la carga? |
+| Factor de potencia | $\lvert \mathbf E_A \rvert$ | $\delta$ | **RV** | ¿Qué hace la carga? |
 |---|---|---|---|---|
 | 0.8 **atrasado** | 316.9 V | 8.73° | **+14.35 %** | **desmagnetiza** → hay que excitar más |
 | 1.0 | 283.6 V | 12.24° | **+2.33 %** | casi neutra |
@@ -352,7 +405,9 @@ rotor. **Efecto magnetizante.** El voltaje **sube** por sí solo → RV negativa
 
 Despreciando $R_A$:
 
-$$\boxed{P_{3\phi}=\frac{3\,V_\phi\,E_A}{X_s}\sin\delta}\qquad\qquad \boxed{Q_{3\phi}=\frac{3V_\phi(E_A\cos\delta-V_\phi)}{X_s}}$$
+```math
+\boxed{P_{3\phi}=\frac{3\,V_\phi\,E_A}{X_s}\sin\delta}\qquad\qquad \boxed{Q_{3\phi}=\frac{3V_\phi(E_A\cos\delta-V_\phi)}{X_s}}
+```
 
 $\delta$ = **ángulo de par** o **ángulo de potencia**: el ángulo entre $\mathbf E_A$ (rotor)
 y $\mathbf V_\phi$ (red).
@@ -362,7 +417,10 @@ la componente de $\mathbf I_A$ en fase con $\mathbf V_\phi$ es
 $I_A\cos\varphi=\dfrac{E_A\sin\delta}{X_s}$. Sustituyendo, sale la fórmula.
 
 **Verificación con el Ejemplo 4.1 (fp 0.8 atrasado):**
-$$P=\frac{3(277.1)(316.9)\sin(8.73°)}{1.0}=40\,000\ \text{W}=50\ \text{kVA}\times0.8\quad\checkmark$$
+
+```math
+P=\frac{3(277.1)(316.9)\sin(8.73^\circ)}{1.0}=40\,000\ \text{W}=50\ \text{kVA}\times0.8\quad\checkmark
+```
 
 ### 🔑 Cinco lecturas de $P=\frac{3V_\phi E_A}{X_s}\sin\delta$
 
@@ -372,17 +430,19 @@ $$P=\frac{3(277.1)(316.9)\sin(8.73°)}{1.0}=40\,000\ \text{W}=50\ \text{kVA}\tim
 2. **$\delta>0$** ⇒ el rotor **adelanta** al campo del estator ⇒ **GENERADOR**.
    **$\delta<0$** ⇒ el rotor **atrasa** ⇒ **MOTOR**. El signo de $\delta$ es literalmente el
    modo de operación.
-3. **Potencia máxima en $\delta=90°$:** $P_{max}=\dfrac{3V_\phi E_A}{X_s}$. Se llama
+3. **Potencia máxima en $\delta=90^\circ$:** $P_{max}=\dfrac{3V_\phi E_A}{X_s}$. Se llama
    **límite estático de estabilidad**.
 4. **Pasar de 90° NO da más potencia: da MENOS.** Y ahí el sistema es inestable: al perder
    potencia el rotor frena aún más, $\delta$ crece más, pierde más… **pérdida de sincronismo
    (*polo deslizante*)**. La máquina vibra violentamente y las protecciones la disparan.
-   En operación real se trabaja con $\delta\le30°$ para tener margen.
+   En operación real se trabaja con $\delta\le30^\circ$ para tener margen.
 5. **Subir $I_F$ (y con ella $E_A$) aumenta el margen de estabilidad**, porque sube $P_{max}$.
 
 ### El par
 
-$$\tau_{ind}=\frac{P_{conv}}{\omega_s}=\frac{3V_\phi E_A\sin\delta}{\omega_s X_s}$$
+```math
+\tau_{ind}=\frac{P_{conv}}{\omega_s}=\frac{3V_\phi E_A\sin\delta}{\omega_s X_s}
+```
 
 Y como $\omega_s$ es **constante** (velocidad síncrona), $\tau\propto P$. **En una máquina
 síncrona, hablar de par o de potencia es lo mismo.**
@@ -449,9 +509,11 @@ gira **exactamente** a $n_s$ — nunca más rápido, nunca más lento. Al cargar
 
 **Analogía:** dos imanes unidos por un resorte invisible. Al cargar, el resorte se estira
 (crece $\delta$) pero la velocidad de giro es la misma. Si estiras demasiado
-($\delta>90°$), **el resorte se rompe**: pérdida de sincronismo.
+($\delta>90^\circ$), **el resorte se rompe**: pérdida de sincronismo.
 
-$$\tau_{max}=\frac{3V_\phi E_A}{\omega_s X_s}\quad\text{(par de desenganche, \emph{pull-out torque})}$$
+```math
+\tau_{max}=\frac{3V_\phi E_A}{\omega_s X_s}\quad\text{(par de desenganche, \text{pull-out torque})}
+```
 
 ### 🔑 El superpoder del motor síncrono: controlar su factor de potencia
 
@@ -472,7 +534,7 @@ $(E_A\cos\delta-V_\phi)$. Ahí está toda la tabla.
 Motor síncrono de **480 V, 60 Hz, Y**, $X_s=1.1\ \Omega$, que absorbe **74.6 kW** (100 HP).
 $V_\phi=277.1$ V.
 
-| Excitación | $I_A$ | $\mathbf E_A$ | $|E_A|$ | $\delta$ | fp |
+| Excitación | $I_A$ | $\mathbf E_A$ | $\lvert E_A \rvert$ | $\delta$ | fp |
 |---|---|---|---|---|---|
 | **Sub** | 112.2 A ∠−36.9° | $203.1-j98.7$ | **225.8 V** | −25.9° | 0.8 **atrasado** |
 | **Normal** | 89.7 A ∠0° | $277.1-j98.7$ | **294.2 V** | −19.6° | **1.0** |
@@ -588,7 +650,7 @@ su turbina? ¿Y si fueran 12 polos a 50 Hz?
 Opera a plena carga con fp 0.85 atrasado. Halla $E_A$, $\delta$ y la RV.
 
 **P4.3** El generador de P4.2 se conecta a un bus infinito. Si se mantiene $E_A$ fija y se
-aumenta el par de la turbina hasta que $\delta=25°$, ¿cuánta potencia entrega? ¿Cuál es su
+aumenta el par de la turbina hasta que $\delta=25^\circ$, ¿cuánta potencia entrega? ¿Cuál es su
 $P_{max}$?
 
 **P4.4** Un motor síncrono de 480 V, Y, $X_s=2.0\ \Omega$, mueve una carga de 50 kW.
@@ -618,28 +680,32 @@ conectarse directamente a la red, y qué se hace en su lugar.
 **P4.1** $n_s=120(60)/8=\mathbf{900\ \text{rpm}}$. Con 12 polos a 50 Hz: $120(50)/12=\mathbf{500\ \text{rpm}}$.
 
 **P4.2** $V_\phi=600/\sqrt3=346.4$ V; $I_A=100\,000/(\sqrt3\times600)=96.23$ A.
-$\varphi=-31.79°$ → $\mathbf I_A=81.79-j50.69$ A.
+$\varphi=-31.79^\circ$ → $\mathbf I_A=81.79-j50.69$ A.
 $\mathbf Z_s=0.1+j1.5$. $\mathbf I_A\mathbf Z_s=(8.179+76.03)+j(122.7-5.069)=84.21+j117.6$.
-$\mathbf E_A=346.4+84.21+j117.6=430.6+j117.6=\mathbf{446.4\ V}\ \angle\,\mathbf{15.28°}$.
+$\mathbf E_A=346.4+84.21+j117.6=430.6+j117.6=\mathbf{446.4\ V}\ \angle\,\mathbf{15.28^\circ}$.
 $\text{RV}=(446.4-346.4)/346.4=\mathbf{+28.9\ \%}$ *(alta, típico de máquinas síncronas: $X_s$ es grande).*
 
-**P4.3** $P=\dfrac{3V_\phi E_A\sin\delta}{X_s}=\dfrac{3(346.4)(446.4)\sin25°}{1.5}=\mathbf{130.7\ kW}$.
-$P_{max}=\dfrac{3(346.4)(446.4)}{1.5}=\mathbf{309.3\ kW}$ (a $\delta=90°$).
+**P4.3** $P=\dfrac{3V_\phi E_A\sin\delta}{X_s}=\dfrac{3(346.4)(446.4)\sin25^\circ}{1.5}=\mathbf{130.7\ kW}$.
+$P_{max}=\dfrac{3(346.4)(446.4)}{1.5}=\mathbf{309.3\ kW}$ (a $\delta=90^\circ$).
 *(Nota: 130.7 kW ya excede los 100 kVA nominales — térmicamente no es sostenible. El límite
 real de operación es el térmico, no el de estabilidad.)*
 
 **P4.4** $V_\phi=277.1$ V. De $P=\dfrac{3V_\phi E_A\sin\delta}{X_s}$:
-$$\sin\delta=\frac{50\,000(2.0)}{3(277.1)(350)}=0.3437\Rightarrow\delta=\mathbf{-20.10°}\ (\text{motor})$$
-$\mathbf E_A=350\angle{-20.10°}=328.7-j120.28$.
+
+```math
+\sin\delta=\frac{50\,000(2.0)}{3(277.1)(350)}=0.3437\Rightarrow\delta=\mathbf{-20.10^\circ}\ (\text{motor})
+```
+
+$\mathbf E_A=350\angle{-20.10^\circ}=328.7-j120.28$.
 $\mathbf I_A=\dfrac{\mathbf V_\phi-\mathbf E_A}{jX_s}=\dfrac{(277.1-328.7)+j120.28}{j2.0}=\dfrac{-51.6+j120.28}{j2.0}$
-$=60.14+j25.78=65.43\angle23.20°$ A.
-**fp $=\cos(23.20°)=0.919$ ADELANTADO** → la máquina está **sobreexcitada**.
-*Verificación:* $P=3(277.1)(65.45)\cos(23.17°)=50.0$ kW ✔
+$=60.14+j25.78=65.43\angle23.20^\circ$ A.
+**fp $=\cos(23.20^\circ)=0.919$ ADELANTADO** → la máquina está **sobreexcitada**.
+*Verificación:* $P=3(277.1)(65.45)\cos(23.17^\circ)=50.0$ kW ✔
 
 **P4.5** (a) **La velocidad NO cambia**: sigue siendo exactamente $n_s$. Esa es la definición
 de máquina síncrona.
 (b) $\delta$ **aumenta** (de $\sin\delta\propto P$): si estaba en, digamos, 20°,
-$\sin\delta$ sube 30 % → $\delta\approx26.1°$.
+$\sin\delta$ sube 30 % → $\delta\approx26.1^\circ$.
 (c) $I_A$ **aumenta** (más potencia con el mismo voltaje).
 (d) El fp **empeora, volviéndose ATRASADO**. Al crecer $\delta$ con $E_A$ fijo,
 $E_A\cos\delta$ **disminuye**, y por $Q=\frac{3V_\phi(E_A\cos\delta-V_\phi)}{X_s}$, la $Q$
@@ -647,11 +713,15 @@ pasa de 0 a **negativa**… es decir, el motor pasa a **consumir** reactivos.
 **Moraleja: para mantener fp unitario al cargar más, hay que SUBIR $I_F$.** Eso es lo que
 hace un regulador de fp automático. 🔧
 
-**P4.6** Motores de inducción: $P_1=800$ kW, $\varphi_1=41.41°$ → $Q_1=800\tan(41.41°)=+705.6$ kvar.
-Motor síncrono: $P_2=200$ kW, fp 0.8 **adelantado** → $\varphi_2=-36.87°$ →
-$Q_2=200\tan(-36.87°)=-150.0$ kvar (**entrega** reactivos).
+**P4.6** Motores de inducción: $P_1=800$ kW, $\varphi_1=41.41^\circ$ → $Q_1=800\tan(41.41^\circ)=+705.6$ kvar.
+Motor síncrono: $P_2=200$ kW, fp 0.8 **adelantado** → $\varphi_2=-36.87^\circ$ →
+$Q_2=200\tan(-36.87^\circ)=-150.0$ kvar (**entrega** reactivos).
 Totales: $P=1000$ kW, $Q=705.6-150.0=555.6$ kvar.
-$$\text{fp}=\cos\left[\arctan\left(\frac{555.6}{1000}\right)\right]=\cos(29.05°)=\mathbf{0.874\ \text{atrasado}}$$
+
+```math
+\text{fp}=\cos\left[\arctan\left(\frac{555.6}{1000}\right)\right]=\cos(29.05^\circ)=\mathbf{0.874\ \text{atrasado}}
+```
+
 Subió de 0.75 a 0.874 **sin instalar un solo capacitor**, y además se obtuvieron 200 kW de
 trabajo mecánico útil.
 

@@ -66,10 +66,12 @@ bipolar de 1.8°. *(NEMA 17 es el tamaño de la brida: 1.7 pulgadas. No dice nad
 
 **Ángulo de paso:**
 
-$$\theta_{paso}=\frac{360°}{\text{pasos por revolución}}=\frac{360°}{m\cdot N_r}$$
+```math
+\theta_{paso}=\frac{360^\circ}{\text{pasos por revolución}}=\frac{360^\circ}{m\cdot N_r}
+```
 
 con $m$ = número de fases y $N_r$ = dientes del rotor. Para un híbrido típico: $m=4$
-(2 fases × 2 polaridades), $N_r=50$ → $\theta=360/200=1.8°$ ✔
+(2 fases × 2 polaridades), $N_r=50$ → $\theta=360/200=1.8^\circ$ ✔
 
 ### 6.2.3 Unipolar vs bipolar
 
@@ -274,16 +276,25 @@ loop* y luego enganchan. Y por eso un ESC "cogea" al arrancar con hélice pesada
 
 Los motores BLDC de hobby se especifican con $K_V$ en **rpm por volt** (¡sin carga!):
 
-$$n_{vacío}\ [\text{rpm}]\approx K_V\times V$$
+```math
+n_{vacío}\ [\text{rpm}]\approx K_V\times V
+```
 
 Y su relación con la constante de par (SI):
 
-$$\boxed{K_t\ [\text{N·m/A}]=\frac{60}{2\pi\,K_V}=\frac{9.549}{K_V}}$$
+```math
+\boxed{K_t\ [\text{N·m/A}]=\frac{60}{2\pi\,K_V}=\frac{9.549}{K_V}}
+```
 
 **Ejemplo 6.1** — Motor de dron **900 KV** con batería **3S LiPo (11.1 V)**:
 
-$$n_{vacío}=900\times11.1=\mathbf{9990\ \text{rpm}}$$
-$$K_t=\frac{9.549}{900}=\mathbf{0.01061\ \text{N·m/A}}$$
+```math
+n_{vacío}=900\times11.1=\mathbf{9990\ \text{rpm}}
+```
+
+```math
+K_t=\frac{9.549}{900}=\mathbf{0.01061\ \text{N·m/A}}
+```
 
 Si consume 20 A en vuelo: $\tau\approx0.01061(20)=0.212$ N·m.
 
@@ -324,7 +335,9 @@ el rotor (hierro **puro**, sin imanes, sin bobinas, sin barras).
 fase energizada, minimizando la reluctancia. Se apaga esa fase justo antes de alinearse y se
 enciende la siguiente.
 
-$$\tau=\tfrac12i^2\frac{dL}{d\theta}$$
+```math
+\tau=\tfrac12i^2\frac{dL}{d\theta}
+```
 
 | ✔ Ventajas | ✘ Desventajas |
 |---|---|
@@ -384,7 +397,9 @@ industria. Es también un excelente tema para tu **Taller de Investigación II**
 
 ### Paso 1 — Caracterizar la carga
 
-$$\tau_{requerido}=\underbrace{J_{total}\,\alpha}_{\text{acelerar}}+\underbrace{\tau_{fricci\acute on}}_{\text{vencer roce}}+\underbrace{\tau_{proceso}}_{\text{el trabajo útil}}+\underbrace{\tau_{gravedad}}_{\text{si sube peso}}$$
+```math
+\tau_{requerido}=\underbrace{J_{total}\,\alpha}_{\text{acelerar}}+\underbrace{\tau_{\text{fricción}}}_{\text{vencer roce}}+\underbrace{\tau_{proceso}}_{\text{el trabajo útil}}+\underbrace{\tau_{gravedad}}_{\text{si sube peso}}
+```
 
 Y recuerda §0.5.5: ¿la carga es de par constante, cuadrático o de potencia constante?
 
@@ -392,7 +407,9 @@ Y recuerda §0.5.5: ¿la carga es de par constante, cuadrático o de potencia co
 
 A través de una reducción de relación $i=\dfrac{n_{motor}}{n_{carga}}$:
 
-$$\boxed{J_{reflejada}=\frac{J_{carga}}{i^2}}\qquad\qquad \boxed{\tau_{reflejado}=\frac{\tau_{carga}}{i\,\eta_{caja}}}$$
+```math
+\boxed{J_{reflejada}=\frac{J_{carga}}{i^2}}\qquad\qquad \boxed{\tau_{reflejado}=\frac{\tau_{carga}}{i\,\eta_{caja}}}
+```
 
 **El $i^2$ es lo importante:** una reducción 10:1 hace que la carga "se sienta"
 **100 veces más ligera** en inercia. Es exactamente la misma matemática que $Z'=a^2Z$ del
@@ -402,7 +419,9 @@ $\omega_m=i\,\omega_L$.)*
 
 ### Paso 3 — Acoplamiento de inercias (*inertia matching*)
 
-$$\text{Relación de inercias}=\frac{J_{reflejada}}{J_{motor}}$$
+```math
+\text{Relación de inercias}=\frac{J_{reflejada}}{J_{motor}}
+```
 
 | Relación | Consecuencia |
 |---|---|
@@ -416,7 +435,9 @@ $$\text{Relación de inercias}=\frac{J_{reflejada}}{J_{motor}}$$
 Un motor puede dar mucho par **un instante** (limitado por saturación magnética, §1.4) pero
 su límite continuo es **térmico** ($I^2R$). Por eso se calcula el **par eficaz** del ciclo:
 
-$$\boxed{\tau_{RMS}=\sqrt{\frac{\sum \tau_k^2\,t_k}{\sum t_k}}}$$
+```math
+\boxed{\tau_{RMS}=\sqrt{\frac{\sum \tau_k^2\,t_k}{\sum t_k}}}
+```
 
 **Criterios de selección:**
 - $\tau_{RMS}\le\tau_{nominal\ continuo}$ del motor
@@ -428,16 +449,31 @@ $$\boxed{\tau_{RMS}=\sqrt{\frac{\sum \tau_k^2\,t_k}{\sum t_k}}}$$
 de fricción constante.
 
 **Opción A — Accionamiento directo (sin reductor):**
-$$\alpha=\frac{60\cdot\frac{2\pi}{60}}{0.2}=\frac{6.283}{0.2}=31.42\ \text{rad/s}^2$$
-$$\tau=J_L\alpha+\tau_f=0.05(31.42)+2.0=\mathbf{3.57\ \text{N·m}\ a\ 60\ \text{rpm}}$$
+
+```math
+\alpha=\frac{60\cdot\frac{2\pi}{60}}{0.2}=\frac{6.283}{0.2}=31.42\ \text{rad/s}^2
+```
+
+```math
+\tau=J_L\alpha+\tau_f=0.05(31.42)+2.0=\mathbf{3.57\ \text{N·m}\ a\ 60\ \text{rpm}}
+```
 
 Un servomotor de 3.6 N·m a 60 rpm es **grande, pesado y caro** (los servos rinden a miles de
 rpm, no a 60).
 
 **Opción B — Con reductor $i=10$** (supongamos $\eta_{caja}=1$ y $J_{motor}=5\times10^{-4}$ kg·m²):
-$$J_{reflejada}=\frac{0.05}{10^2}=5\times10^{-4}\ \text{kg·m}^2\quad(\text{relación de inercias}=1.0\ \text{✅ perfecta})$$
-$$\alpha_{motor}=10(31.42)=314.2\ \text{rad/s}^2$$
-$$\tau_{motor}=(J_m+J_{ref})\alpha_m+\frac{\tau_f}{i}=(1\times10^{-3})(314.2)+0.20=\mathbf{0.514\ \text{N·m}\ a\ 600\ \text{rpm}}$$
+
+```math
+J_{reflejada}=\frac{0.05}{10^2}=5\times10^{-4}\ \text{kg·m}^2\quad(\text{relación de inercias}=1.0\ \text{✅ perfecta})
+```
+
+```math
+\alpha_{motor}=10(31.42)=314.2\ \text{rad/s}^2
+```
+
+```math
+\tau_{motor}=(J_m+J_{ref})\alpha_m+\frac{\tau_f}{i}=(1\times10^{-3})(314.2)+0.20=\mathbf{0.514\ \text{N·m}\ a\ 600\ \text{rpm}}
+```
 
 **Conclusión: 7 veces menos par, a una velocidad donde el servo trabaja bien.** Un motor
 NEMA 23 de 0.6 N·m basta.
@@ -455,7 +491,9 @@ NEMA 23 de 0.6 N·m basta.
 | Frenado | −2.5 N·m | 0.2 s |
 | Reposo | 0 | 0.3 s |
 
-$$\tau_{RMS}=\sqrt{\frac{(3.0)^2(0.2)+(1.0)^2(0.5)+(2.5)^2(0.2)+0}{1.2}}=\sqrt{\frac{3.55}{1.2}}=\mathbf{1.72\ \text{N·m}}$$
+```math
+\tau_{RMS}=\sqrt{\frac{(3.0)^2(0.2)+(1.0)^2(0.5)+(2.5)^2(0.2)+0}{1.2}}=\sqrt{\frac{3.55}{1.2}}=\mathbf{1.72\ \text{N·m}}
+```
 
 **Se selecciona un motor con par continuo ≥ 1.72 N·m y par pico ≥ 3.0 N·m.**
 
@@ -516,7 +554,7 @@ de celdas de la batería y tamaño de hélice, usando lo que aprendiste en §6.4
 
 **P6.1** (a) $200\times16=\mathbf{3200}$ micropasos/vuelta.
 (b) $\dfrac{8000}{3200}=2.5$ rev/s $\times60=\mathbf{150\ \text{rpm}}$.
-(c) $\dfrac{37.5°}{360°}(3200)=\mathbf{333.33}$ micropasos → **no es entero**: el motor no
+(c) $\dfrac{37.5^\circ}{360^\circ}(3200)=\mathbf{333.33}$ micropasos → **no es entero**: el motor no
 puede posicionarse exactamente en 37.5° con esa configuración. Iría a 333 micropasos
 (37.4625°) con un error de 0.0375°. *(Lección práctica: elige resoluciones compatibles con
 tus ángulos objetivo, o usa 1/32 donde $37.5/360\times6400=666.67$ — tampoco. La solución
@@ -541,11 +579,19 @@ velocidad para tener buena eficiencia.)*
 Un servo de 200 W y 0.64 N·m nominales sobra con margen amplio.
 
 **P6.5** $J_{ref}=5\,J_{motor}=5(1.2\times10^{-4})=6\times10^{-4}$ kg·m².
-$$i=\sqrt{\frac{J_{carga}}{J_{ref}}}=\sqrt{\frac{0.8}{6\times10^{-4}}}=\sqrt{1333}=\mathbf{36.5}$$
+
+```math
+i=\sqrt{\frac{J_{carga}}{J_{ref}}}=\sqrt{\frac{0.8}{6\times10^{-4}}}=\sqrt{1333}=\mathbf{36.5}
+```
+
 Se elegiría una caja de **1:35 o 1:40** comercial.
 
 **P6.6** $\sum t=2.0$ s.
-$$\tau_{RMS}=\sqrt{\frac{(2.4)^2(0.3)+(0.8)^2(1.0)+(2.0)^2(0.3)}{2.0}}=\sqrt{\frac{1.728+0.64+1.2}{2.0}}=\sqrt{1.784}=\mathbf{1.34\ \text{N·m}}$$
+
+```math
+\tau_{RMS}=\sqrt{\frac{(2.4)^2(0.3)+(0.8)^2(1.0)+(2.0)^2(0.3)}{2.0}}=\sqrt{\frac{1.728+0.64+1.2}{2.0}}=\sqrt{1.784}=\mathbf{1.34\ \text{N·m}}
+```
+
 Pico $=2.4$ N·m.
 **Motor A** (continuo 1.0) **NO sirve**: $1.34>1.0$ → se sobrecalienta y falla por térmica.
 **Motor B** (continuo 1.5, pico 4.5) **sí sirve**: $1.34<1.5$ ✔ y $2.4<4.5$ ✔ con margen.

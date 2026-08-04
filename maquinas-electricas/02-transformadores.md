@@ -28,14 +28,18 @@
 
 ### El problema que resuelve
 
-Transmitir potencia $P$ por una línea que tiene resistencia $R_{l\acute inea}$ produce
+Transmitir potencia $P$ por una línea que tiene resistencia $R_{\text{línea}}$ produce
 pérdidas:
 
-$$P_{p\acute erdida}=I^2R_{l\acute inea}, \qquad\text{con}\qquad I=\frac{P}{V\cos\varphi}$$
+```math
+P_{\text{pérdida}}=I^2R_{\text{línea}}, \qquad\text{con}\qquad I=\frac{P}{V\cos\varphi}
+```
 
 Sustituyendo:
 
-$$P_{p\acute erdida}=\left(\frac{P}{V\cos\varphi}\right)^2R_{l\acute inea}\ \propto\ \frac{1}{V^2}$$
+```math
+P_{\text{pérdida}}=\left(\frac{P}{V\cos\varphi}\right)^2R_{\text{línea}}\ \propto\ \frac{1}{V^2}
+```
 
 **Subir el voltaje 10 veces reduce las pérdidas 100 veces.** Ese es todo el argumento. Por
 eso la red mexicana transmite a 400 kV y 230 kV, distribuye a 23 kV o 13.8 kV, y entrega a
@@ -104,13 +108,19 @@ Y de ahí sale toda la teoría de eficiencia (§2.9) y el diseño de las dos pru
 
 Si el flujo es senoidal, $\Phi(t)=\Phi_{max}\sin\omega t$, entonces por Faraday:
 
-$$e(t)=N\frac{d\Phi}{dt}=N\Phi_{max}\,\omega\cos\omega t$$
+```math
+e(t)=N\frac{d\Phi}{dt}=N\Phi_{max}\,\omega\cos\omega t
+```
 
 El valor **pico** de la fem es $E_{max}=N\omega\Phi_{max}$. Su valor **eficaz**:
 
-$$E_{rms}=\frac{N\omega\Phi_{max}}{\sqrt2}=\frac{N(2\pi f)\Phi_{max}}{\sqrt2}=\frac{2\pi}{\sqrt2}fN\Phi_{max}$$
+```math
+E_{rms}=\frac{N\omega\Phi_{max}}{\sqrt2}=\frac{N(2\pi f)\Phi_{max}}{\sqrt2}=\frac{2\pi}{\sqrt2}fN\Phi_{max}
+```
 
-$$\boxed{E_{rms}=4.44\,f\,N\,\Phi_{max}=4.44\,f\,N\,B_{max}A_c}$$
+```math
+\boxed{E_{rms}=4.44\,f\,N\,\Phi_{max}=4.44\,f\,N\,B_{max}A_c}
+```
 
 porque $\dfrac{2\pi}{\sqrt2}=4.4429$.
 
@@ -118,7 +128,9 @@ porque $\dfrac{2\pi}{\sqrt2}=4.4429$.
 
 **(a) El flujo lo manda el voltaje.** Despejando:
 
-$$\Phi_{max}=\frac{V}{4.44\,f\,N}\qquad\Longrightarrow\qquad \boxed{B_{max}\propto \frac{V}{f}}$$
+```math
+\Phi_{max}=\frac{V}{4.44\,f\,N}\qquad\Longrightarrow\qquad \boxed{B_{max}\propto \frac{V}{f}}
+```
 
 **(b) 🔴 Por eso NUNCA conectes un transformador de 60 Hz a 50 Hz al mismo voltaje.**
 Si $f$ baja 17 % y $V$ se mantiene, $B_{max}$ **sube** 20 %. Si el diseño estaba a 1.5 T,
@@ -138,8 +150,13 @@ transformador de 60 Hz de la misma potencia pesa kilos. 🔧
 **Ejemplo 2.1** — Un transformador de 60 Hz con $N_1=500$ vueltas y núcleo de 40 cm² opera
 a 2400 V. ¿Cuál es $B_{max}$?
 
-$$\Phi_{max}=\frac{2400}{4.44(60)(500)}=\frac{2400}{133\,200}=1.802\times10^{-2}\ \text{Wb}$$
-$$B_{max}=\frac{1.802\times10^{-2}}{40\times10^{-4}}=\mathbf{4.50\ T}\quad\longleftarrow\ \text{saturadísimo}$$
+```math
+\Phi_{max}=\frac{2400}{4.44(60)(500)}=\frac{2400}{133\,200}=1.802\times10^{-2}\ \text{Wb}
+```
+
+```math
+B_{max}=\frac{1.802\times10^{-2}}{40\times10^{-4}}=\mathbf{4.50\ T}\quad\longleftarrow\ \text{saturadísimo}
+```
 
 Este transformador está mal diseñado: necesitaría $N_1\approx1500$ vueltas para operar en
 1.5 T. **Verifica siempre que $B_{max}$ te dé entre 1.2 y 1.7 T**; si no, revisa datos.
@@ -151,13 +168,15 @@ Este transformador está mal diseñado: necesitaría $N_1\approx1500$ vueltas pa
 **Suposiciones del modelo ideal** (las cuatro se van eliminando en §2.5):
 
 1. Resistencia de los devanados = 0 (sin pérdida de cobre).
-2. $\mu_{n\acute ucleo}=\infty$ → $\mathcal R=0$ → corriente de magnetización = 0.
+2. $\mu_{\text{núcleo}}=\infty$ → $\mathcal R=0$ → corriente de magnetización = 0.
 3. Sin pérdidas en el núcleo.
 4. Todo el flujo enlaza ambos devanados (**sin dispersión**).
 
 ### Relación de transformación
 
-$$\boxed{a=\frac{N_1}{N_2}=\frac{V_1}{V_2}=\frac{I_2}{I_1}}$$
+```math
+\boxed{a=\frac{N_1}{N_2}=\frac{V_1}{V_2}=\frac{I_2}{I_1}}
+```
 
 📐 **De dónde salen:**
 De $V=4.44fN\Phi_{max}$ con el **mismo** $\Phi_{max}$ para ambos devanados:
@@ -237,7 +256,9 @@ resultado y simplifica muchísimo:
    ○────┴─────┴───────────────────○
 ```
 
-$$\boxed{R_{eq}=R_1+a^2R_2 \qquad X_{eq}=X_1+a^2X_2 \qquad \mathbf Z_{eq}=R_{eq}+jX_{eq}}$$
+```math
+\boxed{R_{eq}=R_1+a^2R_2 \qquad X_{eq}=X_1+a^2X_2 \qquad \mathbf Z_{eq}=R_{eq}+jX_{eq}}
+```
 
 Y para **regulación de voltaje** (§2.8) suele bastar el modelo **serie puro**, ignorando
 por completo la rama de excitación (que no afecta la caída de voltaje bajo carga).
@@ -248,7 +269,7 @@ por completo la rama de excitación (que no afecta la caída de voltaje bajo car
 |---|---|
 | $R_{eq}$ | 0.005 – 0.02 |
 | $X_{eq}$ | 0.03 – 0.10 |
-| $|Z_{eq}|$ | 0.02 – 0.10 (el "% Z" de la placa) |
+| $\lvert Z_{eq} \rvert$ | 0.02 – 0.10 (el "% Z" de la placa) |
 | $I_{excitación}$ | 0.01 – 0.05 |
 
 ---
@@ -264,9 +285,13 @@ de voltaje y se resuelve como un circuito ordinario.
 📐 **Derivación:** una impedancia $Z_2$ en el secundario ve $V_2$ y conduce $I_2$. Desde el
 primario:
 
-$$Z_{visto}=\frac{V_1}{I_1}=\frac{aV_2}{I_2/a}=a^2\frac{V_2}{I_2}=a^2Z_2$$
+```math
+Z_{visto}=\frac{V_1}{I_1}=\frac{aV_2}{I_2/a}=a^2\frac{V_2}{I_2}=a^2Z_2
+```
 
-$$\boxed{Z_2'=a^2Z_2 \qquad V_2'=aV_2 \qquad I_2'=\frac{I_2}{a}}$$
+```math
+\boxed{Z_2'=a^2Z_2 \qquad V_2'=aV_2 \qquad I_2'=\frac{I_2}{a}}
+```
 
 **Del primario al secundario** (al revés): divide entre $a^2$.
 
@@ -278,7 +303,9 @@ $$\boxed{Z_2'=a^2Z_2 \qquad V_2'=aV_2 \qquad I_2'=\frac{I_2}{a}}$$
 **Ejemplo 2.2** — Transformador 8000/240 V ($a=33.33$). Una carga de $4\ \Omega$ en el
 secundario, ¿qué impedancia ve la fuente?
 
-$$Z'=a^2Z=(33.33)^2(4)=4444\ \Omega$$
+```math
+Z'=a^2Z=(33.33)^2(4)=4444\ \Omega
+```
 
 Verificación de sensatez: alta tensión → impedancia grande ✔
 
@@ -315,16 +342,25 @@ despreciable → **solo se ve la rama de excitación**.
 - El amperímetro: la corriente de excitación.
 - El wattímetro: **las pérdidas en el núcleo** ($P_{Cu}$ es despreciable con corriente tan chica).
 
-$$\boxed{P_{oc}\approx P_{n\acute ucleo}}$$
+```math
+\boxed{P_{oc}\approx P_{\text{núcleo}}}
+```
 
 **Cálculo:**
 
-$$|Y_{exc}|=\frac{I_{oc}}{V_{oc}} \qquad \theta=-\arccos\!\left(\frac{P_{oc}}{V_{oc}I_{oc}}\right)\ \ (\text{negativo: es inductiva})$$
-$$\mathbf Y_{exc}=|Y_{exc}|\angle\theta=\underbrace{\frac{1}{R_C}}_{G_C}-j\underbrace{\frac{1}{X_M}}_{B_M}$$
+```math
+\lvert Y_{exc} \rvert=\frac{I_{oc}}{V_{oc}} \qquad \theta=-\arccos\!\left(\frac{P_{oc}}{V_{oc}I_{oc}}\right)\ \ (\text{negativo: es inductiva})
+```
+
+```math
+\mathbf Y_{exc}=\lvert Y_{exc} \rvert\angle\theta=\underbrace{\frac{1}{R_C}}_{G_C}-j\underbrace{\frac{1}{X_M}}_{B_M}
+```
 
 Atajo directo (más rápido y menos propenso a error):
 
-$$\boxed{R_C=\frac{V_{oc}^2}{P_{oc}}} \qquad \boxed{X_M=\frac{1}{\sqrt{\left(\frac{I_{oc}}{V_{oc}}\right)^2-\left(\frac{1}{R_C}\right)^2}}}$$
+```math
+\boxed{R_C=\frac{V_{oc}^2}{P_{oc}}} \qquad \boxed{X_M=\frac{1}{\sqrt{\left(\frac{I_{oc}}{V_{oc}}\right)^2-\left(\frac{1}{R_C}\right)^2}}}
+```
 
 ### 2.7.2 Prueba de cortocircuito
 
@@ -339,12 +375,19 @@ placa!). Con tan poco voltaje, el flujo es 2–10 % del normal, así que las pé
 núcleo (que van como $B^2$ o peor) son **despreciables**, y $R_C$, $X_M$ tienen tanta
 impedancia comparada con el corto que no pasa nada por ahí → **solo se ve la rama serie**.
 
-$$\boxed{P_{sc}\approx P_{Cu}\ \text{a corriente nominal}}$$
+```math
+\boxed{P_{sc}\approx P_{Cu}\ \text{a corriente nominal}}
+```
 
 **Cálculo:**
 
-$$|Z_{eq}|=\frac{V_{sc}}{I_{sc}} \qquad \theta=+\arccos\!\left(\frac{P_{sc}}{V_{sc}I_{sc}}\right)$$
-$$R_{eq}=|Z_{eq}|\cos\theta=\frac{P_{sc}}{I_{sc}^2} \qquad X_{eq}=|Z_{eq}|\sin\theta=\sqrt{|Z_{eq}|^2-R_{eq}^2}$$
+```math
+\lvert Z_{eq} \rvert=\frac{V_{sc}}{I_{sc}} \qquad \theta=+\arccos\!\left(\frac{P_{sc}}{V_{sc}I_{sc}}\right)
+```
+
+```math
+R_{eq}=\lvert Z_{eq} \rvert\cos\theta=\frac{P_{sc}}{I_{sc}^2} \qquad X_{eq}=\lvert Z_{eq} \rvert\sin\theta=\sqrt{\lvert Z_{eq} \rvert^2-R_{eq}^2}
+```
 
 > 🔴 **Cuatro errores clásicos en esta sección:**
 > 1. Aplicar voltaje nominal en la prueba de corto → **destruyes el transformador** (¡20×
@@ -362,29 +405,59 @@ $$R_{eq}=|Z_{eq}|\cos\theta=\frac{P_{sc}}{I_{sc}^2} \qquad X_{eq}=|Z_{eq}|\sin\t
 - **Prueba de corto** (en el lado de **8000 V**): $V_{sc}=489$ V, $I_{sc}=2.5$ A, $P_{sc}=240$ W.
 
 **Paso 0 — Datos base.**
-$$a=\frac{8000}{240}=33.33 \qquad I_{1,nom}=\frac{20\,000}{8000}=2.5\ \text{A} \qquad I_{2,nom}=\frac{20\,000}{240}=83.33\ \text{A}$$
+
+```math
+a=\frac{8000}{240}=33.33 \qquad I_{1,nom}=\frac{20\,000}{8000}=2.5\ \text{A} \qquad I_{2,nom}=\frac{20\,000}{240}=83.33\ \text{A}
+```
 
 ✔ La prueba de corto se hizo justo a $I_{nom}$ del lado AT. Correcto.
 
 **Paso 1 — Rama de excitación (referida al lado BT, 240 V):**
-$$R_C=\frac{240^2}{90}=\mathbf{640\ \Omega} \qquad |Y|=\frac{1.2}{240}=5\times10^{-3}\ \text{S}$$
-$$\text{fp}_{oc}=\frac{90}{(240)(1.2)}=0.3125 \Rightarrow \theta=-71.79°$$
-$$\mathbf Y=5\times10^{-3}\angle{-71.79°}=1.5625\times10^{-3}-j4.7496\times10^{-3}$$
-$$X_M=\frac{1}{4.7496\times10^{-3}}=\mathbf{210.5\ \Omega}$$
+
+```math
+R_C=\frac{240^2}{90}=\mathbf{640\ \Omega} \qquad \lvert Y \rvert=\frac{1.2}{240}=5\times10^{-3}\ \text{S}
+```
+
+```math
+\text{fp}_{oc}=\frac{90}{(240)(1.2)}=0.3125 \Rightarrow \theta=-71.79^\circ
+```
+
+```math
+\mathbf Y=5\times10^{-3}\angle{-71.79^\circ}=1.5625\times10^{-3}-j4.7496\times10^{-3}
+```
+
+```math
+X_M=\frac{1}{4.7496\times10^{-3}}=\mathbf{210.5\ \Omega}
+```
 
 **Paso 2 — Referirla al lado AT** (para trabajar todo en el primario). Vamos hacia alta
 tensión → **multiplicar** por $a^2=1111$:
-$$R_C'=640(1111)=\mathbf{711\ \text{k}\Omega} \qquad X_M'=210.5(1111)=\mathbf{234\ \text{k}\Omega}$$
+
+```math
+R_C'=640(1111)=\mathbf{711\ \text{k}\Omega} \qquad X_M'=210.5(1111)=\mathbf{234\ \text{k}\Omega}
+```
 
 (Enormes, como se esperaba: por eso se pueden despreciar en cálculos de regulación.)
 
 **Paso 3 — Rama serie (ya está referida al lado AT):**
-$$|Z_{eq}|=\frac{489}{2.5}=195.6\ \Omega \qquad \text{fp}_{sc}=\frac{240}{(489)(2.5)}=0.1963\Rightarrow\theta=78.68°$$
-$$R_{eq}=\frac{240}{2.5^2}=\mathbf{38.4\ \Omega} \qquad X_{eq}=195.6\sin(78.68°)=\mathbf{191.8\ \Omega}$$
+
+```math
+\lvert Z_{eq} \rvert=\frac{489}{2.5}=195.6\ \Omega \qquad \text{fp}_{sc}=\frac{240}{(489)(2.5)}=0.1963\Rightarrow\theta=78.68^\circ
+```
+
+```math
+R_{eq}=\frac{240}{2.5^2}=\mathbf{38.4\ \Omega} \qquad X_{eq}=195.6\sin(78.68^\circ)=\mathbf{191.8\ \Omega}
+```
 
 **Paso 4 — Verificación en p.u.** (¡siempre hazla!):
-$$Z_{base,AT}=\frac{8000^2}{20\,000}=3200\ \Omega$$
-$$R_{eq}=\frac{38.4}{3200}=0.0120\ \text{p.u.}\quad X_{eq}=\frac{191.8}{3200}=0.0599\ \text{p.u.}\quad |Z_{eq}|=0.0611\ \text{p.u.}=\mathbf{6.11\ \%}$$
+
+```math
+Z_{base,AT}=\frac{8000^2}{20\,000}=3200\ \Omega
+```
+
+```math
+R_{eq}=\frac{38.4}{3200}=0.0120\ \text{p.u.}\quad X_{eq}=\frac{191.8}{3200}=0.0599\ \text{p.u.}\quad \lvert Z_{eq} \rvert=0.0611\ \text{p.u.}=\mathbf{6.11\ \%}
+```
 
 ✔ Todos dentro de los rangos típicos de la tabla de §2.5. **El transformador es realista.**
 
@@ -394,7 +467,9 @@ $$R_{eq}=\frac{38.4}{3200}=0.0120\ \text{p.u.}\quad X_{eq}=\frac{191.8}{3200}=0.
 
 ### Definición
 
-$$\boxed{\text{RV}=\frac{V_{2,vac\acute io}-V_{2,plena\ carga}}{V_{2,plena\ carga}}\times100\ \%=\frac{\frac{V_1}{a}-V_{2,pc}}{V_{2,pc}}\times100\ \%}$$
+```math
+\boxed{\text{RV}=\frac{V_{2,\text{vacío}}-V_{2,plena\ carga}}{V_{2,plena\ carga}}\times100\ \%=\frac{\frac{V_1}{a}-V_{2,pc}}{V_{2,pc}}\times100\ \%}
+```
 
 **Qué significa:** cuánto se **hunde** el voltaje de salida al conectar la carga nominal,
 manteniendo $V_1$ fijo. Un cliente quiere RV **pequeña** (voltaje estable). Un transformador
@@ -405,27 +480,37 @@ ideal tiene RV = 0 %.
 
 ### Cálculo (modelo serie, referido al primario)
 
-$$\mathbf V_1=\mathbf V_2'+\mathbf I_2'\,\mathbf Z_{eq}$$
+```math
+\mathbf V_1=\mathbf V_2'+\mathbf I_2'\,\mathbf Z_{eq}
+```
 
 **Procedimiento:**
-1. Toma $\mathbf V_2'=V_{2,nom}'\angle0°$ como referencia (el fasor a 0°).
+1. Toma $\mathbf V_2'=V_{2,nom}'\angle0^\circ$ como referencia (el fasor a 0°).
 2. $\mathbf I_2'=I_{nom}\angle{-\arccos(\text{fp})}$ para fp **atrasado**, $\angle{+}$ para **adelantado**.
 3. Suma **fasorialmente** $\mathbf V_1=\mathbf V_2'+\mathbf I_2'\mathbf Z_{eq}$.
-4. $\text{RV}=\dfrac{|\mathbf V_1|-V_2'}{V_2'}\times100$.
+4. $\text{RV}=\dfrac{\lvert \mathbf V_1 \rvert-V_2'}{V_2'}\times100$.
 
 ### Ejemplo 2.4 — Con los datos del Ejemplo 2.3
 
-$\mathbf Z_{eq}=38.4+j191.8\ \Omega$, $I_{nom}=2.5$ A, $V_2'=8000\angle0°$ V.
+$\mathbf Z_{eq}=38.4+j191.8\ \Omega$, $I_{nom}=2.5$ A, $V_2'=8000\angle0^\circ$ V.
 
-**Caso fp = 0.8 atrasado** ($\mathbf I=2.5\angle{-36.87°}=2.0-j1.5$ A):
+**Caso fp = 0.8 atrasado** ($\mathbf I=2.5\angle{-36.87^\circ}=2.0-j1.5$ A):
 
-$$\mathbf I\mathbf Z_{eq}=(2.0-j1.5)(38.4+j191.8)=364.5+j326.0$$
-$$\mathbf V_1=8000+364.5+j326.0=8364.5+j326.0=8370.8\angle2.23°\ \text{V}$$
-$$\text{RV}=\frac{8370.8-8000}{8000}=\mathbf{+4.64\ \%}$$
+```math
+\mathbf I\mathbf Z_{eq}=(2.0-j1.5)(38.4+j191.8)=364.5+j326.0
+```
+
+```math
+\mathbf V_1=8000+364.5+j326.0=8364.5+j326.0=8370.8\angle2.23^\circ\ \text{V}
+```
+
+```math
+\text{RV}=\frac{8370.8-8000}{8000}=\mathbf{+4.64\ \%}
+```
 
 **Los tres casos juntos** (mismo transformador, misma corriente, distinto fp):
 
-| Factor de potencia | $|\mathbf V_1|$ | **RV** | Interpretación |
+| Factor de potencia | $\lvert \mathbf V_1 \rvert$ | **RV** | Interpretación |
 |---|---|---|---|
 | 0.8 **atrasado** (inductivo) | 8370.8 V | **+4.64 %** | el voltaje **cae** bajo carga |
 | 1.0 (resistivo) | 8110.2 V | **+1.38 %** | cae poco |
@@ -450,7 +535,9 @@ en el extremo. También es por lo que **sobrecorregir el factor de potencia es p
 
 ### Fórmula aproximada (útil para estimar rápido)
 
-$$\text{RV}\ \%\approx \frac{I(R_{eq}\cos\varphi \pm X_{eq}\sin\varphi)}{V_2'}\times100 \qquad (+\ \text{atrasado},\ -\ \text{adelantado})$$
+```math
+\text{RV}\ \%\approx \frac{I(R_{eq}\cos\varphi \pm X_{eq}\sin\varphi)}{V_2'}\times100 \qquad (+\ \text{atrasado},\ -\ \text{adelantado})
+```
 
 En p.u. queda aún más limpia: $\text{RV}\approx R_{pu}\cos\varphi\pm X_{pu}\sin\varphi$.
 Verificación del caso 1: $0.012(0.8)+0.0599(0.6)=0.0096+0.0359=0.0455=4.55\%$ ✔ (contra
@@ -464,10 +551,12 @@ Verificación del caso 1: $0.012(0.8)+0.0599(0.6)=0.0096+0.0359=0.0455=4.55\%$ �
 
 | Pérdida | Fórmula | ¿Varía con la carga? | Se mide con |
 |---|---|---|---|
-| **Núcleo** (hierro, en vacío) | $P_{n\acute u}$ = constante | **NO** (depende de $V$ y $f$) | prueba de **vacío** |
+| **Núcleo** (hierro, en vacío) | $P_{\text{núcleo}}$ = constante | **NO** (depende de $V$ y $f$) | prueba de **vacío** |
 | **Cobre** (óhmicas) | $P_{Cu}=I^2R_{eq}$ | **SÍ**, $\propto I^2$ | prueba de **corto** |
 
-$$\boxed{\eta=\frac{P_{sal}}{P_{sal}+P_{Cu}+P_{n\acute u}}=\frac{S_{nom}\,x\cos\varphi}{S_{nom}\,x\cos\varphi+x^2P_{Cu,nom}+P_{n\acute u}}}$$
+```math
+\boxed{\eta=\frac{P_{sal}}{P_{sal}+P_{Cu}+P_{\text{núcleo}}}=\frac{S_{nom}\,x\cos\varphi}{S_{nom}\,x\cos\varphi+x^2P_{Cu,nom}+P_{\text{núcleo}}}}
+```
 
 donde $x$ = **fracción de carga** ($x=1$ es plena carga, $x=0.5$ es media carga).
 
@@ -478,27 +567,49 @@ donde $x$ = **fracción de carga** ($x=1$ es plena carga, $x=0.5$ es media carga
 ### Ejemplo 2.5 — Eficiencia del transformador del Ejemplo 2.3
 
 A plena carga, fp = 0.8 atrasado:
-$$P_{sal}=20\,000(0.8)=16\,000\ \text{W}$$
-$$P_{Cu}=I^2R_{eq}=(2.5)^2(38.4)=240\ \text{W}\quad(\text{= }P_{sc}\text{, como debe ser})$$
-$$P_{n\acute u}=90\ \text{W}\quad(\text{= }P_{oc})$$
-$$\eta=\frac{16\,000}{16\,000+240+90}=\frac{16\,000}{16\,330}=\mathbf{97.98\ \%}$$
+
+```math
+P_{sal}=20\,000(0.8)=16\,000\ \text{W}
+```
+
+```math
+P_{Cu}=I^2R_{eq}=(2.5)^2(38.4)=240\ \text{W}\quad(\text{= }P_{sc}\text{, como debe ser})
+```
+
+```math
+P_{\text{núcleo}}=90\ \text{W}\quad(\text{= }P_{oc})
+```
+
+```math
+\eta=\frac{16\,000}{16\,000+240+90}=\frac{16\,000}{16\,330}=\mathbf{97.98\ \%}
+```
 
 ### 📐 Condición de eficiencia máxima (demostración)
 
 Derivando $\eta$ respecto a $x$ e igualando a cero (o más elegante: minimizando
-$\frac{\text{pérdidas}}{\text{salida}}=\frac{x^2P_{Cu}+P_{n\acute u}}{xS\cos\varphi}$):
+$\frac{\text{pérdidas}}{\text{salida}}=\frac{x^2P_{Cu}+P_{\text{núcleo}}}{xS\cos\varphi}$):
 
-$$\frac{d}{dx}\left(\frac{xP_{Cu}}{S\cos\varphi}+\frac{P_{n\acute u}}{xS\cos\varphi}\right)=\frac{P_{Cu}}{S\cos\varphi}-\frac{P_{n\acute u}}{x^2S\cos\varphi}=0$$
+```math
+\frac{d}{dx}\left(\frac{xP_{Cu}}{S\cos\varphi}+\frac{P_{\text{núcleo}}}{xS\cos\varphi}\right)=\frac{P_{Cu}}{S\cos\varphi}-\frac{P_{\text{núcleo}}}{x^2S\cos\varphi}=0
+```
 
-$$\Longrightarrow\quad x^2P_{Cu,nom}=P_{n\acute u}\quad\Longrightarrow\quad\boxed{x_{\eta max}=\sqrt{\frac{P_{n\acute u}}{P_{Cu,nom}}}}$$
+```math
+\Longrightarrow\quad x^2P_{Cu,nom}=P_{\text{núcleo}}\quad\Longrightarrow\quad\boxed{x_{\eta max}=\sqrt{\frac{P_{\text{núcleo}}}{P_{Cu,nom}}}}
+```
 
 **En palabras: la eficiencia es máxima cuando las pérdidas variables igualan a las fijas.**
 Esta regla vale para transformadores, motores, generadores… y prácticamente cualquier
 máquina. Es **la** regla de eficiencia de todo el curso.
 
 **En el ejemplo:**
-$$x=\sqrt{\frac{90}{240}}=0.612\quad\Rightarrow\quad\text{a 61.2 \% de carga (12.25 kVA)}$$
-$$\eta_{max}=\frac{0.612(20\,000)(0.8)}{0.612(20\,000)(0.8)+90+90}=\frac{9798}{9978}=\mathbf{98.20\ \%}$$
+
+```math
+x=\sqrt{\frac{90}{240}}=0.612\quad\Rightarrow\quad\text{a 61.2 \% de carga (12.25 kVA)}
+```
+
+```math
+\eta_{max}=\frac{0.612(20\,000)(0.8)}{0.612(20\,000)(0.8)+90+90}=\frac{9798}{9978}=\mathbf{98.20\ \%}
+```
 
 > 💡 **Por qué los transformadores se diseñan así:** un transformador de distribución está
 > energizado 8760 h/año pero solo tiene carga alta unas horas al día. Diseñarlo para máxima
@@ -507,9 +618,11 @@ $$\eta_{max}=\frac{0.612(20\,000)(0.8)}{0.612(20\,000)(0.8)+90+90}=\frac{9798}{9
 
 ### Eficiencia de todo el día (all-day efficiency)
 
-$$\eta_{d\acute ia}=\frac{\text{kWh entregados en 24 h}}{\text{kWh entregados}+\text{kWh perdidos en 24 h}}$$
+```math
+\eta_{\text{día}}=\frac{\text{kWh entregados en 24 h}}{\text{kWh entregados}+\text{kWh perdidos en 24 h}}
+```
 
-Con $P_{n\acute u}$ actuando las **24 horas** completas (aunque no haya carga) y $P_{Cu}$
+Con $P_{\text{núcleo}}$ actuando las **24 horas** completas (aunque no haya carga) y $P_{Cu}$
 solo durante las horas con carga, ponderado por $x^2$ en cada tramo.
 
 ---
@@ -534,11 +647,15 @@ secundario: **se pierde el aislamiento galvánico**.
         ○───────┴──────  ← común a ambos
 ```
 
-$$\frac{V_{AT}}{V_{BT}}=\frac{N_{SE}+N_C}{N_C}$$
+```math
+\frac{V_{AT}}{V_{BT}}=\frac{N_{SE}+N_C}{N_C}
+```
 
 ### La ventaja de potencia (esto es lo que preguntan)
 
-$$\boxed{\frac{S_{IO}}{S_W}=\frac{N_{SE}+N_C}{N_{SE}}}$$
+```math
+\boxed{\frac{S_{IO}}{S_W}=\frac{N_{SE}+N_C}{N_{SE}}}
+```
 
 donde $S_{IO}$ es la potencia **que maneja** el autotransformador (entrada/salida) y $S_W$
 es la potencia **que realmente transforma magnéticamente** (la que dimensiona el hierro y
@@ -547,8 +664,13 @@ el cobre).
 **Ejemplo 2.6** — Un transformador de **1 kVA, 120/12 V** se reconecta como autotransformador
 para dar **132/120 V**.
 
-$$N_C\to120\ \text{V},\quad N_{SE}\to12\ \text{V}$$
-$$\frac{S_{IO}}{S_W}=\frac{12+120}{12}=11 \quad\Longrightarrow\quad S_{IO}=11\times1\ \text{kVA}=\mathbf{11\ kVA}$$
+```math
+N_C\to120\ \text{V},\quad N_{SE}\to12\ \text{V}
+```
+
+```math
+\frac{S_{IO}}{S_W}=\frac{12+120}{12}=11 \quad\Longrightarrow\quad S_{IO}=11\times1\ \text{kVA}=\mathbf{11\ kVA}
+```
 
 **El mismo fierro y el mismo cobre manejan 11 veces más potencia.** No hay magia: 10 de
 esas 11 kVA pasan **por conducción directa** (por el cable), no por el campo magnético.
@@ -601,7 +723,11 @@ donde $a=N_1/N_2$ es la relación **por fase** (de los devanados), no de línea.
 > 4. Verifica que el resultado tenga sentido.
 
 **Ejemplo 2.7** — Banco Δ–Y con 3 transformadores de 100 kVA, 13800/7967 V cada uno.
-$$a=\frac{13800}{7967}=1.732$$
+
+```math
+a=\frac{13800}{7967}=1.732
+```
+
 Primario Δ: $V_{\phi}=V_L=13\,800$ V.
 Secundario: $V_\phi=13\,800/1.732=7967$ V; como es Y, $V_L=\sqrt3(7967)=13\,800$ V.
 
@@ -631,7 +757,9 @@ En Y–Δ y Δ–Y el secundario queda desfasado **30°** respecto al primario. 
 Si en un banco Δ–Δ **falla un transformador**, se puede quitar y seguir operando con los
 otros dos. La conexión resultante todavía entrega **potencia trifásica balanceada**.
 
-$$S_{\Delta\ abierta}=\sqrt3\,S_{unidad}=0.577\times S_{\Delta\ cerrada}$$
+```math
+S_{\Delta\ abierta}=\sqrt3\,S_{unidad}=0.577\times S_{\Delta\ cerrada}
+```
 
 **Es decir: pierdes el 42.3 % de la capacidad, no el 33 % que uno esperaría.** Y respecto a
 los dos transformadores que quedan, solo aprovechas el **86.6 %** de su capacidad conjunta.
@@ -643,13 +771,13 @@ en limpio: $S_{V}=\sqrt3 V_LI_{unidad}$ contra $S_{\Delta}=3V_LI_{unidad}$, y
 $\sqrt3/3=1/\sqrt3=0.577$.
 
 Además, en Δ abierta el factor de potencia de las dos unidades es distinto (una opera a
-$\cos(\varphi+30°)$ y la otra a $\cos(\varphi-30°)$), así que se calientan diferente.
+$\cos(\varphi+30^\circ)$ y la otra a $\cos(\varphi-30^\circ)$), así que se calientan diferente.
 
 ### El asunto de la 3.ª armónica (por qué la Δ siempre está presente)
 
 Por la saturación (§1.4), la corriente de magnetización contiene fuerte **3.ª armónica**.
 En un sistema trifásico, las terceras armónicas de las tres fases están **en fase entre
-sí** (son de "secuencia cero": $3\times120°=360°=0°$).
+sí** (son de "secuencia cero": $3\times120^\circ=360^\circ=0^\circ$).
 
 - En un devanado **Δ**, esas corrientes iguales pueden **circular dentro del lazo cerrado**
   y ahí se quedan. El flujo queda senoidal y todo está bien.
@@ -736,7 +864,9 @@ formar un banco trifásico.
 
 La carga se reparte **inversamente proporcional a la impedancia p.u.**:
 
-$$\frac{S_A}{S_B}=\frac{Z_{pu,B}}{Z_{pu,A}}\cdot\frac{S_{nom,A}}{S_{nom,B}}$$
+```math
+\frac{S_A}{S_B}=\frac{Z_{pu,B}}{Z_{pu,A}}\cdot\frac{S_{nom,A}}{S_{nom,B}}
+```
 
 ---
 
@@ -780,21 +910,21 @@ usando un transformador. ¿Qué relación de vueltas necesitas?
 $Z_{base,AT}=2400^2/50\,000=115.2\ \Omega$; $Z_{base,BT}=240^2/50\,000=1.152\ \Omega$.
 (Nota: $115.2/1.152=100=a^2$ ✔)
 
-**P2.2** (a) $R_{pu}=1.2/115.2=0.01042$; $X_{pu}=4.8/115.2=0.04167$; $|Z_{pu}|=0.0429$ (4.29 %).
-(b) $\varphi=-31.79°$; $\mathbf I=20.83\angle{-31.79°}=17.71-j10.97$ A.
+**P2.2** (a) $R_{pu}=1.2/115.2=0.01042$; $X_{pu}=4.8/115.2=0.04167$; $\lvert Z_{pu} \rvert=0.0429$ (4.29 %).
+(b) $\varphi=-31.79^\circ$; $\mathbf I=20.83\angle{-31.79^\circ}=17.71-j10.97$ A.
 $\mathbf I\mathbf Z=(17.71-j10.97)(1.2+j4.8)=(21.25+52.66)+j(85.01-13.16)=73.91+j71.85$.
 $\mathbf V_1=2473.9+j71.85=2474.9$ V → **RV = +3.12 %**.
 (c) $\mathbf I=17.71+j10.97$: $\mathbf I\mathbf Z=(21.25-52.66)+j(85.01+13.16)=-31.41+j98.17$.
 $\mathbf V_1=2368.6+j98.2=2370.6$ V → **RV = −1.23 %** (sube el voltaje).
 
 **P2.3** $a=10$; $I_{1n}=6.52$ A; $I_{2n}=65.2$ A. ✔ (la prueba de corto se hizo a $I_{nom}$).
-*Vacío (en BT):* $R_C=230^2/50=1058\ \Omega$; $|Y|=2.1/230=9.130\times10^{-3}$;
-fp$=50/(230\times2.1)=0.1035$, $\theta=-84.06°$; $B_M=9.130\times10^{-3}\sin(84.06°)=9.081\times10^{-3}$
+*Vacío (en BT):* $R_C=230^2/50=1058\ \Omega$; $\lvert Y \rvert=2.1/230=9.130\times10^{-3}$;
+fp$=50/(230\times2.1)=0.1035$, $\theta=-84.06^\circ$; $B_M=9.130\times10^{-3}\sin(84.06^\circ)=9.081\times10^{-3}$
 → $X_M=110.1\ \Omega$.
 *Referidos a AT* (×100): $R_C'=\mathbf{105.8\ \text{k}\Omega}$, $X_M'=\mathbf{11.01\ \text{k}\Omega}$.
-*Corto (ya en AT):* $|Z_{eq}|=47/6.52=7.209\ \Omega$; $R_{eq}=160/6.52^2=\mathbf{3.764\ \Omega}$;
+*Corto (ya en AT):* $\lvert Z_{eq} \rvert=47/6.52=7.209\ \Omega$; $R_{eq}=160/6.52^2=\mathbf{3.764\ \Omega}$;
 $X_{eq}=\sqrt{7.209^2-3.764^2}=\mathbf{6.150\ \Omega}$.
-*Verificación:* $Z_{base}=2300^2/15\,000=352.7\ \Omega$ → $|Z_{pu}|=7.209/352.7=0.0204=\mathbf{2.04\ \%}$.
+*Verificación:* $Z_{base}=2300^2/15\,000=352.7\ \Omega$ → $\lvert Z_{pu} \rvert=7.209/352.7=0.0204=\mathbf{2.04\ \%}$.
 Un poco bajo pero plausible para un transformador chico. $R_{pu}=1.07\%$, $X_{pu}=1.74\%$.
 
 **P2.4** $P_{sal}=15\,000(0.9)=13\,500$ W; $P_{Cu}=160$ W; $P_{nú}=50$ W.

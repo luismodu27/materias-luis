@@ -62,11 +62,15 @@ La analogía es **útil pero imperfecta**. Cuatro diferencias reales:
 
 ## 1.2 Reluctancia y Ley de Hopkinson
 
-$$\boxed{\mathcal F = \Phi\,\mathcal R} \qquad \mathcal R=\frac{l}{\mu A}=\frac{l}{\mu_r\mu_0 A}\ \left[\frac{\text{A·v}}{\text{Wb}}\right]$$
+```math
+\boxed{\mathcal F = \Phi\,\mathcal R} \qquad \mathcal R=\frac{l}{\mu A}=\frac{l}{\mu_r\mu_0 A}\ \left[\frac{\text{A·v}}{\text{Wb}}\right]
+```
 
 📐 **De dónde sale** (dos líneas, de Ampère y de la definición de flujo):
 
-$$\mathcal F = Ni = H\,l = \frac{B}{\mu}\,l = \frac{\Phi/A}{\mu}\,l = \Phi\underbrace{\frac{l}{\mu A}}_{\mathcal R}$$
+```math
+\mathcal F = Ni = H\,l = \frac{B}{\mu}\,l = \frac{\Phi/A}{\mu}\,l = \Phi\underbrace{\frac{l}{\mu A}}_{\mathcal R}
+```
 
 **Lo que dice la fórmula de $\mathcal R$:**
 
@@ -102,10 +106,16 @@ $l_c=2(a-t)+2(b-t)$.
 ### 1.3.1 Reglas
 
 **En serie** (mismo flujo por todas las secciones):
-$$\mathcal R_{eq}=\mathcal R_1+\mathcal R_2+\cdots \qquad \mathcal F_{total}=\Phi(\mathcal R_1+\mathcal R_2+\cdots)$$
+
+```math
+\mathcal R_{eq}=\mathcal R_1+\mathcal R_2+\cdots \qquad \mathcal F_{total}=\Phi(\mathcal R_1+\mathcal R_2+\cdots)
+```
 
 **En paralelo** (misma fmm, el flujo se reparte):
-$$\frac{1}{\mathcal R_{eq}}=\frac{1}{\mathcal R_1}+\frac{1}{\mathcal R_2}+\cdots$$
+
+```math
+\frac{1}{\mathcal R_{eq}}=\frac{1}{\mathcal R_1}+\frac{1}{\mathcal R_2}+\cdots
+```
 
 **Fuentes de fmm en serie:** si dos bobinas están sobre el mismo núcleo,
 $\mathcal F_{total}=N_1i_1\pm N_2i_2$. El signo depende del sentido de devanado (marcas de
@@ -127,24 +137,44 @@ $l_c=60$ cm, entrehierro $l_g=0.5$ cm, $N=200$ vueltas, $\mu_r=4000$.
 **¿Qué corriente se necesita para tener $B=1.0$ T en el entrehierro?**
 
 **Paso 1 — Flujo** (es el mismo en hierro y aire; están en serie):
-$$A=0.05\times0.05=2.5\times10^{-3}\ \text{m}^2 \qquad \Phi=BA=1.0\times2.5\times10^{-3}=2.5\ \text{mWb}$$
+
+```math
+A=0.05\times0.05=2.5\times10^{-3}\ \text{m}^2 \qquad \Phi=BA=1.0\times2.5\times10^{-3}=2.5\ \text{mWb}
+```
 
 **Paso 2 — Reluctancia del hierro:**
-$$\mathcal R_c=\frac{0.60}{(4000)(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.60}{1.2566\times10^{-5}}=4.775\times10^{4}\ \text{A·v/Wb}$$
+
+```math
+\mathcal R_c=\frac{0.60}{(4000)(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.60}{1.2566\times10^{-5}}=4.775\times10^{4}\ \text{A·v/Wb}
+```
 
 **Paso 3 — Reluctancia del entrehierro:**
-$$\mathcal R_g=\frac{0.005}{(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.005}{3.1416\times10^{-9}}=1.5915\times10^{6}\ \text{A·v/Wb}$$
+
+```math
+\mathcal R_g=\frac{0.005}{(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.005}{3.1416\times10^{-9}}=1.5915\times10^{6}\ \text{A·v/Wb}
+```
 
 **Paso 4 — Serie:**
-$$\mathcal R_{eq}=4.775\times10^{4}+1.5915\times10^{6}=1.6393\times10^{6}\ \text{A·v/Wb}$$
+
+```math
+\mathcal R_{eq}=4.775\times10^{4}+1.5915\times10^{6}=1.6393\times10^{6}\ \text{A·v/Wb}
+```
 
 **Paso 5 — fmm y corriente:**
-$$\mathcal F=\Phi\mathcal R_{eq}=(2.5\times10^{-3})(1.6393\times10^{6})=4098\ \text{A·v}$$
-$$i=\frac{\mathcal F}{N}=\frac{4098}{200}=\mathbf{20.5\ A}$$
+
+```math
+\mathcal F=\Phi\mathcal R_{eq}=(2.5\times10^{-3})(1.6393\times10^{6})=4098\ \text{A·v}
+```
+
+```math
+i=\frac{\mathcal F}{N}=\frac{4098}{200}=\mathbf{20.5\ A}
+```
 
 ### 🔑 La lección del ejemplo (no la olvides)
 
-$$\frac{\mathcal R_g}{\mathcal R_{eq}}=\frac{1.5915\times10^6}{1.6393\times10^6}=\mathbf{97.1\ \%}$$
+```math
+\frac{\mathcal R_g}{\mathcal R_{eq}}=\frac{1.5915\times10^6}{1.6393\times10^6}=\mathbf{97.1\ \%}
+```
 
 **El 0.5 cm de aire se lleva el 97 % de la fmm; los 60 cm de hierro solo el 2.9 %.**
 Repartición de la fmm: 3979 A·v en el aire, 119 A·v en el hierro.
@@ -165,7 +195,9 @@ Tres consecuencias que verás una y otra vez:
 En el entrehierro las líneas de campo se "abren", así que el área efectiva es mayor que la
 del núcleo. La corrección práctica estándar es sumar $l_g$ a cada dimensión:
 
-$$A_g\approx(a+l_g)(b+l_g)$$
+```math
+A_g\approx(a+l_g)(b+l_g)
+```
 
 En el ejemplo: $A_g=(0.055)(0.055)=3.025\times10^{-3}$ m², lo que baja $\mathcal R_g$ a
 $1.315\times10^6$ y la corriente a **17.0 A** (¡17 % menos!). No es despreciable.
@@ -291,18 +323,24 @@ servos). 🔧
 
 📐 La energía que entrega la fuente al campo por unidad de volumen, entre dos estados:
 
-$$w=\int H\,dB \quad\left[\frac{\text{J}}{\text{m}^3}\right]$$
+```math
+w=\int H\,dB \quad\left[\frac{\text{J}}{\text{m}^3}\right]
+```
 
 Recorrer un ciclo completo del lazo hace que esa integral **no valga cero** (porque el
 camino de ida difiere del de vuelta). Lo que sobra es el **área encerrada**, y se convierte
 en **calor**. Es energía gastada en mover paredes de dominio contra el rozamiento interno
 del cristal.
 
-$$P_h = (\text{área del lazo})\times f\times(\text{volumen})$$
+```math
+P_h = (\text{área del lazo})\times f\times(\text{volumen})
+```
 
 De ahí la **fórmula empírica de Steinmetz**:
 
-$$\boxed{P_h=k_h\,f\,B_{max}^{\,n}} \qquad n\approx1.5-2.5\ \ (\text{típico }1.6)$$
+```math
+\boxed{P_h=k_h\,f\,B_{max}^{\,n}} \qquad n\approx1.5-2.5\ \ (\text{típico }1.6)
+```
 
 **Depende linealmente de $f$**: cada ciclo cuesta la misma área, y hay $f$ ciclos por segundo.
 
@@ -331,7 +369,9 @@ Se construye el núcleo con **láminas delgadas aisladas entre sí** (barniz u �
 apiladas en la dirección del flujo. Cada lámina es un camino cerrado mucho más pequeño →
 menos voltaje inducido por lámina y más resistencia → mucho menos corriente.
 
-$$\boxed{P_e=k_e\,f^2\,B_{max}^2\,t^2\,\text{(volumen)}}$$
+```math
+\boxed{P_e=k_e\,f^2\,B_{max}^2\,t^2\,\text{(volumen)}}
+```
 
 donde $t$ es el **espesor de la lámina**.
 
@@ -350,7 +390,9 @@ donde $t$ es el **espesor de la lámina**.
 
 ### 1.6.3 Pérdidas totales en el núcleo y su separación
 
-$$P_{n\acute ucleo}=P_h+P_e=k_hfB_{max}^n+k_ef^2B_{max}^2$$
+```math
+P_{\text{núcleo}}=P_h+P_e=k_hfB_{max}^n+k_ef^2B_{max}^2
+```
 
 Se llaman también **pérdidas en vacío** o **pérdidas de hierro**. Son prácticamente
 **constantes** mientras el voltaje y la frecuencia lo sean, sin importar la carga. Esto es
@@ -363,15 +405,25 @@ constante**. Separa histéresis y Foucault a 60 Hz.
 
 A $B_{max}$ constante, $P=k_1f+k_2f^2$. Divide todo entre $f$ para linealizar:
 
-$$\frac{P}{f}=k_1+k_2f$$
+```math
+\frac{P}{f}=k_1+k_2f
+```
 
-$$\text{60 Hz:}\quad \frac{60}{60}=1.0=k_1+60k_2$$
-$$\text{30 Hz:}\quad \frac{24}{30}=0.8=k_1+30k_2$$
+```math
+\text{60 Hz:}\quad \frac{60}{60}=1.0=k_1+60k_2
+```
+
+```math
+\text{30 Hz:}\quad \frac{24}{30}=0.8=k_1+30k_2
+```
 
 Restando: $0.2=30k_2\Rightarrow k_2=6.667\times10^{-3}$, y $k_1=1.0-60(6.667\times10^{-3})=0.6$.
 
 **A 60 Hz:**
-$$P_h=k_1f=0.6(60)=\mathbf{36\ W}\qquad P_e=k_2f^2=6.667\times10^{-3}(3600)=\mathbf{24\ W}$$
+
+```math
+P_h=k_1f=0.6(60)=\mathbf{36\ W}\qquad P_e=k_2f^2=6.667\times10^{-3}(3600)=\mathbf{24\ W}
+```
 
 Comprobación: $36+24=60$ W ✔ (y a 30 Hz: $18+6=24$ W ✔).
 
@@ -387,7 +439,9 @@ Comprobación: $36+24=60$ W ✔ (y a 30 Hz: $18+6=24$ W ✔).
 
 ### 1.7.1 Inductancia desde el circuito magnético
 
-$$L=\frac{\lambda}{i}=\frac{N\Phi}{i}=\frac{N(Ni/\mathcal R)}{i}=\boxed{\frac{N^2}{\mathcal R}}$$
+```math
+L=\frac{\lambda}{i}=\frac{N\Phi}{i}=\frac{N(Ni/\mathcal R)}{i}=\boxed{\frac{N^2}{\mathcal R}}
+```
 
 **Tres lecturas inmediatas:**
 
@@ -402,11 +456,15 @@ Del Ejemplo 1.1: $L=\dfrac{200^2}{1.6393\times10^6}=24.4$ mH.
 
 ### 1.7.2 Energía almacenada
 
-$$W=\int_0^{\lambda}i\,d\lambda \xrightarrow{\ L\ \text{constante}\ } \boxed{W=\tfrac12Li^2=\tfrac12\frac{\lambda^2}{L}}$$
+```math
+W=\int_0^{\lambda}i\,d\lambda \xrightarrow{\ L\ \text{constante}\ } \boxed{W=\tfrac12Li^2=\tfrac12\frac{\lambda^2}{L}}
+```
 
 **Densidad de energía** (por unidad de volumen):
 
-$$\boxed{w=\frac{B^2}{2\mu}=\frac{BH}{2}\ \left[\frac{\text{J}}{\text{m}^3}\right]}$$
+```math
+\boxed{w=\frac{B^2}{2\mu}=\frac{BH}{2}\ \left[\frac{\text{J}}{\text{m}^3}\right]}
+```
 
 ### 🔑 La energía vive en el ENTREHIERRO, no en el hierro
 
@@ -444,15 +502,21 @@ el entrehierro tiende a **cerrarse**.
 
 **Con corriente constante** (usando la **coenergía** $W'$):
 
-$$\boxed{F=\left.\frac{\partial W'(i,x)}{\partial x}\right|_{i=cte}}\qquad \boxed{\tau=\left.\frac{\partial W'(i,\theta)}{\partial\theta}\right|_{i=cte}}$$
+```math
+\boxed{F=\left.\frac{\partial W'(i,x)}{\partial x}\right|_{i=cte}}\qquad \boxed{\tau=\left.\frac{\partial W'(i,\theta)}{\partial\theta}\right|_{i=cte}}
+```
 
 **Con flujo constante** (usando la energía $W$):
 
-$$F=-\left.\frac{\partial W(\lambda,x)}{\partial x}\right|_{\lambda=cte}$$
+```math
+F=-\left.\frac{\partial W(\lambda,x)}{\partial x}\right|_{\lambda=cte}
+```
 
 En el caso **lineal** (sin saturación), $W'=W=\tfrac12Li^2$, y entonces:
 
-$$\boxed{F=\frac{1}{2}i^2\frac{dL}{dx}}\qquad\qquad \boxed{\tau=\frac{1}{2}i^2\frac{dL}{d\theta}}$$
+```math
+\boxed{F=\frac{1}{2}i^2\frac{dL}{dx}}\qquad\qquad \boxed{\tau=\frac{1}{2}i^2\frac{dL}{d\theta}}
+```
 
 > ⚠️ Los dos signos y las dos variables (¿$W$ o $W'$? ¿$i$ o $\lambda$ constante?) confunden
 > a todo el mundo. **En el caso lineal las dos fórmulas dan el mismo resultado**, así que
@@ -463,7 +527,9 @@ $$\boxed{F=\frac{1}{2}i^2\frac{dL}{dx}}\qquad\qquad \boxed{\tau=\frac{1}{2}i^2\f
 
 Para un entrehierro de área $A$ y densidad $B$, la fuerza de atracción por entrehierro es:
 
-$$\boxed{F=\frac{B^2A}{2\mu_0}}$$
+```math
+\boxed{F=\frac{B^2A}{2\mu_0}}
+```
 
 📐 **Derivación en 3 líneas:** la energía en el gap es $W=\frac{B^2}{2\mu_0}(A\,x)$. Cerrar
 el gap una distancia $dx$ libera $dW=\frac{B^2A}{2\mu_0}dx$, y trabajo = fuerza × distancia,
@@ -472,11 +538,15 @@ así que $F=\frac{B^2A}{2\mu_0}$.
 **Ejemplo 1.3** — Electroimán en U del Ejemplo 1.1 ($A=25$ cm², $B=1.0$ T). ¿Cuánto peso
 levanta?
 
-$$F_{\text{por gap}}=\frac{(1.0)^2(2.5\times10^{-3})}{2(4\pi\times10^{-7})}=994.7\ \text{N}$$
+```math
+F_{\text{por gap}}=\frac{(1.0)^2(2.5\times10^{-3})}{2(4\pi\times10^{-7})}=994.7\ \text{N}
+```
 
 Una U tiene **dos** entrehierros (dos polos tocando la placa):
 
-$$F_{total}=2(994.7)=1989\ \text{N}=\mathbf{203\ kgf}$$
+```math
+F_{total}=2(994.7)=1989\ \text{N}=\mathbf{203\ kgf}
+```
 
 > 💡 **$F\propto B^2$**: duplicar el flujo **cuadruplica** la fuerza. Y como $B$ satura en
 > ~1.8 T, existe un **límite físico duro** de ~$1.3\times10^6$ N/m² ≈ **13 kgf/cm²** para
@@ -494,7 +564,9 @@ reluctancia**, y es la base de:
 - Una parte del par de los motores **síncronos de polos salientes** (§4.8) y de los
   **IPMSM** de autos eléctricos.
 
-$$\tau_{rel}=\frac{1}{2}i^2\frac{dL}{d\theta}$$
+```math
+\tau_{rel}=\frac{1}{2}i^2\frac{dL}{d\theta}
+```
 
 **Consecuencia:** solo hay par **mientras $L$ cambia con la posición**. En la posición
 alineada $dL/d\theta=0$ → par cero. Por eso un SRM **necesita conmutación electrónica
@@ -507,7 +579,9 @@ siguiente. 🔧
 
 Este es el marco conceptual que une **todo** el curso.
 
-$$\boxed{\underbrace{W_{elec}}_{\text{entra}} = \underbrace{W_{mec}}_{\text{sale}} + \underbrace{\Delta W_{campo}}_{\text{se guarda}} + \underbrace{W_{p\acute erdidas}}_{\text{se disipa}}}$$
+```math
+\boxed{\underbrace{W_{elec}}_{\text{entra}} = \underbrace{W_{mec}}_{\text{sale}} + \underbrace{\Delta W_{campo}}_{\text{se guarda}} + \underbrace{W_{\text{pérdidas}}}_{\text{se disipa}}}
+```
 
 En forma de potencias, para un **motor**:
 
@@ -531,15 +605,17 @@ En forma de potencias, para un **motor**:
 | Pérdida | Símbolo | Origen | ¿Depende de la carga? |
 |---|---|---|---|
 | **Cobre** (óhmicas, $I^2R$) | $P_{Cu}$ | resistencia de los devanados | **Sí**, $\propto I^2$ |
-| **Núcleo** (hierro) | $P_{n\acute u}$ | histéresis + Foucault | **No** (depende de $V$ y $f$) |
+| **Núcleo** (hierro) | $P_{\text{núcleo}}$ | histéresis + Foucault | **No** (depende de $V$ y $f$) |
 | **Mecánicas** | $P_{mec}$ | fricción de rodamientos + ventilación | No (depende de $n$) |
 | **Dispersas** (adicionales) | $P_{disp}$ | armónicas, flujos parásitos, efecto piel | Sí; se estima en **1 % de la salida** |
 
-$$\eta=\frac{P_{salida}}{P_{entrada}}=\frac{P_{salida}}{P_{salida}+\sum P_{p\acute erdidas}}$$
+```math
+\eta=\frac{P_{salida}}{P_{entrada}}=\frac{P_{salida}}{P_{salida}+\sum P_{\text{pérdidas}}}
+```
 
 > 🔴 **Regla de oro de eficiencia (vale para toda la materia):**
 > **la eficiencia es máxima cuando las pérdidas variables igualan a las fijas**, es decir,
-> cuando $P_{Cu}=P_{n\acute u}+P_{mec}$. Se demuestra en §2.9 derivando $\eta$ respecto a la
+> cuando $P_{Cu}=P_{\text{núcleo}}+P_{mec}$. Se demuestra en §2.9 derivando $\eta$ respecto a la
 > carga. Es la razón de que los transformadores se diseñen para máxima eficiencia a ~60–70 %
 > de carga y no al 100 %.
 

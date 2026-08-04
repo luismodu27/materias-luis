@@ -45,24 +45,43 @@ leerla es una habilidad profesional concreta que se evalúa en examen y se usa t
 ### Cálculos que puedes hacer solo con la placa
 
 **1. Potencia de entrada y consumo real**
-$$P_{ent}=\frac{P_{sal}}{\eta}=\frac{25(746)}{0.936}=19\,925\ \text{W}\approx19.9\ \text{kW}$$
+
+```math
+P_{ent}=\frac{P_{sal}}{\eta}=\frac{25(746)}{0.936}=19\,925\ \text{W}\approx19.9\ \text{kW}
+```
 
 **2. Verificación de la corriente nominal**
-$$I=\frac{P_{ent}}{\sqrt3\,V_L\cos\varphi}=\frac{19\,925}{\sqrt3(460)(0.85)}=29.4\ \text{A}$$
+
+```math
+I=\frac{P_{ent}}{\sqrt3\,V_L\cos\varphi}=\frac{19\,925}{\sqrt3(460)(0.85)}=29.4\ \text{A}
+```
+
 ✔ Coincide razonablemente con los 30.8 A de placa (la diferencia es el redondeo del
 fabricante y su margen).
 
 **3. Par nominal**
-$$\tau=\frac{25(746)}{1760\cdot\frac{2\pi}{60}}=\frac{18\,650}{184.3}=\mathbf{101.2\ \text{N·m}}$$
+
+```math
+\tau=\frac{25(746)}{1760\cdot\frac{2\pi}{60}}=\frac{18\,650}{184.3}=\mathbf{101.2\ \text{N·m}}
+```
 
 **4. Corriente de arranque (con el código)**
-$$S_{RB}=25\ \text{HP}\times6.0\ \frac{\text{kVA}}{\text{HP}}=150\ \text{kVA}\ \Rightarrow\ I_{arr}=\frac{150\,000}{\sqrt3(460)}=\mathbf{188\ A}=6.1\times I_{nom}$$
+
+```math
+S_{RB}=25\ \text{HP}\times6.0\ \frac{\text{kVA}}{\text{HP}}=150\ \text{kVA}\ \Rightarrow\ I_{arr}=\frac{150\,000}{\sqrt3(460)}=\mathbf{188\ A}=6.1\times I_{nom}
+```
 
 **5. Número de polos y deslizamiento**
-$$n_s=1800\ \text{(el múltiplo de }120f/P\text{ más cercano por arriba)}\ \Rightarrow\ P=4,\ s=\frac{1800-1760}{1800}=2.2\ \%$$
+
+```math
+n_s=1800\ \text{(el múltiplo de }120f/P\text{ más cercano por arriba)}\ \Rightarrow\ P=4,\ s=\frac{1800-1760}{1800}=2.2\ \%
+```
 
 **6. Reactivos que consume (para dimensionar capacitores)**
-$$Q=P_{ent}\tan(\arccos 0.85)=19\,925(0.620)=12.35\ \text{kvar}$$
+
+```math
+Q=P_{ent}\tan(\arccos 0.85)=19\,925(0.620)=12.35\ \text{kvar}
+```
 
 ### Clases de aislamiento (norma NEMA/IEC)
 

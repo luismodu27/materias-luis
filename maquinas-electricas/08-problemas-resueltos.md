@@ -26,9 +26,18 @@ $\mu_r=3000$. Con $i=3$ A, halla: (a) las reluctancias, (b) el flujo, (c) $B$, (
 <details><summary>Solución</summary>
 
 **(a)**
-$$\mathcal R_c=\frac{0.45}{(3000)(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.45}{4.524\times10^{-6}}=9.947\times10^{4}\ \text{A·v/Wb}$$
-$$\mathcal R_g=\frac{0.001}{(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.001}{1.508\times10^{-9}}=6.631\times10^{5}\ \text{A·v/Wb}$$
-$$\mathcal R_{eq}=7.626\times10^{5}\ \text{A·v/Wb}$$
+
+```math
+\mathcal R_c=\frac{0.45}{(3000)(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.45}{4.524\times10^{-6}}=9.947\times10^{4}\ \text{A·v/Wb}
+```
+
+```math
+\mathcal R_g=\frac{0.001}{(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.001}{1.508\times10^{-9}}=6.631\times10^{5}\ \text{A·v/Wb}
+```
+
+```math
+\mathcal R_{eq}=7.626\times10^{5}\ \text{A·v/Wb}
+```
 
 **(b)** $\mathcal F=Ni=350(3)=1050$ A·v → $\Phi=\dfrac{1050}{7.626\times10^5}=\mathbf{1.377\ \text{mWb}}$
 
@@ -54,13 +63,22 @@ las pérdidas por histéresis y por corrientes de Foucault a 60 Hz.**
 <details><summary>Solución</summary>
 
 Con $B_{max}$ constante: $P=k_1f+k_2f^2$. Dividimos entre $f$ para **linealizar**:
-$$\frac{P}{f}=k_1+k_2f$$
-$$\text{60 Hz: } \frac{240}{60}=4.000=k_1+60k_2 \qquad \text{30 Hz: } \frac{100}{30}=3.333=k_1+30k_2$$
+
+```math
+\frac{P}{f}=k_1+k_2f
+```
+
+```math
+\text{60 Hz: } \frac{240}{60}=4.000=k_1+60k_2 \qquad \text{30 Hz: } \frac{100}{30}=3.333=k_1+30k_2
+```
 
 Restando: $0.667=30k_2\Rightarrow k_2=0.02222$, $k_1=4.000-60(0.02222)=2.667$
 
 **A 60 Hz:**
-$$P_h=k_1f=2.667(60)=\mathbf{160\ W}\qquad P_e=k_2f^2=0.02222(3600)=\mathbf{80\ W}$$
+
+```math
+P_h=k_1f=2.667(60)=\mathbf{160\ W}\qquad P_e=k_2f^2=0.02222(3600)=\mathbf{80\ W}
+```
 
 Comprobación: $160+80=240$ ✔ · A 30 Hz: $80+20=100$ ✔
 
@@ -81,13 +99,22 @@ una sección de 30 cm². (a) ¿Qué densidad de flujo se necesita? (b) ¿Es fact
 <details><summary>Solución</summary>
 
 **(a)** Peso $=400(9.81)=3924$ N, repartido en **2 polos** → 1962 N por polo.
-$$F=\frac{B^2A}{2\mu_0}\Rightarrow B=\sqrt{\frac{2\mu_0F}{A}}=\sqrt{\frac{2(1.2566\times10^{-6})(1962)}{30\times10^{-4}}}=\sqrt{1.6437}=\mathbf{1.282\ T}$$
+
+```math
+F=\frac{B^2A}{2\mu_0}\Rightarrow B=\sqrt{\frac{2\mu_0F}{A}}=\sqrt{\frac{2(1.2566\times10^{-6})(1962)}{30\times10^{-4}}}=\sqrt{1.6437}=\mathbf{1.282\ T}
+```
 
 **(b)** **Sí**: 1.28 T está por debajo del codo de saturación del acero (~1.5–1.8 T).
 
 **(c)** Hay **dos** entrehierros en serie (uno por polo). Con hierro despreciable:
-$$\mathcal F=2H_gl_g=2\frac{B}{\mu_0}l_g=2\frac{1.282}{1.2566\times10^{-6}}(0.0002)=408.1\ \text{A·v}$$
-$$i=\frac{408.1}{800}=\mathbf{0.51\ A}$$
+
+```math
+\mathcal F=2H_gl_g=2\frac{B}{\mu_0}l_g=2\frac{1.282}{1.2566\times10^{-6}}(0.0002)=408.1\ \text{A·v}
+```
+
+```math
+i=\frac{408.1}{800}=\mathbf{0.51\ A}
+```
 
 > 💡 Con solo 0.2 mm de entrehierro basta medio ampere. **Con 2 mm harían falta 5.1 A**
 > (10 veces más) para la misma fuerza. Por eso las caras polares de un electroimán se
@@ -105,7 +132,10 @@ bobina lleva 2 A. (a) Halla la fuerza en $x=2$ mm. (b) ¿En qué dirección act�
 <details><summary>Solución</summary>
 
 **(a)** $\dfrac{dL}{dx}=-\dfrac{0.25}{(0.001+x)^2}$. En $x=0.002$: $\dfrac{dL}{dx}=-\dfrac{0.25}{(0.003)^2}=-27\,778$ H/m
-$$F=\tfrac12i^2\frac{dL}{dx}=\tfrac12(4)(-27\,778)=\mathbf{-55\,556\ N}$$
+
+```math
+F=\tfrac12i^2\frac{dL}{dx}=\tfrac12(4)(-27\,778)=\mathbf{-55\,556\ N}
+```
 
 **(b)** El signo negativo significa que actúa en el sentido de **disminuir $x$**: **el
 émbolo es jalado hacia adentro, cerrando el entrehierro**. Siempre es así — el sistema busca
@@ -129,7 +159,10 @@ mismo voltaje? (c) ¿A qué voltaje sí se podría conectar a 50 Hz?**
 <details><summary>Solución</summary>
 
 **(a)** $\Phi_{max}=\dfrac{V}{4.44fN}=\dfrac{13\,800}{4.44(60)(2500)}=\dfrac{13\,800}{666\,000}=0.02072$ Wb
-$$B_{max}=\frac{0.02072}{140\times10^{-4}}=\mathbf{1.48\ T}\quad\text{✔ diseño correcto}$$
+
+```math
+B_{max}=\frac{0.02072}{140\times10^{-4}}=\mathbf{1.48\ T}\quad\text{✔ diseño correcto}
+```
 
 **(b)** $B_{max}\propto V/f$. A 50 Hz con el mismo voltaje: $B_{max}=1.48\times\dfrac{60}{50}=\mathbf{1.78\ T}$
 → **el núcleo entra en saturación**: la corriente de magnetización se dispara (puede
@@ -137,7 +170,11 @@ multiplicarse por 5–10), el transformador zumba fuerte, se sobrecalienta y pue
 **No se debe hacer.**
 
 **(c)** Se debe conservar $V/f=13\,800/60=230$ V/Hz:
-$$V_{50Hz}=230\times50=\mathbf{11\,500\ V}$$
+
+```math
+V_{50Hz}=230\times50=\mathbf{11\,500\ V}
+```
+
 El transformador funcionaría perfecto, pero su capacidad en kVA baja proporcionalmente
 (mismo límite de corriente, menos voltaje).
 </details>
@@ -154,23 +191,48 @@ El transformador funcionaría perfecto, pero su capacidad en kVA baja proporcion
 
 <details><summary>Solución</summary>
 
-$$a=\frac{4800}{240}=20\qquad I_{1n}=\frac{75\,000}{4800}=15.625\ \text{A}\qquad I_{2n}=312.5\ \text{A}$$
+```math
+a=\frac{4800}{240}=20\qquad I_{1n}=\frac{75\,000}{4800}=15.625\ \text{A}\qquad I_{2n}=312.5\ \text{A}
+```
+
 ✔ La prueba de corto se hizo exactamente a corriente nominal.
 
 **Rama de excitación (en BT):**
-$$R_C=\frac{240^2}{320}=180\ \Omega\qquad |Y|=\frac{3.6}{240}=0.015\ \text{S}$$
-$$B_M=\sqrt{0.015^2-\left(\tfrac{1}{180}\right)^2}=\sqrt{2.25\times10^{-4}-3.086\times10^{-5}}=0.013933\ \text{S}$$
-$$X_M=\frac{1}{0.013933}=71.77\ \Omega$$
+
+```math
+R_C=\frac{240^2}{320}=180\ \Omega\qquad \lvert Y \rvert=\frac{3.6}{240}=0.015\ \text{S}
+```
+
+```math
+B_M=\sqrt{0.015^2-\left(\tfrac{1}{180}\right)^2}=\sqrt{2.25\times10^{-4}-3.086\times10^{-5}}=0.013933\ \text{S}
+```
+
+```math
+X_M=\frac{1}{0.013933}=71.77\ \Omega
+```
 
 **Referidas a AT (× $a^2=400$):**
-$$\boxed{R_C'=72\,000\ \Omega=72\ \text{k}\Omega}\qquad \boxed{X_M'=28\,708\ \Omega=28.7\ \text{k}\Omega}$$
+
+```math
+\boxed{R_C'=72\,000\ \Omega=72\ \text{k}\Omega}\qquad \boxed{X_M'=28\,708\ \Omega=28.7\ \text{k}\Omega}
+```
 
 **Rama serie (ya en AT):**
-$$|Z_{eq}|=\frac{165}{15.625}=10.56\ \Omega\qquad R_{eq}=\frac{610}{15.625^2}=\boxed{2.499\ \Omega}$$
-$$X_{eq}=\sqrt{10.56^2-2.499^2}=\boxed{10.26\ \Omega}$$
+
+```math
+\lvert Z_{eq} \rvert=\frac{165}{15.625}=10.56\ \Omega\qquad R_{eq}=\frac{610}{15.625^2}=\boxed{2.499\ \Omega}
+```
+
+```math
+X_{eq}=\sqrt{10.56^2-2.499^2}=\boxed{10.26\ \Omega}
+```
 
 **Verificación en p.u.:** $Z_{base}=\dfrac{4800^2}{75\,000}=307.2\ \Omega$
-$$R_{pu}=0.0081\quad X_{pu}=0.0334\quad |Z_{pu}|=\mathbf{0.0344=3.44\ \%}\ \text{✔ rango normal}$$
+
+```math
+R_{pu}=0.0081\quad X_{pu}=0.0334\quad \lvert Z_{pu} \rvert=\mathbf{0.0344=3.44\ \%}\ \text{✔ rango normal}
+```
+
 </details>
 
 ---
@@ -183,24 +245,37 @@ atrasado), la carga de máxima eficiencia y $\eta_{max}$.**
 
 <details><summary>Solución</summary>
 
-$\mathbf Z_{eq}=2.499+j10.26$, $\mathbf V_2'=4800\angle0°$, $I=15.625$ A.
+$\mathbf Z_{eq}=2.499+j10.26$, $\mathbf V_2'=4800\angle0^\circ$, $I=15.625$ A.
 
-| fp | $\mathbf I$ | $|\mathbf V_1|$ | **RV** |
+| fp | $\mathbf I$ | $\lvert \mathbf V_1 \rvert$ | **RV** |
 |---|---|---|---|
 | 0.85 atrasado | $13.28-j8.23$ | 4919.0 V | **+2.48 %** |
 | 1.0 | $15.625$ | 4841.7 V | **+0.87 %** |
 | 0.85 adelantado | $13.28+j8.23$ | 4751.3 V | **−1.01 %** |
 
 *Cálculo del primero:* $\mathbf I\mathbf Z_{eq}=(13.28-j8.23)(2.499+j10.26)=117.6+j115.7$,
-$\mathbf V_1=4917.6+j115.7$, $|\mathbf V_1|=4919.0$ V.
+$\mathbf V_1=4917.6+j115.7$, $\lvert \mathbf V_1 \rvert=4919.0$ V.
 
 **Eficiencia a plena carga (fp 0.85):**
-$$P_{sal}=75\,000(0.85)=63\,750\ \text{W}\quad P_{Cu}=610\ \text{W}\quad P_{n\acute u}=320\ \text{W}$$
-$$\eta=\frac{63\,750}{63\,750+930}=\mathbf{98.56\ \%}$$
+
+```math
+P_{sal}=75\,000(0.85)=63\,750\ \text{W}\quad P_{Cu}=610\ \text{W}\quad P_{\text{núcleo}}=320\ \text{W}
+```
+
+```math
+\eta=\frac{63\,750}{63\,750+930}=\mathbf{98.56\ \%}
+```
 
 **Máxima eficiencia:**
-$$x=\sqrt{\frac{320}{610}}=0.724\ \Rightarrow\ \mathbf{54.3\ kVA\ (72.4\ \%\ de\ carga)}$$
-$$\eta_{max}=\frac{0.724(75\,000)(0.85)}{0.724(75\,000)(0.85)+320+320}=\frac{46\,173}{46\,813}=\mathbf{98.63\ \%}$$
+
+```math
+x=\sqrt{\frac{320}{610}}=0.724\ \Rightarrow\ \mathbf{54.3\ kVA\ (72.4\ \%\ de\ carga)}
+```
+
+```math
+\eta_{max}=\frac{0.724(75\,000)(0.85)}{0.724(75\,000)(0.85)+320+320}=\frac{46\,173}{46\,813}=\mathbf{98.63\ \%}
+```
+
 </details>
 
 ---
@@ -215,8 +290,15 @@ cuánta por transformación? (c) ¿Cuál es su corriente de salida nominal?**
 
 $N_C \to 480$ V (devanado común), $N_{SE}\to120$ V (devanado serie).
 
-**(a)** $$\frac{S_{IO}}{S_W}=\frac{N_{SE}+N_C}{N_{SE}}=\frac{120+480}{120}=5$$
-$$S_{IO}=5\times10=\mathbf{50\ kVA}$$
+**(a)**
+
+```math
+\frac{S_{IO}}{S_W}=\frac{N_{SE}+N_C}{N_{SE}}=\frac{120+480}{120}=5
+```
+
+```math
+S_{IO}=5\times10=\mathbf{50\ kVA}
+```
 
 **(b)** Por **transformación magnética**: 10 kVA (lo que puede el hierro y el cobre).
 Por **conducción directa**: $50-10=\mathbf{40\ kVA}$ (pasan por el cable sin transformarse).
@@ -245,7 +327,10 @@ $a=\dfrac{7620}{277}=27.51$ (relación **por fase**)
 **(b)** $S_{banco}=3(250)=\mathbf{750\ kVA}$
 
 **(c)**
-$$I_{L,prim}=\frac{750\,000}{\sqrt3(7620)}=\mathbf{56.8\ A}\qquad I_{L,sec}=\frac{750\,000}{\sqrt3(479.8)}=\mathbf{902.5\ A}$$
+
+```math
+I_{L,prim}=\frac{750\,000}{\sqrt3(7620)}=\mathbf{56.8\ A}\qquad I_{L,sec}=\frac{750\,000}{\sqrt3(479.8)}=\mathbf{902.5\ A}
+```
 
 **Verificación:** $\dfrac{902.5}{56.8}=15.9=\dfrac{7620}{479.8}$ ✔ (la relación de corrientes
 es la inversa de la de voltajes de línea).
@@ -269,14 +354,26 @@ es la inversa de la de voltajes de línea).
 
 La carga se reparte **inversamente a la impedancia en una base común**. Tomando 300 kVA
 como base:
-$$Z_{T1}=4.0\ \%\qquad Z_{T2}=5.0\%\times\frac{300}{200}=7.5\ \%$$
+
+```math
+Z_{T1}=4.0\ \%\qquad Z_{T2}=5.0\%\times\frac{300}{200}=7.5\ \%
+```
 
 Corrientes (y potencias) inversamente proporcionales:
-$$\frac{S_1}{S_2}=\frac{7.5}{4.0}=1.875$$
-$$S_1=400\left(\frac{1.875}{2.875}\right)=\mathbf{260.9\ kVA}\qquad S_2=400\left(\frac{1}{2.875}\right)=\mathbf{139.1\ kVA}$$
+
+```math
+\frac{S_1}{S_2}=\frac{7.5}{4.0}=1.875
+```
+
+```math
+S_1=400\left(\frac{1.875}{2.875}\right)=\mathbf{260.9\ kVA}\qquad S_2=400\left(\frac{1}{2.875}\right)=\mathbf{139.1\ kVA}
+```
 
 **Carga relativa:**
-$$T1:\ \frac{260.9}{300}=87.0\ \%\qquad T2:\ \frac{139.1}{200}=69.6\ \%$$
+
+```math
+T1:\ \frac{260.9}{300}=87.0\ \%\qquad T2:\ \frac{139.1}{200}=69.6\ \%
+```
 
 **Ninguno se sobrecarga**, pero **el reparto es desigual**: T1 trabaja más. La capacidad
 total instalada es 500 kVA pero **no se pueden aprovechar los 500** — al llegar T1 al 100 %
@@ -300,21 +397,44 @@ vacío y la regulación de velocidad.**
 <details><summary>Solución</summary>
 
 **(a)**
-$$I_F=\frac{240}{80}=3.0\ \text{A}\qquad I_A=45-3=42.0\ \text{A}$$
-$$E_A=240-42(0.30)=\mathbf{227.4\ V}$$
-$$\omega=\frac{2\pi(1150)}{60}=120.43\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{227.4}{120.43}=\mathbf{1.888\ V·s/rad}$$
+
+```math
+I_F=\frac{240}{80}=3.0\ \text{A}\qquad I_A=45-3=42.0\ \text{A}
+```
+
+```math
+E_A=240-42(0.30)=\mathbf{227.4\ V}
+```
+
+```math
+\omega=\frac{2\pi(1150)}{60}=120.43\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{227.4}{120.43}=\mathbf{1.888\ V·s/rad}
+```
 
 **(b)** $\tau_{ind}=1.888(42)=\mathbf{79.3\ \text{N·m}}$ · $P_{conv}=E_AI_A=227.4(42)=\mathbf{9551\ W}$
 *(Verificación: $\tau\omega=79.3(120.43)=9551$ W ✔)*
 
 **(c)**
-$$P_{ent}=240(45)=10\,800\ \text{W}$$
-$$P_{Cu,campo}=240(3)=720\ \text{W}\qquad P_{Cu,ind}=42^2(0.30)=529\ \text{W}$$
+
+```math
+P_{ent}=240(45)=10\,800\ \text{W}
+```
+
+```math
+P_{Cu,campo}=240(3)=720\ \text{W}\qquad P_{Cu,ind}=42^2(0.30)=529\ \text{W}
+```
+
 *(Verificación: $10\,800-720-529=9551=P_{conv}$ ✔)*
-$$P_{sal}=9551-500=\mathbf{9051\ W}=12.1\ \text{HP}\qquad \eta=\frac{9051}{10\,800}=\mathbf{83.8\ \%}$$
+
+```math
+P_{sal}=9551-500=\mathbf{9051\ W}=12.1\ \text{HP}\qquad \eta=\frac{9051}{10\,800}=\mathbf{83.8\ \%}
+```
 
 **(d)** En vacío $I_A\approx0$ → $E_A\approx240$ V:
-$$n_0=1150\left(\frac{240}{227.4}\right)=\mathbf{1213.7\ \text{rpm}}\qquad \text{RV}_n=\frac{1213.7-1150}{1150}=\mathbf{5.54\ \%}$$
+
+```math
+n_0=1150\left(\frac{240}{227.4}\right)=\mathbf{1213.7\ \text{rpm}}\qquad \text{RV}_n=\frac{1213.7-1150}{1150}=\mathbf{5.54\ \%}
+```
+
 </details>
 
 ---
@@ -327,9 +447,18 @@ mismo par de carga**. Halla la nueva corriente de armadura y la nueva velocidad.
 <details><summary>Solución</summary>
 
 Mismo par ⇒ $K\phi\,I_A$ = constante. Con $K\phi_2=0.90(1.888)=1.699$:
-$$I_{A2}=\frac{\tau}{K\phi_2}=\frac{79.3}{1.699}=\mathbf{46.67\ A}$$
-$$E_{A2}=240-46.67(0.30)=226.0\ \text{V}$$
-$$\omega_2=\frac{226.0}{1.699}=133.0\ \text{rad/s}\ \Rightarrow\ n_2=\mathbf{1269.9\ \text{rpm}}$$
+
+```math
+I_{A2}=\frac{\tau}{K\phi_2}=\frac{79.3}{1.699}=\mathbf{46.67\ A}
+```
+
+```math
+E_{A2}=240-46.67(0.30)=226.0\ \text{V}
+```
+
+```math
+\omega_2=\frac{226.0}{1.699}=133.0\ \text{rad/s}\ \Rightarrow\ n_2=\mathbf{1269.9\ \text{rpm}}
+```
 
 **Resumen:** flujo −10 % → velocidad **+10.4 %**, corriente **+11.1 %**.
 
@@ -355,8 +484,14 @@ $\phi\propto I_A$ (sin saturación), halla la velocidad y el par cuando la corri
 Con $E_A=K'I_A\omega$: $K'=\dfrac{229.0}{60(94.25)}=0.04050$
 
 **Estado 2 ($I_A=30$ A):**
-$$E_{A2}=250-30(0.35)=239.5\ \text{V}$$
-$$\omega_2=\frac{239.5}{0.04050(30)}=197.1\ \text{rad/s}\ \Rightarrow\ n_2=\mathbf{1882.5\ \text{rpm}}$$
+
+```math
+E_{A2}=250-30(0.35)=239.5\ \text{V}
+```
+
+```math
+\omega_2=\frac{239.5}{0.04050(30)}=197.1\ \text{rad/s}\ \Rightarrow\ n_2=\mathbf{1882.5\ \text{rpm}}
+```
 
 **Pares:** $\tau_1=0.04050(60)^2=\mathbf{145.8\ \text{N·m}}$ · $\tau_2=0.04050(30)^2=\mathbf{36.4\ \text{N·m}}$
 
@@ -417,14 +552,26 @@ corriente si no se ha retirado esa resistencia?**
 <details><summary>Solución</summary>
 
 **(a)** $\omega=0\Rightarrow E_A=0$:
-$$I_{arr}=\frac{240}{0.30}=\mathbf{800\ A}=19\times I_{nom}\quad\text{→ destructivo}$$
+
+```math
+I_{arr}=\frac{240}{0.30}=\mathbf{800\ A}=19\times I_{nom}\quad\text{→ destructivo}
+```
 
 **(b)** Límite $=2.5(42)=105$ A:
-$$R_{total}=\frac{240}{105}=2.286\ \Omega\ \Rightarrow\ R_{ext}=2.286-0.30=\mathbf{1.986\ \Omega}$$
+
+```math
+R_{total}=\frac{240}{105}=2.286\ \Omega\ \Rightarrow\ R_{ext}=2.286-0.30=\mathbf{1.986\ \Omega}
+```
 
 **(c)** A 600 rpm ($\omega=62.83$ rad/s) con $K\phi=1.888$:
-$$E_A=1.888(62.83)=118.6\ \text{V}$$
-$$I_A=\frac{240-118.6}{2.286}=\mathbf{53.1\ A}$$
+
+```math
+E_A=1.888(62.83)=118.6\ \text{V}
+```
+
+```math
+I_A=\frac{240-118.6}{2.286}=\mathbf{53.1\ A}
+```
 
 **La corriente ya bajó a la mitad por sí sola**, gracias a la fcem. Ese es el momento de
 **quitar un escalón** de resistencia para volver a subir la corriente (y con ella el par) y
@@ -442,16 +589,30 @@ con $I_A=80$ A. Por el peso de la carga, la velocidad sube a 650 rpm manteniendo
 <details><summary>Solución</summary>
 
 **A 600 rpm (modo motor):**
-$$E_{A1}=500-80(0.25)=480\ \text{V}\qquad \omega_1=62.83\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{480}{62.83}=7.639$$
+
+```math
+E_{A1}=500-80(0.25)=480\ \text{V}\qquad \omega_1=62.83\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{480}{62.83}=7.639
+```
 
 **A 650 rpm ($\omega=68.07$ rad/s):**
-$$E_{A2}=7.639(68.07)=520\ \text{V}\ >\ V_T=500\ \text{V}$$
-$$I_A=\frac{500-520}{0.25}=\mathbf{-80\ A}$$
+
+```math
+E_{A2}=7.639(68.07)=520\ \text{V}\ >\ V_T=500\ \text{V}
+```
+
+```math
+I_A=\frac{500-520}{0.25}=\mathbf{-80\ A}
+```
 
 **La corriente se invirtió: la máquina pasó a GENERADOR.**
 
-$$P=V_TI_A=500(-80)=\mathbf{-40\ kW}\quad(\text{devuelve 40 kW a la fuente})$$
-$$\tau_{ind}=7.639(-80)=\mathbf{-611\ \text{N·m}}\quad(\text{par de FRENADO})$$
+```math
+P=V_TI_A=500(-80)=\mathbf{-40\ kW}\quad(\text{devuelve 40 kW a la fuente})
+```
+
+```math
+\tau_{ind}=7.639(-80)=\mathbf{-611\ \text{N·m}}\quad(\text{par de FRENADO})
+```
 
 > 🔑 **Frenado regenerativo:** la energía potencial de la carga que baja se convierte en
 > energía eléctrica que **regresa a la red** (o a la batería). Es lo que hace un auto
@@ -479,7 +640,11 @@ obligatoriamente: a 3600 rpm la fuerza centrífuga arrancaría polos salientes.
 
 **(c)** 1780 rpm **no** es un submúltiplo de 7200 ($120\times60$). El más cercano es
 $n_s=1800$ (4 polos). Por lo tanto es un **motor de inducción de 4 polos** con
-$$s=\frac{1800-1780}{1800}=1.11\ \%$$
+
+```math
+s=\frac{1800-1780}{1800}=1.11\ \%
+```
+
 Una máquina síncrona diría **1800 exactos**. **Los números "sucios" delatan a la inducción.**
 </details>
 
@@ -493,18 +658,20 @@ adelantado.**
 
 <details><summary>Solución</summary>
 
-$$V_\phi=\frac{480}{\sqrt3}=277.13\ \text{V}\qquad I_A=\frac{200\,000}{\sqrt3(480)}=240.56\ \text{A}$$
+```math
+V_\phi=\frac{480}{\sqrt3}=277.13\ \text{V}\qquad I_A=\frac{200\,000}{\sqrt3(480)}=240.56\ \text{A}
+```
 
 $\mathbf E_A=\mathbf V_\phi+(0.05+j0.9)\mathbf I_A$:
 
-| fp | $\mathbf I_A$ | $|\mathbf E_A|$ | $\delta$ | **RV** |
+| fp | $\mathbf I_A$ | $\lvert \mathbf E_A \rvert$ | $\delta$ | **RV** |
 |---|---|---|---|---|
 | **0.9 atrasado** | $216.5-j104.8$ | **426.8 V** | 26.38° | **+54.0 %** |
 | 1.0 | $240.56$ | **361.2 V** | 36.82° | **+30.3 %** |
 | **0.9 adelantado** | $216.5+j104.8$ | **278.4 V** | 45.95° | **+0.46 %** |
 
 *Ejemplo del primero:* $\mathbf I_A\mathbf Z_s=(216.5-j104.8)(0.05+j0.9)=105.1+j189.6$;
-$\mathbf E_A=382.2+j189.6=426.8\angle26.38°$.
+$\mathbf E_A=382.2+j189.6=426.8\angle26.38^\circ$.
 
 > 🔑 **RV de 54 % contra el 2.5 % de un transformador.** No es un error: $X_s$ de una
 > máquina síncrona vale ~0.8 p.u. (aquí $0.9/1.152=0.78$ p.u.) contra 0.03–0.10 p.u. de un
@@ -517,24 +684,32 @@ $\mathbf E_A=382.2+j189.6=426.8\angle26.38°$.
 ### R19 — Potencia, ángulo y estabilidad
 
 **El generador de R18 (con $E_A=426.8$ V del caso fp 0.9 atrasado) se conecta a un bus
-infinito de 480 V. (a) ¿Cuánta potencia entrega con $\delta=20°$? (b) ¿Cuál es su $P_{max}$?
+infinito de 480 V. (a) ¿Cuánta potencia entrega con $\delta=20^\circ$? (b) ¿Cuál es su $P_{max}$?
 (c) ¿Qué pasa si el operador sigue subiendo el vapor de la turbina?**
 
 <details><summary>Solución</summary>
 
-**(a)** $$P=\frac{3V_\phi E_A}{X_s}\sin\delta=\frac{3(277.13)(426.8)}{0.9}\sin20°=394\,227(0.342)=\mathbf{134.8\ kW}$$
+**(a)**
 
-**(b)** $$P_{max}=\frac{3(277.13)(426.8)}{0.9}=\mathbf{394.2\ kW}\quad(\text{en }\delta=90°)$$
+```math
+P=\frac{3V_\phi E_A}{X_s}\sin\delta=\frac{3(277.13)(426.8)}{0.9}\sin20^\circ=394\,227(0.342)=\mathbf{134.8\ kW}
+```
+
+**(b)**
+
+```math
+P_{max}=\frac{3(277.13)(426.8)}{0.9}=\mathbf{394.2\ kW}\quad(\text{en }\delta=90^\circ)
+```
 
 **(c)** Al subir el par de la turbina, $\delta$ **crece** y con él la potencia entregada
-— **pero solo hasta $\delta=90°$**. Pasado ese punto:
+— **pero solo hasta $\delta=90^\circ$**. Pasado ese punto:
 - $\sin\delta$ **disminuye** → la potencia eléctrica que puede transmitir **baja**
 - El par mecánico ya no es equilibrado → el rotor **acelera** → $\delta$ crece más → transmite
   aún menos → **realimentación positiva destructiva**
 - **PÉRDIDA DE SINCRONISMO (*polo deslizante*)**: vibración violenta, oscilaciones de
   corriente enormes, y disparo de las protecciones.
 
-> 🔴 En la práctica se opera con $\delta\le30°$. Y nota que 394 kW es casi **el doble** de
+> 🔴 En la práctica se opera con $\delta\le30^\circ$. Y nota que 394 kW es casi **el doble** de
 > los 200 kVA nominales: el límite real **no es el de estabilidad sino el TÉRMICO**. Los
 > devanados se quemarían mucho antes de llegar a 90°.
 </details>
@@ -549,15 +724,27 @@ global.**
 
 <details><summary>Solución</summary>
 
-**Carga original:** $\varphi_1=\arccos(0.78)=38.74°$
-$$Q_1=600\tan(38.74°)=+481.4\ \text{kvar}\quad(\text{consume})$$
+**Carga original:** $\varphi_1=\arccos(0.78)=38.74^\circ$
 
-**Motor síncrono (fp adelantado ⇒ $Q$ negativa):** $\varphi_2=-31.79°$
-$$Q_2=150\tan(-31.79°)=-93.0\ \text{kvar}\quad(\text{ENTREGA})$$
+```math
+Q_1=600\tan(38.74^\circ)=+481.4\ \text{kvar}\quad(\text{consume})
+```
+
+**Motor síncrono (fp adelantado ⇒ $Q$ negativa):** $\varphi_2=-31.79^\circ$
+
+```math
+Q_2=150\tan(-31.79^\circ)=-93.0\ \text{kvar}\quad(\text{ENTREGA})
+```
 
 **Totales:**
-$$P=600+150=750\ \text{kW}\qquad Q=481.4-93.0=388.4\ \text{kvar}$$
-$$\varphi=\arctan\!\left(\frac{388.4}{750}\right)=27.4°\ \Rightarrow\ \text{fp}=\mathbf{0.888\ \text{atrasado}}$$
+
+```math
+P=600+150=750\ \text{kW}\qquad Q=481.4-93.0=388.4\ \text{kvar}
+```
+
+```math
+\varphi=\arctan\!\left(\frac{388.4}{750}\right)=27.4^\circ\ \Rightarrow\ \text{fp}=\mathbf{0.888\ \text{atrasado}}
+```
 
 **Subió de 0.78 a 0.888 sin instalar ni un capacitor**, y de paso se obtuvieron 150 kW de
 trabajo mecánico útil. Si se quiere llegar a 0.95, basta **sobreexcitar más** el motor
@@ -578,18 +765,35 @@ síncrono (subir $I_F$), que es literalmente girar una perilla.
 <details><summary>Solución</summary>
 
 **Resistencia (prueba de CD, conexión Y — se miden dos devanados en serie):**
-$$R_A=\frac{1.5}{2(100)}=\mathbf{0.0075\ \Omega}$$
+
+```math
+R_A=\frac{1.5}{2(100)}=\mathbf{0.0075\ \Omega}
+```
 
 **Impedancia síncrona (ambas pruebas al mismo $I_F$):**
-$$E_A=\frac{13\,800}{\sqrt3}=7967.4\ \text{V}\qquad Z_s=\frac{7967.4}{900}=\mathbf{8.853\ \Omega}$$
-$$X_s=\sqrt{8.853^2-0.0075^2}=\mathbf{8.853\ \Omega}$$
+
+```math
+E_A=\frac{13\,800}{\sqrt3}=7967.4\ \text{V}\qquad Z_s=\frac{7967.4}{900}=\mathbf{8.853\ \Omega}
+```
+
+```math
+X_s=\sqrt{8.853^2-0.0075^2}=\mathbf{8.853\ \Omega}
+```
+
 *(La resistencia es tan pequeña que no cambia el resultado ni en la cuarta cifra: por eso
 se desprecia sistemáticamente.)*
 
 **En p.u.:**
-$$Z_{base}=\frac{13\,800^2}{25\times10^6}=7.618\ \Omega\ \Rightarrow\ X_{s,pu}=\frac{8.853}{7.618}=\mathbf{1.162\ \text{p.u.}}$$
+
+```math
+Z_{base}=\frac{13\,800^2}{25\times10^6}=7.618\ \Omega\ \Rightarrow\ X_{s,pu}=\frac{8.853}{7.618}=\mathbf{1.162\ \text{p.u.}}
+```
+
 ✔ Rango típico (0.8–1.5 p.u.).
-$$SCR=\frac{1}{1.162}=0.861$$
+
+```math
+SCR=\frac{1}{1.162}=0.861
+```
 
 > ⚠️ Este $X_s$ es el **saturado**, porque se calculó al $I_F$ que da voltaje nominal. Para
 > estudios de cortocircuito se usaría el **no saturado**, obtenido de la extrapolación de la
@@ -607,8 +811,13 @@ la velocidad de deslizamiento y $f_r$. ¿Cuánto vale $f_r$ en el instante del a
 
 <details><summary>Solución</summary>
 
-$$n_s=\frac{120(60)}{8}=\mathbf{900\ \text{rpm}}\qquad n=900(1-0.04)=\mathbf{864\ \text{rpm}}$$
-$$n_{desl}=900-864=\mathbf{36\ \text{rpm}}\qquad f_r=sf=0.04(60)=\mathbf{2.4\ Hz}$$
+```math
+n_s=\frac{120(60)}{8}=\mathbf{900\ \text{rpm}}\qquad n=900(1-0.04)=\mathbf{864\ \text{rpm}}
+```
+
+```math
+n_{desl}=900-864=\mathbf{36\ \text{rpm}}\qquad f_r=sf=0.04(60)=\mathbf{2.4\ Hz}
+```
 
 **En el arranque** $s=1$ → $f_r=\mathbf{60\ Hz}$.
 
@@ -631,31 +840,76 @@ potencia, los pares y la eficiencia.**
 <details><summary>Solución</summary>
 
 **Paso 1 — Velocidades**
-$$n_s=\frac{120(60)}{6}=1200\ \text{rpm}\qquad \omega_s=125.66\ \text{rad/s}$$
-$$n=1200(0.965)=1158\ \text{rpm}\qquad \omega=121.26\ \text{rad/s}\qquad f_r=0.035(60)=2.1\ \text{Hz}$$
+
+```math
+n_s=\frac{120(60)}{6}=1200\ \text{rpm}\qquad \omega_s=125.66\ \text{rad/s}
+```
+
+```math
+n=1200(0.965)=1158\ \text{rpm}\qquad \omega=121.26\ \text{rad/s}\qquad f_r=0.035(60)=2.1\ \text{Hz}
+```
 
 **Paso 2 — Impedancias**
-$$\mathbf Z_2=\frac{0.22}{0.035}+j0.50=6.286+j0.50\ \Omega$$
-$$\mathbf Z_f=\frac{(j22)(6.286+j0.50)}{6.286+j22.50}=\mathbf{5.574+j2.046\ \Omega}$$
-$$\mathbf Z_{tot}=(0.30+j0.50)+(5.574+j2.046)=5.874+j2.546=6.402\angle23.43°\ \Omega$$
+
+```math
+\mathbf Z_2=\frac{0.22}{0.035}+j0.50=6.286+j0.50\ \Omega
+```
+
+```math
+\mathbf Z_f=\frac{(j22)(6.286+j0.50)}{6.286+j22.50}=\mathbf{5.574+j2.046\ \Omega}
+```
+
+```math
+\mathbf Z_{tot}=(0.30+j0.50)+(5.574+j2.046)=5.874+j2.546=6.402\angle23.43^\circ\ \Omega
+```
 
 **Paso 3 — Corriente**
-$$V_\phi=\frac{480}{\sqrt3}=277.13\ \text{V}\qquad \mathbf I_1=\frac{277.13}{6.402\angle23.43°}=\mathbf{43.28\angle{-23.43°}\ A}$$
-$$\text{fp}=\cos(23.43°)=\mathbf{0.918\ \text{atrasado}}$$
+
+```math
+V_\phi=\frac{480}{\sqrt3}=277.13\ \text{V}\qquad \mathbf I_1=\frac{277.13}{6.402\angle23.43^\circ}=\mathbf{43.28\angle{-23.43^\circ}\ A}
+```
+
+```math
+\text{fp}=\cos(23.43^\circ)=\mathbf{0.918\ \text{atrasado}}
+```
 
 **Paso 4 — Potencias (en cascada)**
-$$P_{ent}=3(277.13)(43.28)(0.918)=\mathbf{33\,018\ W}$$
-$$P_{SCL}=3(43.28)^2(0.30)=\mathbf{1686\ W}$$
-$$P_{AG}=3(43.28)^2(5.574)=\mathbf{31\,332\ W}\quad\checkmark\ (33\,018-1686=31\,332)$$
-$$P_{RCL}=sP_{AG}=0.035(31\,332)=\mathbf{1097\ W}$$
-$$P_{conv}=0.965(31\,332)=\mathbf{30\,235\ W}$$
-$$P_{sal}=30\,235-800=\mathbf{29\,435\ W}=\mathbf{39.5\ HP}$$
+
+```math
+P_{ent}=3(277.13)(43.28)(0.918)=\mathbf{33\,018\ W}
+```
+
+```math
+P_{SCL}=3(43.28)^2(0.30)=\mathbf{1686\ W}
+```
+
+```math
+P_{AG}=3(43.28)^2(5.574)=\mathbf{31\,332\ W}\quad\checkmark\ (33\,018-1686=31\,332)
+```
+
+```math
+P_{RCL}=sP_{AG}=0.035(31\,332)=\mathbf{1097\ W}
+```
+
+```math
+P_{conv}=0.965(31\,332)=\mathbf{30\,235\ W}
+```
+
+```math
+P_{sal}=30\,235-800=\mathbf{29\,435\ W}=\mathbf{39.5\ HP}
+```
 
 **Paso 5 — Pares**
-$$\tau_{ind}=\frac{31\,332}{125.66}=\mathbf{249.3\ \text{N·m}}\qquad \tau_{carga}=\frac{29\,435}{121.26}=\mathbf{242.7\ \text{N·m}}$$
+
+```math
+\tau_{ind}=\frac{31\,332}{125.66}=\mathbf{249.3\ \text{N·m}}\qquad \tau_{carga}=\frac{29\,435}{121.26}=\mathbf{242.7\ \text{N·m}}
+```
 
 **Paso 6 — Eficiencia**
-$$\eta=\frac{29\,435}{33\,018}=\mathbf{89.2\ \%}$$
+
+```math
+\eta=\frac{29\,435}{33\,018}=\mathbf{89.2\ \%}
+```
 
 > 🔴 **Las tres trampas de este problema:**
 > 1. Dividir $P_{AG}$ entre $\omega$ en vez de $\omega_s$ para el par inducido.
@@ -673,20 +927,38 @@ $\tau_{arranque}$ y la corriente de arranque. Compara con los valores nominales.
 <details><summary>Solución</summary>
 
 **Thévenin:**
-$$V_{TH}=277.13\frac{22.0}{\sqrt{0.30^2+22.50^2}}=\mathbf{270.95\ V}$$
-$$\mathbf Z_{TH}=\frac{(j22)(0.30+j0.50)}{0.30+j22.50}=\mathbf{0.2868+j0.4927\ \Omega}$$
+
+```math
+V_{TH}=277.13\frac{22.0}{\sqrt{0.30^2+22.50^2}}=\mathbf{270.95\ V}
+```
+
+```math
+\mathbf Z_{TH}=\frac{(j22)(0.30+j0.50)}{0.30+j22.50}=\mathbf{0.2868+j0.4927\ \Omega}
+```
 
 **Deslizamiento de par máximo:**
-$$s_{max}=\frac{0.22}{\sqrt{0.2868^2+(0.4927+0.50)^2}}=\frac{0.22}{1.0334}=\mathbf{0.2129}\ \ (n=945\ \text{rpm})$$
+
+```math
+s_{max}=\frac{0.22}{\sqrt{0.2868^2+(0.4927+0.50)^2}}=\frac{0.22}{1.0334}=\mathbf{0.2129}\ \ (n=945\ \text{rpm})
+```
 
 **Par máximo:**
-$$\tau_{max}=\frac{3(270.95)^2}{2(125.66)(0.2868+1.0334)}=\mathbf{663.8\ \text{N·m}}$$
+
+```math
+\tau_{max}=\frac{3(270.95)^2}{2(125.66)(0.2868+1.0334)}=\mathbf{663.8\ \text{N·m}}
+```
 
 **Par de arranque ($s=1$):**
-$$\tau_{arr}=\frac{3(270.95)^2(0.22)}{125.66\left[(0.2868+0.22)^2+0.9927^2\right]}=\mathbf{310.4\ \text{N·m}}$$
+
+```math
+\tau_{arr}=\frac{3(270.95)^2(0.22)}{125.66\left[(0.2868+0.22)^2+0.9927^2\right]}=\mathbf{310.4\ \text{N·m}}
+```
 
 **Corriente de arranque:** recalculando $\mathbf Z_{tot}$ con $s=1$:
-$$\mathbf I_{arr}=\mathbf{248.6\ A}=\mathbf{5.74\times I_{nom}}$$
+
+```math
+\mathbf I_{arr}=\mathbf{248.6\ A}=\mathbf{5.74\times I_{nom}}
+```
 
 **Comparación:**
 
@@ -711,7 +983,10 @@ en el arranque, ¿arranca? (c) ¿Cambió $s_{max}$?**
 <details><summary>Solución</summary>
 
 **(a)** $\tau\propto V^2$, y $(0.90)^2=0.81$:
-$$\tau_{max}=663.8(0.81)=\mathbf{537.7\ \text{N·m}}\qquad \tau_{arr}=310.4(0.81)=\mathbf{251.4\ \text{N·m}}$$
+
+```math
+\tau_{max}=663.8(0.81)=\mathbf{537.7\ \text{N·m}}\qquad \tau_{arr}=310.4(0.81)=\mathbf{251.4\ \text{N·m}}
+```
 
 **(b)** La carga exige **300 N·m** y el motor solo puede dar **251.4 N·m** en el arranque:
 **NO ARRANCA.** El rotor se queda bloqueado, la corriente permanece en ~5.7× la nominal
@@ -740,10 +1015,16 @@ se va a arrancar. (a) Corriente de arranque en directo. (b) Corriente y par en Y
 <details><summary>Solución</summary>
 
 **(a)** $S_{arr}=40(6.0)=240$ kVA
-$$I_{arr,DOL}=\frac{240\,000}{\sqrt3(480)}=\mathbf{288.7\ A}$$
+
+```math
+I_{arr,DOL}=\frac{240\,000}{\sqrt3(480)}=\mathbf{288.7\ A}
+```
 
 **(b)** En Y-Δ, **ambos se reducen a un tercio**:
-$$I_{arr,Y}=\frac{288.7}{3}=\mathbf{96.2\ A}\qquad \tau_{arr,Y}=\frac{1.25\,\tau_{nom}}{3}=\mathbf{0.417\,\tau_{nom}}$$
+
+```math
+I_{arr,Y}=\frac{288.7}{3}=\mathbf{96.2\ A}\qquad \tau_{arr,Y}=\frac{1.25\,\tau_{nom}}{3}=\mathbf{0.417\,\tau_{nom}}
+```
 
 **(c) Bomba centrífuga (20 % del par):** $0.417>0.20$ ✔ **SÍ arranca**, con buen margen.
 Además, una bomba centrífuga tiene par **cuadrático** ($\tau\propto n^2$, §0.5.5), así que
@@ -773,21 +1054,50 @@ un arrancador suave con rampa de par, o un VFD.
 <details><summary>Solución</summary>
 
 **(1) Prueba de CD** (conexión Y ⇒ se miden dos devanados en serie):
-$$R_1=\frac{8.0}{2(24.0)}=\mathbf{0.1667\ \Omega}$$
+
+```math
+R_1=\frac{8.0}{2(24.0)}=\mathbf{0.1667\ \Omega}
+```
 
 **(2) Rotor bloqueado** (los valores medidos son de línea; hay que pasarlos a fase):
-$$V_\phi=\frac{38.0}{\sqrt3}=21.94\ \text{V}\qquad |Z_{RB}|=\frac{21.94}{45.0}=0.4875\ \Omega$$
-$$R_{RB}=\frac{1800}{3(45.0)^2}=0.2963\ \Omega=R_1+R_2'\ \Rightarrow\ \boxed{R_2'=0.2963-0.1667=0.1296\ \Omega}$$
-$$X_{RB@15Hz}=\sqrt{0.4875^2-0.2963^2}=0.3872\ \Omega$$
+
+```math
+V_\phi=\frac{38.0}{\sqrt3}=21.94\ \text{V}\qquad \lvert Z_{RB} \rvert=\frac{21.94}{45.0}=0.4875\ \Omega
+```
+
+```math
+R_{RB}=\frac{1800}{3(45.0)^2}=0.2963\ \Omega=R_1+R_2'\ \Rightarrow\ \boxed{R_2'=0.2963-0.1667=0.1296\ \Omega}
+```
+
+```math
+X_{RB@15Hz}=\sqrt{0.4875^2-0.2963^2}=0.3872\ \Omega
+```
+
 **Corrección a 60 Hz** (la reactancia es proporcional a la frecuencia):
-$$X_1+X_2'=\frac{60}{15}(0.3872)=1.549\ \Omega$$
+
+```math
+X_1+X_2'=\frac{60}{15}(0.3872)=1.549\ \Omega
+```
+
 **Reparto clase B (40 / 60):**
-$$\boxed{X_1=0.40(1.549)=0.620\ \Omega}\qquad \boxed{X_2'=0.60(1.549)=0.929\ \Omega}$$
+
+```math
+\boxed{X_1=0.40(1.549)=0.620\ \Omega}\qquad \boxed{X_2'=0.60(1.549)=0.929\ \Omega}
+```
 
 **(3) Prueba de vacío:**
-$$V_\phi=\frac{460}{\sqrt3}=265.6\ \text{V}\qquad |Z_{vacío}|=\frac{265.6}{12.5}=21.25\ \Omega=X_1+X_M$$
-$$\boxed{X_M=21.25-0.620=20.63\ \Omega}$$
-$$P_{rot}=P_{vacío}-3I^2R_1=900-3(12.5)^2(0.1667)=900-78.1=\mathbf{821.9\ W}$$
+
+```math
+V_\phi=\frac{460}{\sqrt3}=265.6\ \text{V}\qquad \lvert Z_{vacío} \rvert=\frac{265.6}{12.5}=21.25\ \Omega=X_1+X_M
+```
+
+```math
+\boxed{X_M=21.25-0.620=20.63\ \Omega}
+```
+
+```math
+P_{rot}=P_{vacío}-3I^2R_1=900-3(12.5)^2(0.1667)=900-78.1=\mathbf{821.9\ W}
+```
 
 > ⚠️ **La corrección de frecuencia en la prueba de rotor bloqueado es obligatoria** y es lo
 > que más se olvida. Se hace a 15 Hz precisamente para que la distribución de corriente en
@@ -839,14 +1149,28 @@ moverse a 60 mm/s, (d) ¿mejora la precisión si pasas a 1/32?**
 <details><summary>Solución</summary>
 
 **(a)** Perímetro efectivo de la polea: $20\ \text{dientes}\times2\ \text{mm}=40$ mm/vuelta.
-$$\text{Micropasos/vuelta}=\frac{360}{1.8}\times16=200\times16=3200$$
-$$\text{Resolución}=\frac{40\ \text{mm}}{3200}=\mathbf{0.0125\ \text{mm}}\ (12.5\ \mu\text{m})$$
 
-**(b)** $$\text{steps/mm}=\frac{3200}{40}=\mathbf{80\ \text{micropasos/mm}}$$
+```math
+\text{Micropasos/vuelta}=\frac{360}{1.8}\times16=200\times16=3200
+```
+
+```math
+\text{Resolución}=\frac{40\ \text{mm}}{3200}=\mathbf{0.0125\ \text{mm}}\ (12.5\ \mu\text{m})
+```
+
+**(b)**
+
+```math
+\text{steps/mm}=\frac{3200}{40}=\mathbf{80\ \text{micropasos/mm}}
+```
 *(Este es literalmente el valor `DEFAULT_AXIS_STEPS_PER_UNIT = 80` que trae Marlin para los
 ejes X e Y de casi toda impresora con GT2-20 y 1/16. Ahora sabes de dónde sale.)* 🔧
 
-**(c)** $$60\ \frac{\text{mm}}{\text{s}}\times80\ \frac{\text{pasos}}{\text{mm}}=\mathbf{4800\ \text{pasos/s}}$$
+**(c)**
+
+```math
+60\ \frac{\text{mm}}{\text{s}}\times80\ \frac{\text{pasos}}{\text{mm}}=\mathbf{4800\ \text{pasos/s}}
+```
 *(= 1.5 rev/s = 90 rpm del motor.)*
 
 **(d)** **NO mejora la precisión.** Pasar a 1/32 duplica la **resolución de comando**
@@ -876,12 +1200,23 @@ $J_m=2.5\times10^{-4}$ kg·m², par continuo 1.27 N·m y par pico 3.8 N·m a 300
 <details><summary>Solución</summary>
 
 **(a) Relación de reducción**
-$$i=\frac{n_{motor}}{n_{carga}}=\frac{3000}{90}=33.3\ \Rightarrow\ \text{se elige una caja comercial de }\ \boxed{i=30}$$
+
+```math
+i=\frac{n_{motor}}{n_{carga}}=\frac{3000}{90}=33.3\ \Rightarrow\ \text{se elige una caja comercial de }\ \boxed{i=30}
+```
+
 (velocidad del motor a 90 rpm de carga: $30\times90=2700$ rpm ✔ dentro del rango).
 
 **(b) Acoplamiento de inercias**
-$$J_{ref}=\frac{0.12}{30^2}=\frac{0.12}{900}=1.333\times10^{-4}\ \text{kg·m}^2$$
-$$\text{Relación}=\frac{1.333\times10^{-4}}{2.5\times10^{-4}}=\mathbf{0.53}$$
+
+```math
+J_{ref}=\frac{0.12}{30^2}=\frac{0.12}{900}=1.333\times10^{-4}\ \text{kg·m}^2
+```
+
+```math
+\text{Relación}=\frac{1.333\times10^{-4}}{2.5\times10^{-4}}=\mathbf{0.53}
+```
+
 ✔ **Excelente** (el rango recomendado es 1–5; por debajo de 1 el motor domina, lo que da una
 respuesta muy rígida y fácil de sintonizar).
 
@@ -890,7 +1225,9 @@ respuesta muy rígida y fácil de sintonizar).
 Aceleración de la carga: $\omega_L=90\cdot\frac{2\pi}{60}=9.425$ rad/s en 0.15 s →
 $\alpha_L=62.83$ rad/s². En el motor: $\alpha_m=30(62.83)=1885$ rad/s².
 
-$$\tau_{fricci\acute on,ref}=\frac{2.5}{30(0.90)}=0.0926\ \text{N·m}$$
+```math
+\tau_{\text{fricción,ref}}=\frac{2.5}{30(0.90)}=0.0926\ \text{N·m}
+```
 
 | Fase | Cálculo | $\tau$ | $t$ |
 |---|---|---|---|
@@ -902,8 +1239,14 @@ $$\tau_{fricci\acute on,ref}=\frac{2.5}{30(0.90)}=0.0926\ \text{N·m}$$
 *(Al frenar, la fricción **ayuda**, así que se resta del par de inercia.)*
 
 **Par RMS:**
-$$\tau_{RMS}=\sqrt{\frac{(0.815)^2(0.15)+(0.093)^2(0.60)+(0.630)^2(0.15)}{1.30}}$$
-$$=\sqrt{\frac{0.0996+0.0052+0.0595}{1.30}}=\sqrt{0.1264}=\mathbf{0.356\ \text{N·m}}$$
+
+```math
+\tau_{RMS}=\sqrt{\frac{(0.815)^2(0.15)+(0.093)^2(0.60)+(0.630)^2(0.15)}{1.30}}
+```
+
+```math
+=\sqrt{\frac{0.0996+0.0052+0.0595}{1.30}}=\sqrt{0.1264}=\mathbf{0.356\ \text{N·m}}
+```
 
 **(d) Verificación**
 

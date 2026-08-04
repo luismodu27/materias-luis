@@ -23,6 +23,7 @@ un simulador interactivo en HTML (diagrama de Moody, Bernoulli, pérdidas en
 tuberías, punto de operación de bombas, conversor de unidades).
 
 👉 **Empieza aquí:** [`analisis-de-fluidos/README.md`](./analisis-de-fluidos/README.md)
+🧮 **Simulador en línea:** https://claude.ai/code/artifact/fd0df986-6f68-4f0e-b21d-89bdad527700
 
 ---
 

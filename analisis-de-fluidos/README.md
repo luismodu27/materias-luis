@@ -87,7 +87,10 @@ elegir un sensor de flujo, o estimar el arrastre de un dron.
 
 ### 🧮 Herramienta interactiva
 
-[`herramientas/simulador-fluidos.html`](./herramientas/simulador-fluidos.html) — ábrela con doble clic en cualquier navegador (no necesita internet). Incluye:
+**En línea:** https://claude.ai/code/artifact/fd0df986-6f68-4f0e-b21d-89bdad527700
+**Sin conexión:** [`herramientas/simulador-fluidos.html`](./herramientas/simulador-fluidos.html) — ábrela con doble clic en cualquier navegador.
+
+Diez instrumentos de cálculo:
 
 - Conversor de unidades (presión, caudal, viscosidad, potencia)
 - Propiedades del agua y el aire en función de la temperatura

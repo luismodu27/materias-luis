@@ -436,7 +436,7 @@ Piénsalo así: el mecanismo "no sabe" cuál eslabón está fijo. Lo que cambia 
 Una cadena de $n$ eslabones tiene **$n$ inversiones** (aunque algunas pueden ser
 cinemáticamente equivalentes por simetría).
 
-### Las cuatro inversiones de la cadena manivela–corredera
+### Las cuatro inversiones de la cadena manivela-corredera
 
 Esta es la pregunta clásica de examen.
 

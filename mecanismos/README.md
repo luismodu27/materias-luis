@@ -128,7 +128,7 @@ Resultados de referencia (memorízalos para autoverificarte):
    a media hoja.
 
 5. **`atan2(y, x)`, nunca `atan(y/x)`.** `atan` pierde el cuadrante y te manda
-   180° de error. Está explicado en el [capítulo 00](00-prerrequisitos.md#atan2).
+   180° de error. Está explicado en el [capítulo 00](00-prerrequisitos.md#6-atan2).
 
 ---
 

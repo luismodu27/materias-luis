@@ -13,7 +13,7 @@
 
 1. [Estático vs dinámico: cuándo importa la inercia](#1-estático-vs-dinámico)
 2. [Análisis estático (cuasi-estático)](#2-análisis-estático)
-3. [Análisis dinámico: método newtoniano](#3-análisis-dinámico-newton-euler)
+3. [Análisis dinámico: Newton-Euler](#3-análisis-dinámico-newton-euler)
 4. [Ejemplo maestro completo con masas](#4-ejemplo-maestro-completo)
 5. [El efecto de la velocidad: el mismo mecanismo a 10× rpm](#5-el-efecto-de-la-velocidad)
 6. [Método de D'Alembert](#6-método-de-dalembert)
@@ -100,7 +100,7 @@ En **una línea**, sin DCLs. La relación es exactamente la ventaja mecánica de
 
 ---
 
-## 3. Análisis dinámico (Newton–Euler)
+## 3. Análisis dinámico: Newton-Euler
 
 ### Las ecuaciones
 
@@ -176,7 +176,7 @@ se opone al giro CCW).
 **Se desprecia la gravedad** (típico en estos problemas; si la incluyeras, agregas
 $-m_ig\hat\jmath$ a cada ecuación de $\sum F_y$).
 
-### Paso 1 — Cinemática (de los caps. 02–04)
+### Paso 1 — Cinemática (de los caps. 02-04)
 
 $$\theta_3 = 18.376°,\quad \theta_4 = 64.943°,\quad \omega_3 = -0.3956,\quad \omega_4 = 4.5735$$
 $$\alpha_3 = 26.677\ \text{rad/s}^2,\quad \alpha_4 = 31.990\ \text{rad/s}^2$$
@@ -426,7 +426,7 @@ sacudimiento (dos masas iguales opuestas en planos distintos: no hay fuerza neta
 pero sí un par que hace bambolear el eje). Por eso los cigüeñales, ventiladores y
 rotores de turbina se balancean **dinámicamente** en dos planos.
 
-### Balanceo de mecanismos: método de Berkof–Lowen
+### Balanceo de mecanismos: método de Berkof-Lowen
 
 Se pueden agregar **contrapesos** en los eslabones 2 y 4 para hacer que
 $\mathbf F_s = 0$ **exactamente, en todas las posiciones**.

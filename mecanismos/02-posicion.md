@@ -15,8 +15,8 @@
 3. [Método analítico A: ley de cosenos (el que debes usar en examen)](#3-método-analítico-a-ley-de-cosenos)
 4. [Método analítico B: Freudenstein / Norton](#4-método-analítico-b-freudenstein)
 5. [Las dos ramas: configuración abierta y cruzada](#5-las-dos-ramas)
-6. [Manivela–corredera](#6-manivela–corredera)
-7. [Manivela–corredera invertida](#7-manivela–corredera-invertida)
+6. [Manivela–corredera](#6-manivela-corredera)
+7. [Manivela–corredera invertida](#7-manivela-corredera-invertida)
 8. [Puntos del acoplador y sus curvas](#8-puntos-del-acoplador-y-sus-curvas)
 9. [Código en Python](#9-código-en-python)
 10. [Errores frecuentes](#errores-frecuentes)
@@ -340,7 +340,7 @@ consistentemente. En esta guía siempre uso la **abierta** ($\theta_4 = \gamma -
 
 ---
 
-## 6. Manivela–corredera
+## 6. Manivela-corredera
 
 El segundo mecanismo más importante de la materia. Es el motor de combustión, el
 compresor de pistón, la prensa mecánica.
@@ -434,7 +434,7 @@ $$\text{Carrera} = d_{\max} - d_{\min}$$
 
 ---
 
-## 7. Manivela–corredera invertida
+## 7. Manivela-corredera invertida
 
 Es la **inversión 3** del [capítulo 01](01-fundamentos.md#6-inversión-cinemática):
 la corredera desliza **sobre un eslabón que gira**. Es la base de los mecanismos de
@@ -460,7 +460,7 @@ la fórmula $\mathbf{v}_B = \mathbf{v}_A + \boldsymbol{\omega}\times\mathbf{r}$
 **no aplica entre ellos** — están en cuerpos distintos con deslizamiento.
 
 Esto obliga a usar la ecuación de movimiento relativo, y en aceleración aparece
-**Coriolis** ([cap. 04](04-aceleracion.md#aceleración-de-coriolis)).
+**Coriolis** ([cap. 04](04-aceleracion.md#7-aceleración-de-coriolis)).
 
 ### Posición
 
@@ -482,7 +482,7 @@ de radio $a$ visto desde $O_4$:
 
 $$\theta_{4,\text{extremos}} = 90° \pm \arcsin\!\left(\frac{a}{d}\right) \quad\text{(medido desde } O_4\text{)}$$
 
-Ver el [capítulo 08](08-sintesis.md#mecanismos-de-retorno-rápido) para el cálculo
+Ver el [capítulo 08](08-sintesis.md#8-mecanismos-de-retorno-rápido) para el cálculo
 completo de la relación de tiempos $Q$.
 
 ---

@@ -789,11 +789,11 @@ la relación $a/L$ del mecanismo de Whitworth.
 
 $$\alpha = 180°\frac{1.75-1}{1.75+1} = 180°\frac{0.75}{2.75} = \boxed{49.09°}$$
 
-$$\frac{a}{L} = \sin\left(\frac{\alpha}{2}\right) = \sin(24.55°) = \boxed{0.4155}$$
+$$\frac{a}{L} = \sin\left(\frac{\alpha}{2}\right) = \sin(24.545°) = \boxed{0.41542}$$
 
-Con $L = 200$ mm: $a = 83.1$ mm.
+Con $L = 200$ mm: $a = 83.08$ mm.
 
-**Verificación:** $\alpha = 2\arcsin(0.4155) = 49.09°$ ✓
+**Verificación:** $\alpha = 2\arcsin(0.41542) = 49.09°$ ✓
 $$Q = \frac{180 + 49.09}{180 - 49.09} = \frac{229.09}{130.91} = 1.750\ \checkmark$$
 
 **Contexto:** la herramienta corta durante 229.1° de giro de manivela y regresa en

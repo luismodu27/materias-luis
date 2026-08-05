@@ -533,7 +533,7 @@ $$\mathbf{a}_P = \mathbf{a}_{P'} + \mathbf{a}_{\text{rel}} + \underbrace{2\,\bol
 donde $P'$ es el punto del eslabón rotatorio que en ese instante coincide con $P$.
 
 El término de Coriolis se explica a fondo en el
-[capítulo 04](04-aceleracion.md#aceleración-de-coriolis). Por ahora, quédate con:
+[capítulo 04](04-aceleracion.md#7-aceleración-de-coriolis). Por ahora, quédate con:
 **si hay deslizamiento sobre algo que gira, hay Coriolis.**
 
 ### Segunda ley de Newton para cuerpo rígido

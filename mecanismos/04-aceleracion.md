@@ -17,7 +17,7 @@
 3. [Método analítico: la MISMA matriz de velocidad](#3-método-analítico)
 4. [Ejemplo maestro resuelto](#4-ejemplo-maestro-resuelto)
 5. [Polígono de aceleraciones](#5-polígono-de-aceleraciones)
-6. [Manivela–corredera](#6-manivela–corredera)
+6. [Manivela–corredera](#6-manivela-corredera)
 7. [**Aceleración de Coriolis**](#7-aceleración-de-coriolis) ← lo más difícil del curso
 8. [Ejemplo completo con Coriolis](#8-ejemplo-completo-con-coriolis)
 9. [Sacudimiento (jerk)](#9-sacudimiento-jerk)
@@ -279,10 +279,10 @@ relativo tiene **dos componentes**:
 
 ---
 
-## 6. Manivela–corredera
+## 6. Manivela-corredera
 
 Derivando la ecuación de velocidad del
-[capítulo 03 §6](03-velocidad.md#6-manivela–corredera):
+[capítulo 03 §6](03-velocidad.md#6-manivela-corredera):
 
 $$j a\alpha_2 e^{j\theta_2} - a\omega_2^2 e^{j\theta_2} + j b\alpha_3 e^{j\theta_3} - b\omega_3^2 e^{j\theta_3} - \ddot{d} = 0$$
 

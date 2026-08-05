@@ -16,7 +16,7 @@
 3. [Método 2: centros instantáneos](#3-método-2-centros-instantáneos)
 4. [Método 3: analítico (derivar el lazo)](#4-método-3-analítico)
 5. [Los tres métodos sobre el ejemplo maestro](#5-verificación-cruzada-los-tres-métodos)
-6. [Manivela–corredera](#6-manivela–corredera)
+6. [Manivela–corredera](#6-manivela-corredera)
 7. [Deslizamiento entre eslabones](#7-deslizamiento-entre-eslabones)
 8. [Ventaja mecánica](#8-ventaja-mecánica)
 9. [Código en Python](#9-código-en-python)
@@ -184,7 +184,7 @@ $$I_{12} = O_2 \qquad I_{23} = A \qquad I_{34} = B \qquad I_{14} = O_4$$
 
 Faltan $I_{13}$ e $I_{24}$ — esos requieren Kennedy.
 
-### Teorema de Kennedy (Aronhold–Kennedy)
+### Teorema de Kennedy (Aronhold-Kennedy)
 
 > **Tres cuerpos** en movimiento plano relativo tienen exactamente **tres centros
 > instantáneos**, y esos tres son **colineales**.
@@ -427,9 +427,9 @@ $$\approx \mathbf{v}_B = (-331.446,\ 154.913)\ \checkmark$$
 
 ---
 
-## 6. Manivela–corredera
+## 6. Manivela-corredera
 
-Derivando la ecuación de lazo del [capítulo 02 §6](02-posicion.md#6-manivela–corredera):
+Derivando la ecuación de lazo del [capítulo 02 §6](02-posicion.md#6-manivela-corredera):
 
 $$a\,e^{j\theta_2} + b\,e^{j\theta_3} - d - je = 0$$
 
@@ -514,7 +514,7 @@ donde:
    ambos (no se pueden separar).
 4. La componente **paralela** difiere: esa diferencia es $v_{\text{rel}}$.
 
-> **Esta distinción es la fuente #1 de errores en Coriolis** ([cap. 04](04-aceleracion.md#aceleración-de-coriolis)).
+> **Esta distinción es la fuente #1 de errores en Coriolis** ([cap. 04](04-aceleracion.md#7-aceleración-de-coriolis)).
 > Si etiquetas mal los puntos, el término de Coriolis queda mal y el resultado se va
 > al doble o a cero.
 

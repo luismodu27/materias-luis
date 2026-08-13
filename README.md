@@ -13,7 +13,13 @@ Guías de estudio propias — Ingeniería Mecatrónica (TecNM).
 
 ## Cómo leer estas guías
 
-Los archivos usan Markdown con fórmulas en LaTeX. GitHub las renderiza
-automáticamente cuando abres el archivo `.md` en el navegador. Si lo lees desde
-un editor local, instala una extensión de vista previa con soporte de KaTeX o
-MathJax (en VS Code: *Markdown+Math* o *Markdown Preview Enhanced*).
+Cada materia se publica en tres formatos con el mismo contenido:
+
+- **Página web** (`guia-web.html`): un solo archivo autocontenido, sin internet
+  ni dependencias. Tiene buscador, navegación por capítulos y tema claro/oscuro.
+  Es la forma más cómoda de compartirla y de leerla en el celular.
+- **PDF**: para imprimir o mandar por mensajería.
+- **Markdown** (`.md`): la fuente. GitHub la renderiza con fórmulas y tablas.
+
+La web y el PDF se generan desde el Markdown con el `build.py` de cada materia,
+así que el Markdown es lo único que hay que editar.

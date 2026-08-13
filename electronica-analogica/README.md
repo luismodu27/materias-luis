@@ -8,6 +8,25 @@
 
 ---
 
+## Formatos disponibles
+
+| Formato | Archivo | Para qué sirve |
+|---|---|---|
+| **Página web** | [`guia-web.html`](guia-web.html) | Un solo archivo, sin internet ni dependencias. Buscador, navegación por capítulos, tema claro/oscuro, se lee en el celular. **El más cómodo para compartir.** |
+| **PDF** | [`Electronica-Analogica-MTJ-1011.pdf`](Electronica-Analogica-MTJ-1011.pdf) | 245 páginas. Para imprimir, anotar a mano o mandar por WhatsApp/correo. |
+| **Markdown** | Los archivos `.md` de este directorio | La fuente. GitHub la renderiza con fórmulas y tablas. |
+
+Los tres tienen **exactamente el mismo contenido**: la web y el PDF se generan
+desde los `.md` con `build.py`, así que basta editar el Markdown y volver a
+correrlo:
+
+```bash
+pip install markdown latex2mathml
+python3 electronica-analogica/build.py
+```
+
+---
+
 ## Índice
 
 | # | Archivo | Contenido |

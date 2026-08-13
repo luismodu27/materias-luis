@@ -4,7 +4,12 @@ Guía de estudio de la materia **Estática** (3<sup>er</sup> semestre, Ingenier�
 escrita de forma autocontenida: no da por sabido nada de las materias previas y reconstruye
 cada herramienta matemática en el momento en que hace falta.
 
-**Abre [`guia-estatica.html`](guia-estatica.html) en cualquier navegador.**
+Hay dos formatos del **mismo** contenido:
+
+| Archivo | Para qué sirve |
+|---|---|
+| [`guia-estatica.pdf`](guia-estatica.pdf) | **Para compartir e imprimir.** 96 páginas, índice con números de página, marcadores de navegación, texto seleccionable. Se abre en cualquier celular o computadora, sin internet. Los tres simuladores aparecen como figuras fijas con sus valores de ejemplo, acompañadas de un enlace y un código QR a la versión viva. |
+| [`guia-estatica.html`](guia-estatica.html) | **Para estudiar en pantalla.** Idéntico contenido, más los tres simuladores funcionando: mueves los controles y las figuras se redibujan. Un solo archivo, se abre con doble clic. |
 
 ## Contenido
 
@@ -27,7 +32,17 @@ Además: 25 ejemplos resueltos paso a paso, 38 problemas propuestos con respuest
 3 herramientas interactivas (resultante de fuerzas, diagramas V y M, plano inclinado con
 fricción), un formulario de una página y una autoevaluación de 12 preguntas.
 
+## Verificación
+
+Los 481 resultados numéricos de la guía (pasos de los ejemplos, respuestas de los problemas,
+fórmulas del formulario, clave de la autoevaluación y geometría de las figuras) se recalcularon
+de forma independiente y cada discrepancia se verificó por segunda vez antes de corregirla.
+
 ## Notas técnicas
 
-Un solo archivo HTML sin dependencias externas: tipografía, diagramas SVG y simuladores
-van incrustados. Se adapta al tema claro/oscuro del sistema y es responsivo.
+El HTML es un solo archivo sin dependencias externas: tipografía (Bitstream Charter incrustada
+como WOFF2 subseteado), diagramas SVG hechos a mano y simuladores van todos dentro. Se adapta
+al tema claro/oscuro del sistema y es responsivo.
+
+El PDF se genera a partir de las mismas fuentes, en tamaño carta, con las figuras de los
+simuladores capturadas en su estado inicial.

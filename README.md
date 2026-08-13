@@ -7,9 +7,9 @@ en cualquier navegador.
 
 ## Guías disponibles
 
-| Materia | Semestre | Archivo |
-|---|---|---|
-| Estática | 3° | [`estatica/guia-estatica.html`](estatica/guia-estatica.html) |
+| Materia | Semestre | Para compartir / imprimir | Para estudiar en pantalla |
+|---|---|---|---|
+| Estática | 3° | [`estatica/guia-estatica.pdf`](estatica/guia-estatica.pdf) · 96 pp. | [`estatica/guia-estatica.html`](estatica/guia-estatica.html) · con simuladores |
 
 ## Plan de estudios de referencia
 

@@ -73,13 +73,16 @@ FILE2ANCHOR = {f: a for f, a, _, _ in ORDER}
 
 
 # ---------------------------------------------------------------- utilidades
-def slugify(text):
-    t = text.lower()
-    repl = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ñ": "n", "ü": "u"}
-    for k, v in repl.items():
-        t = t.replace(k, v)
-    t = re.sub(r"[^\w\s-]", "", t)
-    t = re.sub(r"[\s_]+", "-", t).strip("-")
+def slugify(text, _sep=None):
+    """Réplica del algoritmo de GitHub (github-slugger), que es el que usan los
+    enlaces internos escritos a mano en los .md:
+      minúsculas -> quitar puntuación y emoji -> cada espacio pasa a guion.
+    Conserva acentos y NO recorta los guiones de los extremos: ambas cosas son
+    necesarias para que '#5-semiconductores-por-qué-existe-el-transistor' y
+    '#-ejercicios' resuelvan."""
+    t = text.strip().lower()
+    t = re.sub(r"[^\w\s-]", "", t, flags=re.UNICODE)
+    t = re.sub(r"\s", "-", t)
     return t or "s"
 
 
@@ -146,6 +149,9 @@ def convert_module(path, anchor):
             return 'href="#indice"'
         return f'href="{tgt}"'
     html = re.sub(r'href="([^"]+)"', fix_href, html)
+
+    # listas de verificación: sin viñeta (la casilla ya hace de marcador)
+    html = re.sub(r"<ul>(\s*<li>[\u2610\u2611])", r'<ul class="checklist">\1', html)
 
     html = size_code_blocks(html)
     return title, html, toc_tokens
@@ -274,6 +280,8 @@ li {{ margin: 2pt 0; }}
 li > p {{ margin: 0 0 3pt; }}
 ul ul, ol ol, ul ol, ol ul {{ margin: 2pt 0; }}
 input[type=checkbox] {{ margin-right: 4pt; }}
+ul.checklist {{ list-style: none; padding-left: 3pt; }}
+ul.checklist li {{ margin: 3pt 0; }}
 
 /* ---------- código ---------- */
 pre.code {{
@@ -448,7 +456,7 @@ def scan_markers(pdf_path):
     """Devuelve {marker_id: página (1-based)}."""
     doc = pymupdf.open(pdf_path)
     found = {}
-    pat = re.compile(r"ZQ([A-Za-z0-9\-]+?)QZ")
+    pat = re.compile(r"ZQ([\w\-]+?)QZ", re.UNICODE)
     for i, page in enumerate(doc, start=1):
         for mid in pat.findall(page.get_text()):
             found.setdefault(mid, i)

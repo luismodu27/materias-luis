@@ -2,6 +2,11 @@
 
 Ingeniería Mecatrónica, 5° semestre.
 
+> **📖 Versión web:** [`guia-mecanismos.html`](guia-mecanismos.html) reúne los 12
+> capítulos en una sola página con buscador, índice lateral y fórmulas
+> renderizadas. Es un archivo autocontenido: se puede abrir sin conexión y
+> compartir tal cual. Se regenera con [`tools/`](tools/).
+
 ---
 
 ## ¿De qué trata esta materia, en una frase?

@@ -1,72 +1,71 @@
-# Estado del trabajo — pausa del 12/08/2026, 20:45 (México)
+# Verificación del PDF — cerrada
 
-## Qué está terminado y verificado
+**`Electronica-Digital-Guia-Completa.pdf` — 366 páginas, 3.6 MB, tamaño Carta.**
 
-**`Electronica-Digital-Guia-Completa.pdf` — 364 páginas, 3.6 MB, tamaño Carta.**
-Commit `c41ba20`, ya subido a `origin/claude/electronica-digital-guide-mnbd8l`.
-
-Comprobaciones automáticas, todas en verde sobre este PDF:
+## Resultado
 
 | Comprobación | Resultado |
 |---|---|
-| Sintaxis Markdown sin convertir (tablas, negritas, enlaces, casillas) | 0 |
+| Paridad con CommonMark (criterio de GitHub) en los 17 `.md` | **sin desviación** |
+| Sintaxis Markdown sin convertir en el PDF | 0 |
+| Tablas o listas mal pegadas en el origen | 0 |
 | Enlaces internos rotos | 0 de 179 |
 | Destinos nombrados sin resolver | 0 de 163 |
-| Glifos faltantes (125 caracteres especiales de la guía) | 0 |
+| Glifos faltantes (125 caracteres especiales) | 0 |
 | Marcadores internos de construcción filtrados | 0 |
 | Diagramas ASCII con líneas envueltas | 0 |
 | Texto fuera del margen izquierdo | 0 |
-| Texto fuera del margen derecho | 5, de 2.8 pt (voladizo de cursivas; despreciable) |
+| Texto fuera del margen derecho | 5, de 2.8 pt (voladizo de cursivas) |
 | Huecos de maquetación a media página | 0 |
-| Títulos huérfanos sin nada debajo | 0 |
+| Títulos completamente solos al pie | 0 |
+| Bloques de código partidos dejando 1–2 renglones sueltos | 0 |
 | Páginas casi vacías | 0 |
 | Marcadores de navegación | 238 |
 | Cobertura de contenido contra los `.md` | 1.00 |
 
-## Defectos corregidos durante la verificación
+## Los nueve defectos corregidos
 
-Los cinco se arreglaron **en los `.md`**, no solo en el PDF, así que GitHub también mejoró.
+Todos se arreglaron **en los `.md`**, así que la versión de GitHub también mejoró.
 
-1. **86 listas que no se convertían** y quedaban como párrafo corrido — afectaba a
-   todas las secciones de *Ejercicios* y *Errores típicos* de los 16 módulos. Causa:
-   lista pegada al párrafo anterior sin línea en blanco; CommonMark lo permite,
-   otros conversores no.
-2. **68 de 179 enlaces internos rotos.** Las anclas generadas quitaban los acentos y
-   los enlaces escritos a mano los conservan. Ahora `slugify()` replica el algoritmo
-   de GitHub.
-3. **Una tabla del módulo 03 salía como texto crudo.** Le faltaba la línea en blanco
-   previa; se corrigieron las 8 tablas en esa situación.
+1. **86 listas** pegadas al párrafo anterior que se convertían en párrafo corrido —
+   afectaba a todas las secciones de *Ejercicios* y *Errores típicos* de los 16 módulos.
+2. **68 de 179 enlaces internos rotos**: las anclas generadas quitaban los acentos y
+   los enlaces escritos a mano los conservan.
+3. **8 tablas** sin línea en blanco previa; una de ellas (módulo 03) salía como texto
+   crudo con las barras verticales a la vista.
 4. **Énfasis anidado ambiguo** en la práctica 3 del módulo 13.
-5. **Casillas `- [ ]`** salían como corchetes literales; ahora son casillas ☐.
+5. **Casillas `- [ ]`** que salían como corchetes literales.
+6. **2 bloques de código indentados dentro de listas** (módulos 09 y 13): se aplastaban
+   a código en línea. El cálculo del 555 salía como un renglón corrido.
+7. **1 bloque de código dentro de una cita** (módulo 11): el fragmento VHDL de la
+   advertencia sobre divisores de reloj no se reconocía como código.
+8. **2 listas dentro de citas** pegadas al texto anterior (módulo 01).
+9. **Un salto de línea que dejaba `1)` al inicio de renglón** (módulo 03). CommonMark lo
+   lee como marcador de lista: **este se veía mal en GitHub y bien en el PDF.**
 
-## Lo único pendiente
+## Nota sobre el método
 
-**Barrido visual página por página de las 364 páginas.** Detenido al pausar.
+La revisión visual con subagentes **no es posible en este entorno**: el manejador de
+permisos les quita los parámetros a sus llamadas de herramienta (`Read` sin
+`file_path`, `Bash` sin `command`), así que ningún subagente puede abrir un archivo.
+Dos intentos devolvieron "cero defectos" que en realidad significaban "cero agentes
+pudieron trabajar". **Un resultado vacío de un workflow aquí no es evidencia de nada.**
 
-- Imágenes ya renderizadas y listas en `.revision-pdf2/` (364 PNG a 105 dpi,
-  ignoradas por git).
-- Script del workflow, reutilizable tal cual:
-  `~/.claude/projects/-home-user-materias-luis/fc1f20dd-c3ce-59f1-b542-a491501b0c8b/workflows/scripts/revision-visual-final-wf_5a0e7b39-7f0.js`
-- Para relanzarlo: `Workflow({scriptPath: "<ruta de arriba>"})`.
+La verificación efectiva salió de dos frentes:
 
-### Aviso importante sobre el primer intento
+- **Comparación de parsers** (`diff_parsers.py`): contrasta bloque a bloque la salida
+  de python-markdown contra markdown-it-py en modo CommonMark. Cazó los defectos 6 a 9,
+  que ninguna revisión a ojo habría encontrado de forma sistemática.
+- **Detectores geométricos sobre el PDF** más revisión visual directa de las páginas de
+  mayor riesgo (código más ancho, tablas más densas, títulos al pie, aperturas de
+  módulo).
 
-El primer barrido devolvió `confirmados: []`, pero **no significaba "sin defectos"**:
-los 12 agentes fallaron porque las imágenes estaban en `/tmp`, fuera del directorio de
-trabajo, y sus `Read` fueron bloqueados. Por eso las imágenes ahora viven dentro del
-repo. Al relanzar, verificar en el resultado que `sin_acceso` sea 0 antes de dar por
-bueno un resultado vacío.
-
-## Cómo regenerar el PDF
+## Cómo regenerar
 
 ```bash
-pip install markdown playwright pymupdf fonttools
+pip install markdown playwright pymupdf fonttools markdown-it-py
 python3 electronica-digital/pdf/generar_pdf.py
 ```
 
-## Scripts de verificación
-
-Están en el scratchpad de la sesión (`/tmp/claude-0/.../scratchpad/`), no en el repo:
-`check_pdf.py`, `check_links.py`, `scan_leaks.py`, `scan_lists.py`, `detect_layout2.py`.
-Si la sesión se pierde, se pueden reescribir: cada uno abre el PDF con PyMuPDF y
-compara contra los `.md`.
+Si editas los `.md`, vuelve a correr la comparación de parsers antes de publicar: es la
+red que atrapa las incompatibilidades invisibles en GitHub.

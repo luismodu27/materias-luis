@@ -305,6 +305,8 @@ pre.code {{
   -webkit-text-size-adjust: none;
 }}
 pre.code.brk-avoid {{ page-break-inside: avoid; break-inside: avoid; }}
+/* un bloque de código largo nunca deja 1-2 renglones sueltos al cambiar de página */
+pre.code {{ orphans: 3; widows: 3; }}
 pre.code code {{ font-family: inherit; font-size: inherit; background: none; padding: 0; border: 0; }}
 code {{
   font-family: "DejaVu Sans Mono", "Unifont", monospace;

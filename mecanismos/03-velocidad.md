@@ -669,7 +669,7 @@ confirmación visual de todo el capítulo 01.
 |---|---|---|
 | 1 | Aplicar $\mathbf{v}_B = \mathbf{v}_A + \omega\times\mathbf{r}$ entre eslabones distintos | Solo dentro del **mismo** cuerpo rígido |
 | 2 | Olvidar el signo de $\omega_3$ | El signo sale de la fórmula; **no lo "corrijas" a mano** |
-| 3 | Usar $|\omega_3|$ en el cap. 04 | Los signos se propagan; llévalos con todo y signo |
+| 3 | Usar $\lvert \omega_3\rvert $ en el cap. 04 | Los signos se propagan; llévalos con todo y signo |
 | 4 | Creer que el CIR es un pivote fijo | Es **instantáneo** — se mueve cada instante |
 | 5 | Contar mal los CI: $C = n(n-1)/2$ incluye el bastidor | Para 4 barras son **6**, no 4 |
 | 6 | Confundir $\mathbf{v}_{B/A}$ con $\mathbf{v}_B$ | $\mathbf{v}_{B/A}$ es solo la parte rotacional |

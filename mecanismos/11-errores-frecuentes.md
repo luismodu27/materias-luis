@@ -284,7 +284,7 @@ El error más caro de todos, porque es el que deja pasar a los otros 24.
 
 | Etapa | Verificación | Costo |
 |---|---|---|
-| Posición | $\|B - A\| = b$ y el lazo suma cero | 20 s |
+| Posición | $\lvert B - A\rvert  = b$ y el lazo suma cero | 20 s |
 | Velocidad | Resolver también por centros instantáneos | 2 min |
 | Velocidad | $\mathbf v_A \perp O_2A$ (producto punto = 0) | 15 s |
 | Aceleración | Sustituir $\alpha_3,\alpha_4$ en la ecuación original | 1 min |

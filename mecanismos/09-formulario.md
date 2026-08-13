@@ -373,7 +373,7 @@ $$a = 40,\ b = 120,\ c = 80,\ d = 100\ \text{mm};\quad \theta_2 = 60°,\ \omega_
 | $\alpha_3$ | $+26.677$ rad/s² |
 | $\alpha_4$ | $+31.990$ rad/s² |
 | $\mathbf a_A$ | $(-2000.0,\ -3464.1)$ mm/s² |
-| $\mathbf a_B$ | $(-3026.8,\ -432.4)$ mm/s², $|{\cdot}| = 3057.5$ |
+| $\mathbf a_B$ | $(-3026.8,\ -432.4)$ mm/s², $\lvert {\cdot}\rvert  = 3057.5$ |
 
 **Con masas** ($m_2=0.20$, $m_3=0.60$, $m_4=0.40$ kg, barras uniformes, $T_4=-20$ N·m):
 
@@ -381,9 +381,9 @@ $$a = 40,\ b = 120,\ c = 80,\ d = 100\ \text{mm};\quad \theta_2 = 60°,\ \omega_
 |---|---|
 | $T_{12}$ (dinámico) | $9.189$ N·m |
 | $T_{12}$ (estático) | $9.147$ N·m |
-| $|\mathbf F_s|$ | $2.81$ N |
+| $\lvert \mathbf F_s\rvert $ | $2.81$ N |
 | A $\omega_2=100$ rad/s: $T_{12}$ | $13.356$ N·m |
-| A $\omega_2=100$ rad/s: $|\mathbf F_s|$ | $281.38$ N |
+| A $\omega_2=100$ rad/s: $\lvert \mathbf F_s\rvert $ | $281.38$ N |
 
 ---
 

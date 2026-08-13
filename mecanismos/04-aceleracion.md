@@ -712,7 +712,7 @@ print(f"al4 = {al4:.5f} rad/s2  a_rel = {arel:.2f} mm/s2  |Coriolis| = {cor:.2f}
 | 5 | Usar $\omega$ del eslabón equivocado en Coriolis | Es la $\omega$ del eslabón **sobre el que se desliza** |
 | 6 | Rotar $\mathbf v_{\text{rel}}$ en el sentido equivocado | Rótalo en el sentido de $\boldsymbol\omega$ |
 | 7 | No etiquetar $A_2$ vs $A_4$ | Escríbelo explícitamente. Es el paso 1 |
-| 8 | Usar $|\omega_3|$ en vez de $\omega_3$ con signo | $\omega^2$ es igual, pero $\alpha$ y Coriolis **sí** dependen del signo |
+| 8 | Usar $\lvert \omega_3\rvert $ en vez de $\omega_3$ con signo | $\omega^2$ es igual, pero $\alpha$ y Coriolis **sí** dependen del signo |
 | 9 | Recalcular $[M]$ desde cero para aceleración | Es **la misma** matriz. Reutilízala |
 | 10 | Confundir $\mathbf a_{\text{rel}}$ con $\mathbf a^{cor}$ | $\mathbf a_{\text{rel}}$ va **a lo largo** del deslizamiento; Coriolis va **perpendicular** |
 

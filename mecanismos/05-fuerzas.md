@@ -201,7 +201,7 @@ $$= (-2.0000,\ -3.4641) + (-0.5046,\ 1.5190) + (-0.0089,\ -0.0030) = (-2.5135,\ 
 $$\mathbf a_{G_4} = 31.990(-0.036236,\ 0.016940) - 20.9168(0.016940,\ 0.036236)$$
 $$= (-1.1592,\ 0.5419) + (-0.3543,\ -0.7579) = (-1.5135,\ -0.2160)\ \text{m/s}^2$$
 
-| | $|\mathbf a_G|$ [m/s²] |
+| | $\lvert \mathbf a_G\rvert $ [m/s²] |
 |---|---|
 | $G_2$ | 2.000 |
 | $G_3$ | 3.180 |
@@ -213,10 +213,10 @@ Resultados (verificados numéricamente):
 
 | Incógnita | Valor |
 |---|---|
-| $\mathbf F_{12}$ | $(-328.773,\ -109.998)$ N, $\ |F_{12}| = 346.69$ N |
-| $\mathbf F_{32}$ | $(328.573,\ 109.652)$ N, $\ |F_{32}| = 346.39$ N |
-| $\mathbf F_{43}$ | $(327.065,\ 108.483)$ N, $\ |F_{43}| = 344.59$ N |
-| $\mathbf F_{14}$ | $(326.460,\ 108.396)$ N, $\ |F_{14}| = 343.98$ N |
+| $\mathbf F_{12}$ | $(-328.773,\ -109.998)$ N, $\ \lvert F_{12}\rvert  = 346.69$ N |
+| $\mathbf F_{32}$ | $(328.573,\ 109.652)$ N, $\ \lvert F_{32}\rvert  = 346.39$ N |
+| $\mathbf F_{43}$ | $(327.065,\ 108.483)$ N, $\ \lvert F_{43}\rvert  = 344.59$ N |
+| $\mathbf F_{14}$ | $(326.460,\ 108.396)$ N, $\ \lvert F_{14}\rvert  = 343.98$ N |
 | $T_{12}$ | $\boxed{9.189\ \text{N·m}}$ |
 
 ### Paso 5 — Verificaciones
@@ -258,9 +258,9 @@ $\omega_2 = 10$ a $\omega_2 = 100$ rad/s (de 95 a 955 rpm), sin cambiar nada má
 
 | Cantidad | $\omega_2 = 10$ rad/s | $\omega_2 = 100$ rad/s | Factor |
 |---|---|---|---|
-| $|\mathbf F_{12}|$ | 346.7 N | 591.0 N | 1.70× |
-| $|\mathbf F_{32}|$ | 346.4 N | 558.4 N | 1.61× |
-| $|\mathbf F_{43}|$ | 344.6 N | 376.7 N | 1.09× |
+| $\lvert \mathbf F_{12}\rvert $ | 346.7 N | 591.0 N | 1.70× |
+| $\lvert \mathbf F_{32}\rvert $ | 346.4 N | 558.4 N | 1.61× |
+| $\lvert \mathbf F_{43}\rvert $ | 344.6 N | 376.7 N | 1.09× |
 | $T_{12}$ | 9.189 N·m | **13.356 N·m** | **1.46×** |
 | $T_{12}$ estático | 9.147 N·m | 9.147 N·m | 1.00× |
 | **Fuerza de sacudimiento** | **2.81 N** | **281.38 N** | **100×** |
@@ -397,7 +397,7 @@ que el operador se queje del ruido.**
 
 ### En el ejemplo maestro
 
-| $\omega_2$ | $\mathbf F_s$ | $|\mathbf F_s|$ | Dirección |
+| $\omega_2$ | $\mathbf F_s$ | $\lvert \mathbf F_s\rvert $ | Dirección |
 |---|---|---|---|
 | 10 rad/s | $(2.314,\ 1.602)$ N | 2.81 N | 34.70° |
 | 100 rad/s | $(231.35,\ 160.17)$ N | 281.38 N | 34.70° |

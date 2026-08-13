@@ -639,7 +639,7 @@ plt.tight_layout(); plt.show()
 | 3 | Elegir la rama inconsistente entre pasos | Decide al inicio y usa el mismo signo en todo |
 | 4 | Calculadora en grados dentro de fórmulas con $\pi$ | Todo en **radianes** |
 | 5 | Tratar $d$ como constante en manivela–corredera | En manivela–corredera $d$ es **la incógnita** |
-| 6 | No verificar $\|B-A\| = b$ | Hazlo siempre; toma 20 segundos |
+| 6 | No verificar $\lvert B-A\rvert  = b$ | Hazlo siempre; toma 20 segundos |
 | 7 | Confundir $\theta_3$ con el ángulo de transmisión $\mu$ | $\theta_3$ es respecto a $+x$; $\mu$ es entre eslabones |
 | 8 | Ignorar que `acos` puede recibir argumento $>1$ | Significa **no ensamblable**, no error de cálculo |
 

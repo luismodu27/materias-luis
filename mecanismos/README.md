@@ -5,7 +5,13 @@ Ingeniería Mecatrónica, 5° semestre.
 > **📖 Versión web:** [`guia-mecanismos.html`](guia-mecanismos.html) reúne los 12
 > capítulos en una sola página con buscador, índice lateral y fórmulas
 > renderizadas. Es un archivo autocontenido: se puede abrir sin conexión y
-> compartir tal cual. Se regenera con [`tools/`](tools/).
+> compartir tal cual.
+>
+> **📄 Versión PDF:** [`guia-mecanismos.pdf`](guia-mecanismos.pdf) — 183 páginas
+> tamaño carta, con índice numerado y las soluciones desplegadas, para imprimir
+> o leer sin conexión.
+>
+> Ambas se regeneran con [`tools/`](tools/).
 
 ---
 

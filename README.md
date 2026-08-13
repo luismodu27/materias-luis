@@ -4,9 +4,9 @@ Guías de estudio de Ingeniería Mecatrónica.
 
 ## Materias
 
-| Semestre | Materia | Guía | Versión web |
-|---|---|---|---|
-| 5° | **Mecanismos** | [`mecanismos/`](mecanismos/) | [`guia-mecanismos.html`](mecanismos/guia-mecanismos.html) |
+| Semestre | Materia | Guía | Web | PDF |
+|---|---|---|---|---|
+| 5° | **Mecanismos** | [`mecanismos/`](mecanismos/) | [`.html`](mecanismos/guia-mecanismos.html) | [`.pdf`](mecanismos/guia-mecanismos.pdf) |
 
 ## Cómo están hechas estas guías
 
@@ -19,9 +19,9 @@ Cada materia vive en su propia carpeta y es autocontenida:
   **ejemplo numérico completo** → **errores típicos** → **problemas propuestos**.
 - Los ejemplos numéricos están **verificados computacionalmente**, no estimados.
 - Las fórmulas usan LaTeX (GitHub las renderiza directamente).
-- Cada materia se compila además a una **página web autocontenida**: un solo
-  archivo HTML con buscador e índice, sin dependencias externas, para poder
-  leerla sin conexión o compartirla con un enlace.
+- Cada materia se compila además a una **página web autocontenida** (un solo
+  archivo HTML con buscador e índice, sin dependencias externas) y a un **PDF
+  paginado** con índice numerado, para imprimir o leer sin conexión.
 
 ## Notación general
 

@@ -188,6 +188,7 @@ Material: 7486 (2 XOR), 7408 (2 AND), 7432 (1 OR)
    S    = A ⊕ B ⊕ Cin
    Cout = A·B + (A⊕B)·Cin
 ```
+
 1. Arma **un** sumador completo.
 2. Verifica sus 8 renglones.
 
@@ -205,6 +206,7 @@ conectada al otro terminal de cada XOR y también a C0.
    M = 0 → suma
    M = 1 → resta (complemento a 2)
 ```
+
 1. Verifica: `9+5`, `9−5`, `5−9`, `7+7`.
 2. Para cada caso anota S, C4 y determina si hubo overflow con
    `V = C4 ⊕ C3`.
@@ -258,6 +260,7 @@ conectada al otro terminal de cada XOR y también a C0.
 ```
    Dip-switch (4 bits) ──→ 7447 ──[330Ω × 7]──→ display ÁNODO COMÚN
 ```
+
 1. Recorre las 16 combinaciones. Anota qué muestra en 10–15.
 2. Prueba el pin `LT'` (lamp test): ponlo en 0 y verifica que enciendan todos los
    segmentos.

@@ -72,6 +72,7 @@ Ese es exactamente el nivel de abstracción de una FSM.
 ```
 
 **Los tres bloques:**
+
 1. **Registro de estado** — flip-flops que guardan en qué estado estás
 2. **Lógica del siguiente estado** — combinacional, decide a dónde ir
 3. **Lógica de salida** — combinacional, decide qué hacer
@@ -1026,11 +1027,13 @@ Ahorro: de 3 flip-flops (5 estados) a 2 flip-flops (3 estados)  ✔
 ## 📝 Ejercicios
 
 **Nivel 1 — Conceptos**
+
 1. Explica con un diagrama de tiempos la diferencia entre Moore y Mealy.
 2. Convierte una máquina de Mealy de 3 estados a Moore. ¿Cuántos estados resultan?
 3. ¿Cuántos flip-flops necesitas para 9 estados? ¿Y con codificación one-hot?
 
 **Nivel 2 — Diseño básico**
+
 4. Diseña una FSM de Moore que detecte la secuencia `110` con solapamiento.
 5. Diseña la misma en Mealy y compara el número de estados y de flip-flops.
 6. Diseña una FSM que detecte la secuencia `0101` **sin** solapamiento (después de
@@ -1039,6 +1042,7 @@ Ahorro: de 3 flip-flops (5 estados) a 2 flip-flops (3 estados)  ✔
    hasta ahora es impar.
 
 **Nivel 3 — Diseño completo**
+
 8. Diseña un contador módulo 5 como máquina de estados con FF-JK. Compara el resultado
    con el del módulo 08, sección 7.
 9. Diseña una FSM que controle una máquina expendedora que acepta monedas de 5 y 10
@@ -1048,6 +1052,7 @@ Ahorro: de 3 flip-flops (5 estados) a 2 flip-flops (3 estados)  ✔
     antes de cerrar). Salidas: `ABRIR`, `CERRAR`.
 
 **Nivel 4 — Aplicación de Mecatrónica**
+
 11. Diseña la FSM del semáforo de la sección 7, pero agregando un botón peatonal que,
     al presionarse, adelanta el cambio a rojo en ambas direcciones y da 8 unidades de
     paso peatonal.
@@ -1058,6 +1063,7 @@ Ahorro: de 3 flip-flops (5 estados) a 2 flip-flops (3 estados)  ✔
     sensores de posición, salidas SUBIR/BAJAR/ABRIR_PUERTA.
 
 **Nivel 5 — Análisis**
+
 14. Dada la siguiente tabla, minimiza los estados usando el método de implicación:
 
     | Estado | X=0 | X=1 | Salida |

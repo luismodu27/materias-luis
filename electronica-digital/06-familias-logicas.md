@@ -42,6 +42,7 @@ La misma función lógica (una NAND de 2 entradas) existe en:
 ```
 
 **Lo que cambia entre familias:**
+
 - Voltaje de alimentación
 - Umbrales de decisión (a partir de qué voltaje es 1)
 - Velocidad
@@ -606,6 +607,7 @@ Tiene **tres** estados posibles: `0`, `1` y **alta impedancia (Z)** — desconec
 | Uso típico | I²C, interrupciones | Buses de datos, memorias |
 
 **Chips comunes:**
+
 - `74LS244` — buffer octal de tres estados (no inversor)
 - `74LS245` — transceptor bidireccional de 8 bits
 - `74LS125` / `74LS126` — cuádruple buffer tri-state
@@ -919,6 +921,7 @@ CHECKLIST EN ORDEN:
 ## 📝 Ejercicios
 
 **Nivel 1 — Niveles y márgenes**
+
 1. Un chip tiene V_OH=3.8 V, V_OL=0.35 V, V_IH=2.4 V, V_IL=0.9 V. Calcula NM_H y NM_L.
    ¿Cuál es el margen crítico?
 2. Un 74HC alimentado a 3.3 V: calcula V_IH y V_IL usando la regla 30/70.
@@ -926,6 +929,7 @@ CHECKLIST EN ORDEN:
    74HC de 5 V? ¿Y a una 74HC de 3.3 V?
 
 **Nivel 2 — Fan-out y tiempos**
+
 4. Una salida 74LS (I_OL=8 mA, I_OH=400 µA) maneja entradas 74LS (I_IL=0.4 mA,
    I_IH=20 µA). Calcula el fan-out. ¿Cuántas puedes conectar realmente?
 5. Un circuito tiene 6 niveles de compuertas 74HC (tPD = 8 ns). Calcula el retardo
@@ -934,12 +938,14 @@ CHECKLIST EN ORDEN:
    5 pF cada una. ¿Cuánto tarda en llegar al 95 %?
 
 **Nivel 3 — Potencia**
+
 7. Un chip CMOS con C_L = 80 pF opera a 5 V y 20 MHz. Calcula su potencia dinámica.
 8. El mismo chip a 3.3 V y 20 MHz. ¿Qué porcentaje de ahorro se obtiene?
 9. ¿A qué frecuencia consumiría un 74HC00 lo mismo que un 74LS00 (8 mW)? Usa
    C_L = 50 pF y VCC = 5 V.
 
 **Nivel 4 — Colector abierto y tri-state**
+
 10. Diseña un sistema donde 4 sensores comparten una línea de alarma con salidas de
     colector abierto. Calcula la resistencia de pull-up si VCC=5 V, I_OL=16 mA y hay
     3 entradas TTL conectadas.
@@ -950,6 +956,7 @@ CHECKLIST EN ORDEN:
     y un decodificador 74138 para el control de habilitación.
 
 **Nivel 5 — Interfaz y práctica**
+
 13. Diseña la interfaz para conectar una salida de un Arduino (5 V) a la entrada de un
     módulo ESP32 (3.3 V, no tolerante a 5 V). Da dos soluciones y compáralas.
 14. Diseña un circuito antirrebote completo para un botón, usando RC + 74HC14.

@@ -44,6 +44,7 @@ N = dₙ·bⁿ + ... + d₂·b² + d₁·b¹ + d₀·b⁰
 ```
 
 Y las reglas universales:
+
 - Los dígitos válidos van de **0** hasta **b−1**. (En base 10: 0–9. En base 2: 0–1.
   En base 16: 0–15, y como no hay símbolos para 10–15, se usan A–F.)
 - El dígito de más a la izquierda es el **más significativo (MSB)**.
@@ -135,6 +136,7 @@ hacer divisiones).
 | 15 | 1111 | **F** | |
 
 **Trucos para memorizar el hex:**
+
 - `A = 10` (la A es la 1ª letra → 10)
 - `C = 12` (**C**e = doce, o "**C**ount... 12 en un reloj")
 - `F = 15` = `1111` (**F**ull, todos los bits en 1)
@@ -427,6 +429,7 @@ Con 4 bits:
 ```
 
 **Problemas que lo descartaron:**
+
 1. Hay **dos ceros**: `0000` = +0 y `1000` = −0. Absurdo y problemático.
 2. La suma no funciona directamente: `0101 + 1101` (5 + (−5)) da `10010`, no 0.
    Necesitarías circuitos separados para sumar y restar.
@@ -506,6 +509,7 @@ Ejemplo: 0110 1000
 | 1111 | 15 | −1 |
 
 **Observaciones que se preguntan en examen:**
+
 - Rango con n bits: **de −2ⁿ⁻¹ hasta +2ⁿ⁻¹−1**. Con 4 bits: −8 a +7.
 - Hay **un solo cero**. ✔
 - El rango es **asimétrico**: hay un negativo más que positivos.
@@ -874,6 +878,7 @@ un campo de paridad configurable: `8N1` significa 8 bits de datos, **N**o parida
 > Soluciones completas en [`14-problemas-resueltos.md`](14-problemas-resueltos.md).
 
 **Nivel 1 — Conversiones**
+
 1. Convierte a decimal: (a) `11001010₂` (b) `1F4₁₆` (c) `357₈`
 2. Convierte `203₁₀` a: (a) binario (b) octal (c) hexadecimal
 3. Convierte `10110111011₂` a hexadecimal y a octal (sin pasar por decimal).
@@ -881,12 +886,14 @@ un campo de paridad configurable: `8N1` significa 8 bits de datos, **N**o parida
 5. Convierte `1101.011₂` a decimal.
 
 **Nivel 2 — Aritmética**
+
 6. Suma en binario: `10110₂ + 1101₂`. Verifica en decimal.
 7. Resta en binario directamente: `110010₂ − 10111₂`.
 8. Multiplica: `1101₂ × 101₂`.
 9. Suma en hexadecimal (sin convertir a decimal): `3A7₁₆ + 2F8₁₆`.
 
 **Nivel 3 — Complemento a 2**
+
 10. Representa en complemento a 2 de 8 bits: (a) −45 (b) −128 (c) −1
 11. ¿Qué valor decimal con signo representa `11010110₂` en 8 bits?
 12. Calcula `35 − 62` usando complemento a 2 de 8 bits. Muestra todos los pasos.
@@ -894,6 +901,7 @@ un campo de paridad configurable: `8N1` significa 8 bits de datos, **N**o parida
 14. ¿Cuál es el rango de un número con signo de 12 bits?
 
 **Nivel 4 — Códigos**
+
 15. Expresa `759₁₀` en BCD y en binario puro. ¿Cuántos bits usa cada uno?
 16. Suma en BCD: `48 + 37`. Aplica la corrección donde haga falta.
 17. Convierte `1011010₂` a código Gray.
@@ -902,6 +910,7 @@ un campo de paridad configurable: `8N1` significa 8 bits de datos, **N**o parida
 20. Genera el bit de paridad PAR para `0110110` y escribe la trama completa.
 
 **Nivel 5 — Aplicación**
+
 21. Un encoder absoluto de 10 bits mide el ángulo de un eje. (a) ¿Cuántas posiciones
     distintas puede detectar? (b) ¿Cuál es su resolución angular en grados?
     (c) ¿Por qué usa Gray y no binario?

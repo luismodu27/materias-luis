@@ -707,6 +707,7 @@ un display de 7 segmentos en un microcontrolador. Guárdalos.
 ## 📝 Ejercicios
 
 **Nivel 1 — Organización**
+
 1. Una memoria de 4096 × 8: (a) ¿cuántas líneas de dirección? (b) ¿cuántas de datos?
    (c) ¿capacidad en KByte? (d) ¿última dirección en hex?
 2. ¿Cuántos bits tiene una memoria de 32 K × 16? Exprésalo en KByte.
@@ -714,6 +715,7 @@ un display de 7 segmentos en un microcontrolador. Guárdalos.
    su capacidad total.
 
 **Nivel 2 — Tipos de memoria**
+
 4. Explica por qué la DRAM necesita refresco y la SRAM no, en términos de su celda.
 5. ¿Por qué una Flash NAND es más barata por bit que una SRAM? Compara transistores
    por bit.
@@ -722,6 +724,7 @@ un display de 7 segmentos en un microcontrolador. Guárdalos.
    se agota? ¿Cómo lo evitarías?
 
 **Nivel 3 — Expansión**
+
 7. Con chips de 1K × 4, construye una memoria de 1K × 8. Dibuja el diagrama.
 8. Con chips de 4K × 8, construye una memoria de 16K × 8. Indica qué líneas van al
    decodificador y da el mapa de direcciones.
@@ -729,6 +732,7 @@ un display de 7 segmentos en un microcontrolador. Guárdalos.
    (Pista: hay que expandir en ambas dimensiones.)
 
 **Nivel 4 — Decodificación**
+
 10. Un sistema con 16 líneas de dirección necesita: ROM 16K en 0000H, RAM 16K en
     4000H, y 4 puertos de E/S en E000H, E001H, E002H, E003H. Diseña la decodificación
     completa con 74138 y compuertas. Da el mapa de memoria.
@@ -738,6 +742,7 @@ un display de 7 segmentos en un microcontrolador. Guárdalos.
     cuántas direcciones distintas responde? ¿Cuál es el rango?
 
 **Nivel 5 — ROM como lógica**
+
 13. Diseña con una ROM el convertidor de código Gray de 4 bits a binario. Escribe la
     tabla completa de contenido.
 14. Implementa con una sola ROM las cuatro funciones:

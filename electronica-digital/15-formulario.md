@@ -849,6 +849,7 @@ SI NO FUNCIONA (en este orden):
 ## 17. Recursos
 
 **Simuladores**
+
 - **Logisim Evolution** — el mejor para aprender lógica digital
 - **Digital (hneemann)** — alternativa moderna, muy rápida
 - **Falstad Circuit Simulator** (falstad.com/circuit) — en el navegador
@@ -856,9 +857,11 @@ SI NO FUNCIONA (en este orden):
 - **EDA Playground** (edaplayground.com) — VHDL/Verilog sin instalar
 
 **Hojas de datos**
+
 - alldatasheet.com · ti.com · onsemi.com
 
 **Libros de referencia**
+
 - Tocci, *Sistemas Digitales: Principios y Aplicaciones* — **el más usado en TecNM**
 - Floyd, *Fundamentos de Sistemas Digitales* — muy didáctico
 - Mano, *Diseño Digital* — el más riguroso, bueno para FSM

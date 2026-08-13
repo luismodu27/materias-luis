@@ -201,6 +201,7 @@ Los elementos comparten **el mismo voltaje**. Las corrientes se suman.
 ```
 
 **Deducción en 3 líneas** (para que no la memorices ciegamente):
+
 1. Están en serie ⇒ la misma corriente: `I = Vin / (R1 + R2)`
 2. `Vout` es el voltaje sobre R2: `Vout = I · R2`
 3. Sustituyendo: `Vout = Vin · R2 / (R1 + R2)` ✔
@@ -439,6 +440,7 @@ Tiene 3 terminales: **Compuerta (G)**, **Drenaje (D)** y **Fuente (S)**.
 
 **Nota clave:** la compuerta (G) está **aislada eléctricamente** del resto por una
 capa de óxido de silicio. Es literalmente un capacitor. Consecuencias:
+
 - No consume corriente en estado estable → **CMOS consume casi 0 en reposo**.
 - Sí consume corriente al conmutar (hay que cargar ese capacitor) → **el consumo de
   un chip CMOS es proporcional a la frecuencia de reloj**. Por eso tu laptop se
@@ -681,6 +683,7 @@ Controles que sí importan:
 ```
 
 **Qué buscas con el osciloscopio en esta materia:**
+
 - Medir el **período** y sacar la frecuencia del reloj: `f = 1/T`
 - Ver el **tiempo de subida** (efecto RC de la sección 4)
 - Detectar **glitches**: pulsos parásitos de nanosegundos que causan errores

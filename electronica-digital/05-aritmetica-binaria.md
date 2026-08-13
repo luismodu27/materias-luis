@@ -637,6 +637,7 @@ if (c == 0) { ... }
 ```
 
 Lo que pasa en el hardware es:
+
 1. `a` y `b` van a las entradas A y B de la ALU
 2. La unidad de control pone `S = 000` (suma)
 3. El resultado se guarda en un registro (módulo 08)
@@ -678,6 +679,7 @@ Lo que pasa en el hardware es:
 ## 📝 Ejercicios
 
 **Nivel 1 — Sumadores básicos**
+
 1. Diseña un semisumador usando solo compuertas NAND. ¿Cuántas necesitas?
 2. Construye la tabla de verdad de un sumador completo y verifica que
    `Cout = AB + (A⊕B)Cin` coincide con `AB + ACin + BCin` en los 8 renglones.
@@ -685,6 +687,7 @@ Lo que pasa en el hardware es:
    tarda 15 ns.
 
 **Nivel 2 — Restador y complemento a 2**
+
 4. Diseña un **semirrestador** (half subtractor): entradas A y B, salidas D
    (diferencia) y Bo (préstamo). Obtén las ecuaciones.
 5. Diseña un **restador completo** (full subtractor) con Bin.
@@ -693,6 +696,7 @@ Lo que pasa en el hardware es:
    C4, S y si hay overflow.
 
 **Nivel 3 — Diseño**
+
 7. Diseña un circuito que sume 3 a un número de 4 bits, usando un solo 7483.
 8. Diseña un circuito que calcule el complemento a 2 de un número de 4 bits usando un
    7483 y compuertas.
@@ -701,6 +705,7 @@ Lo que pasa en el hardware es:
     absoluto** de un número de 4 bits en complemento a 2.
 
 **Nivel 4 — Aritmética avanzada**
+
 11. Diseña el multiplicador de 2×2 bits completo. Dibuja el circuito y verifica con
     `3 × 3 = 9`.
 12. Escribe las ecuaciones de acarreo anticipado `C1`, `C2`, `C3`, `C4` y cuenta
@@ -711,6 +716,7 @@ Lo que pasa en el hardware es:
     las tres salidas en función de Z, N, C y V.
 
 **Nivel 5 — ALU**
+
 15. Diseña una ALU de 2 bits con 4 operaciones (suma, resta, AND, OR) usando MUX 4:1.
     Dibuja el diagrama completo.
 16. Escribe las ecuaciones de las 4 banderas para una ALU de 8 bits.

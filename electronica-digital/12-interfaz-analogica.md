@@ -883,6 +883,7 @@ CONCLUSIÓN: el sensor domina el error. No tiene sentido usar un ADC de
 ## 📝 Ejercicios
 
 **Nivel 1 — Muestreo**
+
 1. Una señal tiene componentes hasta 15 kHz. ¿Cuál es la frecuencia mínima de
    muestreo? ¿Qué filtro anti-aliasing necesitas?
 2. Una señal de 7 kHz se muestrea a 10 kHz. ¿A qué frecuencia aparecerá el alias?
@@ -890,6 +891,7 @@ CONCLUSIÓN: el sensor domina el error. No tiene sentido usar un ADC de
    ¿Por qué se eligió ese valor?
 
 **Nivel 2 — Cuantización**
+
 4. Un ADC de 12 bits con V_ref = 3.3 V. Calcula: (a) niveles, (b) resolución,
    (c) código para 1.65 V, (d) error máximo.
 5. ¿Cuántos bits necesitas para medir presión de 0 a 200 kPa con resolución de
@@ -899,6 +901,7 @@ CONCLUSIÓN: el sensor domina el error. No tiene sentido usar un ADC de
 7. Calcula el SNR teórico de un ADC de 12 bits y de uno de 14 bits.
 
 **Nivel 3 — DAC**
+
 8. Un DAC R-2R de 8 bits con V_ref = 5 V. Calcula V_out para las entradas:
    (a) 00000000 (b) 10000000 (c) 11111111 (d) 10101010
 9. Demuestra que en una red R-2R la resistencia vista desde cualquier nodo hacia el
@@ -910,6 +913,7 @@ CONCLUSIÓN: el sensor domina el error. No tiene sentido usar un ADC de
     0°, 90° y 180°?
 
 **Nivel 4 — ADC**
+
 12. Simula paso a paso una conversión SAR de 6 bits con V_ref = 5 V y V_in = 1.8 V.
     Muestra cada prueba de bit.
 13. ¿Cuántos comparadores necesita un ADC flash de 10 bits? ¿Por qué no se fabrican
@@ -920,6 +924,7 @@ CONCLUSIÓN: el sensor domina el error. No tiene sentido usar un ADC de
     en realidad es una ventaja.
 
 **Nivel 5 — Sistema completo**
+
 16. Diseña el acondicionamiento para una celda de carga que entrega 2 mV/V con
     excitación de 5 V y capacidad de 50 kg, para leerla con un ADC de 5 V y 16 bits.
     Calcula la ganancia necesaria y la resolución resultante en gramos.

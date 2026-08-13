@@ -355,6 +355,7 @@ Transición de 0111 (7) a 1000 (8):
 ```
 
 **Consecuencias reales:**
+
 - Si decodificas el estado con compuertas (por ejemplo, para detectar el 8), obtienes
   pulsos espurios.
 - Un display de 7 segmentos parpadea con dígitos raros a alta frecuencia.
@@ -870,12 +871,14 @@ control de servomotores.
 ## 📝 Ejercicios
 
 **Nivel 1 — Registros**
+
 1. Dibuja un registro de 4 bits con carga habilitada usando MUX 2:1 y FF-D.
 2. Explica por qué está mal poner una AND en la línea de reloj para deshabilitar.
 3. Con un registro de desplazamiento de 8 bits, ¿cuántos ciclos de reloj se necesitan
    para cargar un byte en serie? ¿Y para sacarlo?
 
 **Nivel 2 — Desplazamiento**
+
 4. Dibuja el diagrama de tiempos de un registro de desplazamiento de 4 bits con
    `SI = 1,0,1,1,0,0` durante 6 ciclos, partiendo de 0000.
 5. Diseña un contador en anillo de 5 estados. ¿Cómo lo inicializas?
@@ -885,6 +888,7 @@ control de servomotores.
    indica cuántos estados distintos genera.
 
 **Nivel 3 — Contadores asíncronos**
+
 8. Dibuja un contador asíncrono descendente de 3 bits con FF-JK.
 9. Analiza todos los estados transitorios en la transición 1111 → 0000 de un contador
    asíncrono de 4 bits, suponiendo 12 ns por flip-flop.
@@ -892,6 +896,7 @@ control de servomotores.
     máxima de operación?
 
 **Nivel 4 — Contadores síncronos**
+
 11. Diseña un contador síncrono de 3 bits ascendente con FF-T. Escribe las ecuaciones.
 12. Diseña un contador síncrono módulo 6 (0 a 5) con FF-JK. Incluye las tablas de
     excitación, los mapas de Karnaugh, las ecuaciones y la verificación de estados no
@@ -900,6 +905,7 @@ control de servomotores.
 14. Diseña un contador módulo 12 usando un 74163 con carga síncrona.
 
 **Nivel 5 — Aplicaciones**
+
 15. Diseña un divisor que convierta 1 MHz en 1 kHz. ¿Cuántos chips necesitas y de qué
     tipo?
 16. Diseña el circuito completo de un contador de 0 a 99 con dos displays de 7

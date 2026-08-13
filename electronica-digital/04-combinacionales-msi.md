@@ -833,12 +833,14 @@ Error = D7 ⊕ D6 ⊕ ... ⊕ D0 ⊕ P
 ## 📝 Ejercicios
 
 **Nivel 1 — Decodificadores**
+
 1. Dibuja el circuito interno completo de un decodificador 2 a 4 con habilitación.
 2. Implementa `F(A,B,C) = Σm(1, 3, 4, 6)` usando un 74138 y las compuertas mínimas.
 3. Con dos 74138 construye un decodificador de 4 a 16. Dibuja las conexiones y explica
    qué hace la entrada D.
 
 **Nivel 2 — Multiplexores**
+
 4. Implementa `F(A,B,C) = Σm(0, 3, 5, 6)` con un MUX 8:1.
 5. Implementa `F(A,B,C,D) = Σm(0, 2, 4, 7, 10, 12, 14)` con un MUX 8:1 (método de
    reducción). Muestra la tabla de emparejamiento.
@@ -847,6 +849,7 @@ Error = D7 ⊕ D6 ⊕ ... ⊕ D0 ⊕ P
 7. Diseña un MUX 4:1 usando compuertas AND, OR y NOT. Cuenta las compuertas.
 
 **Nivel 3 — Comparadores y display**
+
 8. Diseña un comparador de igualdad de 3 bits con XOR y una NOR.
 9. Con dos 7485 compara dos números de 8 bits. Dibuja el diagrama con las conexiones
    en cascada correctas.
@@ -854,6 +857,7 @@ Error = D7 ⊕ D6 ⊕ ... ⊕ D0 ⊕ P
     de un decodificador BCD a 7 segmentos (cátodo común), usando los don't cares.
 
 **Nivel 4 — Diseño integrado**
+
 11. Diseña un sistema que reciba un número de 4 bits y encienda un LED verde si es
     primo, uno amarillo si es par y uno rojo si es mayor que 12. Un mismo número puede
     encender varios LEDs. Simplifica cada salida.
@@ -862,6 +866,7 @@ Error = D7 ⊕ D6 ⊕ ... ⊕ D0 ⊕ P
     Karnaugh.
 
 **Nivel 5 — Aplicación de Mecatrónica**
+
 14. Un brazo robótico tiene 4 sensores de posición (uno por cada estación). Diseña la
     lógica que: (a) codifique la estación activa en 2 bits, (b) dé prioridad a la
     estación 3 si hay dos activas, (c) active una alarma si no hay ninguna activa o si

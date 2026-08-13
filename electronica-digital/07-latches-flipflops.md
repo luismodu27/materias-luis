@@ -893,6 +893,7 @@ inverso de la tabla característica.
 ## 📝 Ejercicios
 
 **Nivel 1 — Latches**
+
 1. Construye la tabla de verdad completa de un latch SR con NOR analizando cada
    entrada paso a paso.
 2. Explica por qué S=R=1 está prohibido y qué es una carrera crítica.
@@ -901,6 +902,7 @@ inverso de la tabla característica.
    t=6, y D cambiando 3 veces en ese intervalo.
 
 **Nivel 2 — Flip-flops**
+
 5. Explica el funcionamiento maestro-esclavo con un diagrama de tiempos que muestre Qm
    y Q.
 6. Deduce la ecuación característica del FF-JK usando Karnaugh (muestra el mapa).
@@ -909,6 +911,7 @@ inverso de la tabla característica.
 9. Convierte un FF-JK en FF-T. ¿Y en FF-SR?
 
 **Nivel 3 — Diagramas de tiempo**
+
 10. Dibuja Q para un FF-D con flanco de subida, dados CLK y D
     (usa el patrón del ejemplo, pero con D invertida).
 11. Dibuja Q para un FF-JK con flanco de bajada, con J=1 constante y K alternando.
@@ -918,6 +921,7 @@ inverso de la tabla característica.
     mitad de la secuencia.
 
 **Nivel 4 — Tiempos**
+
 14. Un FF tiene ts=15 ns, th=3 ns, tCO=18 ns. Con 3 niveles de lógica de 7 ns entre
     etapas, calcula la frecuencia máxima.
 15. Explica qué es la metaestabilidad y diseña un sincronizador de 2 etapas para un
@@ -926,6 +930,7 @@ inverso de la tabla característica.
     ¿hay riesgo de violación de hold? Justifica.
 
 **Nivel 5 — Aplicación**
+
 17. Diseña un circuito antirrebote con latch SR y un interruptor SPDT. Explica por qué
     funciona mejor que un filtro RC.
 18. Diseña un circuito de reset de encendido con RC que mantenga CLR'=0 durante al

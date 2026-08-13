@@ -139,6 +139,7 @@ significa "esta entrada es activa en bajo".
 | 1 | 1 | 0 |
 
 **Es la compuerta más importante en la práctica** por dos razones:
+
 1. Es **universal**: con puros NAND construyes cualquier función (sección 6).
 2. En tecnología CMOS es **más barata que la AND** (una AND es literalmente una NAND
    con un inversor pegado, o sea 6 transistores contra 4).
@@ -826,6 +827,7 @@ apóstrofe, o el prefijo `n`/`/`:
 ```
 
 **Ejemplos que vas a encontrar:**
+
 - `CE'` (Chip Enable): el chip se habilita poniendo **0**.
 - `OE'` (Output Enable): la salida se activa con **0**.
 - `WE'` (Write Enable): se escribe con **0**.
@@ -972,12 +974,14 @@ Demostración:
 ## 📝 Ejercicios
 
 **Nivel 1 — Tablas de verdad**
+
 1. Construye la tabla de verdad completa de `F = A·B' + A'·C`.
 2. Construye la tabla de `F = (A ⊕ B) · (B + C')`.
 3. Un circuito tiene 4 entradas. ¿Cuántos renglones tiene su tabla? ¿Cuántas
    funciones distintas de 4 variables existen?
 
 **Nivel 2 — Álgebra**
+
 4. Demuestra por tabla de verdad: `A(A' + B) = AB`.
 5. Simplifica: `F = AB'C + ABC + A'BC`
 6. Simplifica: `F = (A + B)(A + B')(A' + C)`
@@ -985,11 +989,13 @@ Demostración:
 8. Demuestra el teorema del consenso en su forma dual.
 
 **Nivel 3 — De Morgan**
+
 9. Aplica De Morgan a: `F = (AB + C'D)'`
 10. Aplica De Morgan a: `F = ((A + B')(C' + D))'`
 11. Expresa `F = A'B + AB'` usando solo NOR.
 
 **Nivel 4 — Formas canónicas**
+
 12. Dada `F(A,B,C) = Σm(0, 2, 5, 7)`: (a) escribe la SOP canónica desarrollada,
     (b) escribe la POS canónica, (c) construye la tabla de verdad.
 13. Dada la tabla de `F = 1` para ABCD = 0011, 0110, 1001, 1100, 1111 (y 0 en el
@@ -997,6 +1003,7 @@ Demostración:
 14. Si `F(A,B,C) = ΠM(1, 3, 4)`, ¿cuál es `F'` en notación Σm?
 
 **Nivel 5 — Implementación**
+
 15. Implementa `F = A'B + AC` usando **solo** compuertas NAND. Dibuja el diagrama y
     di cuántos chips 7400 necesitas.
 16. Implementa la misma función usando **solo** NOR.

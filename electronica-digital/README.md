@@ -99,6 +99,7 @@ queda claro, haz la tabla de verdad completa a mano. Siempre funciona.
 ## Materiales que te van a pedir
 
 **Software (todo gratuito):**
+
 - **Logisim Evolution** — simulador de circuitos digitales. El mejor para aprender.
 - **Proteus / Multisim** — simulación con CI reales (TTL/CMOS). Suele pedirlo el profe.
 - **Digital (hneemann)** — alternativa moderna y ligera a Logisim.
@@ -106,6 +107,7 @@ queda claro, haz la tabla de verdad completa a mano. Siempre funciona.
 - **Falstad Circuit Simulator** — para ver el comportamiento eléctrico.
 
 **Hardware mínimo para el laboratorio:**
+
 - Protoboard, fuente de 5 V, cables Dupont / alambre calibre 22 AWG rígido
 - Multímetro (ya lo usaste en Análisis de Circuitos)
 - LEDs + resistencias de 330 Ω, push-buttons, resistencias de 10 kΩ

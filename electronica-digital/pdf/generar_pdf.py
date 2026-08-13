@@ -263,7 +263,13 @@ strong {{ color: #000; }}
 h1, h2, h3, h4 {{
   font-family: "DejaVu Sans", sans-serif; color: #16181d;
   page-break-after: avoid; break-after: avoid-page;
+  orphans: 3; widows: 3;
 }}
+/* el bloque que sigue a un título no debe quedar separado de él */
+h2 + *, h3 + *, h4 + * {{ page-break-before: avoid; break-before: avoid-page; }}
+/* dos títulos seguidos (p. ej. "17. Recursos" + "Simuladores") viajan juntos */
+h2 + h3, h3 + h4 {{ page-break-after: avoid; break-after: avoid-page; }}
+p, li {{ orphans: 2; widows: 2; }}
 h2 {{
   font-size: 14pt; margin: 18pt 0 8pt; padding-bottom: 3.5pt;
   border-bottom: .9pt solid #ded9d1; letter-spacing: -.2pt;

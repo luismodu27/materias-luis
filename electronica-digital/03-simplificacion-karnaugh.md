@@ -32,6 +32,7 @@ F = A'B'C + A'BC + AB'C + ABC
 ```
 
 **Sin simplificar:**
+
 - 4 compuertas AND de 3 entradas
 - 1 compuerta OR de 4 entradas
 - 3 inversores
@@ -673,6 +674,7 @@ muy propenso a errores.
 
 ### Para qué sirve
 Es el método **tabular** y **algorítmico** de simplificación. Ventajas sobre Karnaugh:
+
 - Funciona con cualquier número de variables
 - Es programable (los sintetizadores de VHDL usan variantes de esto)
 - No depende de la vista ni del ojo humano
@@ -967,17 +969,20 @@ SÍ IMPORTA MUCHO si:
 ## 📝 Ejercicios
 
 **Nivel 1 — Mapas de 3 variables**
+
 1. Simplifica `F(A,B,C) = Σm(0, 2, 4, 5, 6)`
 2. Simplifica `F(A,B,C) = Σm(1, 2, 3, 4, 5)`
 3. Simplifica `F(A,B,C) = Σm(0, 1, 2, 3, 4, 5, 6, 7)` (¿qué esperas obtener?)
 
 **Nivel 2 — Mapas de 4 variables**
+
 4. Simplifica `F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15)`
 5. Simplifica `F(A,B,C,D) = Σm(1, 3, 5, 7, 9, 11, 13, 15)` (¿qué observas?)
 6. Simplifica `F(A,B,C,D) = Σm(0, 2, 8, 10)` (usa las esquinas)
 7. Simplifica `F(A,B,C,D) = Σm(4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)`
 
 **Nivel 3 — Don't cares**
+
 8. `F(A,B,C,D) = Σm(1, 3, 7, 11, 15) + d(0, 2, 5)`
 9. Diseña un circuito que reciba un dígito BCD y active la salida si el número es
    mayor o igual a 5. Usa los don't cares de 10 a 15.
@@ -985,12 +990,14 @@ SÍ IMPORTA MUCHO si:
     4 bits **no** es un dígito BCD válido.
 
 **Nivel 4 — POS e implicantes**
+
 11. Para `F(A,B,C,D) = Σm(0, 1, 4, 5, 10, 11, 14, 15)`, obtén la expresión mínima en
     SOP y en POS. ¿Cuál conviene implementar?
 12. Para `F(A,B,C,D) = Σm(0, 1, 2, 4, 5, 6, 8, 9, 12, 13, 14)`, identifica todos los
     implicantes primos y señala cuáles son esenciales.
 
 **Nivel 5 — Quine-McCluskey y hazards**
+
 13. Resuelve con Quine-McCluskey: `F(A,B,C,D) = Σm(0, 1, 2, 5, 6, 7, 8, 9, 10, 14)`
     y compara con el resultado de Karnaugh.
 14. La función `F = A'B + AC` tiene un hazard estático. (a) Identifícalo en el mapa.
@@ -998,6 +1005,7 @@ SÍ IMPORTA MUCHO si:
     (d) Dibuja el diagrama de tiempos antes y después.
 
 **Nivel 6 — Aplicación integrada**
+
 15. Un tanque tiene 3 sensores de nivel (bajo `L`, medio `M`, alto `H`), activos en 1
     cuando el líquido los cubre. Como el líquido cubre los sensores de abajo hacia
     arriba, ciertas combinaciones son imposibles. (a) Identifica cuáles y márcalas

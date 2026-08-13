@@ -1098,6 +1098,7 @@ end prueba;
 ### Dónde practicar sin instalar nada
 
 **EDA Playground** (edaplayground.com):
+
 1. Pega tu código en `design.vhd`
 2. Pega el testbench en `testbench.vhd`
 3. Selecciona el simulador (GHDL o ModelSim)
@@ -1229,6 +1230,7 @@ end
 ## 📝 Ejercicios
 
 **Nivel 1 — PLD**
+
 1. Explica la diferencia entre PLA, PAL y GAL en términos de qué matrices son
    programables.
 2. ¿Cuántos productos necesitas para implementar `F = A'BC + AB'C + ABC' + ABC` en una
@@ -1237,12 +1239,14 @@ end
    en lógica discreta.
 
 **Nivel 2 — VHDL combinacional**
+
 4. Escribe el VHDL de un comparador de 4 bits con salidas `mayor`, `igual`, `menor`.
 5. Escribe el VHDL de un decodificador BCD a 7 segmentos (cátodo común), usando `case`.
 6. Escribe el VHDL de un MUX 8:1 de buses de 4 bits.
 7. Escribe el VHDL de un codificador de prioridad de 8 a 3 con salida de validez.
 
 **Nivel 3 — VHDL secuencial**
+
 8. Escribe un contador ascendente/descendente de 8 bits con enable, reset y carga
    paralela.
 9. Escribe un registro de desplazamiento universal de 4 bits (los 4 modos del 74194).
@@ -1251,6 +1255,7 @@ end
     el mismo valor durante 20 ms.
 
 **Nivel 4 — FSM**
+
 12. Escribe la FSM del control de cilindro neumático del módulo 09, sección 8.
 13. Escribe la FSM de una máquina expendedora que acepta 5 y 10 pesos y entrega a los
     15.
@@ -1258,6 +1263,7 @@ end
     con entrada de dirección.
 
 **Nivel 5 — Proyecto**
+
 15. Diseña en VHDL un cronómetro de 0 a 59.99 segundos con: reloj de 100 MHz, salida a
     4 displays de 7 segmentos multiplexados, botones de start/stop y reset. Incluye
     testbench.

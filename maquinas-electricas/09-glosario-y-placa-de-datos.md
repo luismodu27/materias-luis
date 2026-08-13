@@ -62,7 +62,7 @@ fabricante y su margen).
 **3. Par nominal**
 
 ```math
-\tau=\frac{25(746)}{1760\cdot\frac{2\pi}{60}}=\frac{18\,650}{184.3}=\mathbf{101.2\ \text{N·m}}
+\tau=\frac{25(746)}{1760\cdot\frac{2\pi}{60}}=\frac{18\,650}{184.3}=\mathbf{101.2\ \text{N}\cdot\text{m}}
 ```
 
 **4. Corriente de arranque (con el código)**

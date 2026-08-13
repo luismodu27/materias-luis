@@ -76,7 +76,7 @@ B=\mu H=\mu_r\mu_0H\qquad \Phi=BA\qquad \lambda=N\Phi
 ```
 
 ```math
-\mathcal F=Ni\ [\text{A·v}]\qquad \mathcal R=\frac{l}{\mu A}\ \left[\frac{\text{A·v}}{\text{Wb}}\right]\qquad \mathcal F=\Phi\mathcal R
+\mathcal F=Ni\ [\text{A}\cdot\text{v}]\qquad \mathcal R=\frac{l}{\mu A}\ \left[\frac{\text{A}\cdot\text{v}}{\text{Wb}}\right]\qquad \mathcal F=\Phi\mathcal R
 ```
 
 ```math
@@ -253,7 +253,7 @@ v=R_Ai+L_A\frac{di}{dt}+K_e\omega\qquad \tau_e=K_ti\qquad J\dot\omega=\tau_e-B\o
 ```
 
 ```math
-K_e\ [\text{V·s/rad}]=K_t\ [\text{N·m/A}]=\frac{9.549}{K_V\ [\text{rpm/V}]}
+K_e\ [\text{V}\cdot\text{s/rad}]=K_t\ [\text{N}\cdot\text{m/A}]=\frac{9.549}{K_V\ [\text{rpm/V}]}
 ```
 
 ---
@@ -406,7 +406,7 @@ I_{arr}=\frac{(\text{HP})(\text{kVA/HP del código})\times1000}{\sqrt3\,V_L}
 **BLDC:**
 
 ```math
-n_{vacío}\approx K_V\times V\qquad K_t\ [\text{N·m/A}]=\frac{9.549}{K_V\ [\text{rpm/V}]}=K_e\ [\text{V·s/rad}]
+n_{vacío}\approx K_V\times V\qquad K_t\ [\text{N}\cdot\text{m/A}]=\frac{9.549}{K_V\ [\text{rpm/V}]}=K_e\ [\text{V}\cdot\text{s/rad}]
 ```
 
 **Selección de accionamiento:**

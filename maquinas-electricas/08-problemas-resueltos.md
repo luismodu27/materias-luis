@@ -28,15 +28,15 @@ $\mu_r=3000$. Con $i=3$ A, halla: (a) las reluctancias, (b) el flujo, (c) $B$, (
 **(a)**
 
 ```math
-\mathcal R_c=\frac{0.45}{(3000)(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.45}{4.524\times10^{-6}}=9.947\times10^{4}\ \text{A·v/Wb}
+\mathcal R_c=\frac{0.45}{(3000)(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.45}{4.524\times10^{-6}}=9.947\times10^{4}\ \text{A}\cdot\text{v/Wb}
 ```
 
 ```math
-\mathcal R_g=\frac{0.001}{(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.001}{1.508\times10^{-9}}=6.631\times10^{5}\ \text{A·v/Wb}
+\mathcal R_g=\frac{0.001}{(4\pi\times10^{-7})(12\times10^{-4})}=\frac{0.001}{1.508\times10^{-9}}=6.631\times10^{5}\ \text{A}\cdot\text{v/Wb}
 ```
 
 ```math
-\mathcal R_{eq}=7.626\times10^{5}\ \text{A·v/Wb}
+\mathcal R_{eq}=7.626\times10^{5}\ \text{A}\cdot\text{v/Wb}
 ```
 
 **(b)** $\mathcal F=Ni=350(3)=1050$ A·v → $\Phi=\dfrac{1050}{7.626\times10^5}=\mathbf{1.377\ \text{mWb}}$
@@ -109,7 +109,7 @@ F=\frac{B^2A}{2\mu_0}\Rightarrow B=\sqrt{\frac{2\mu_0F}{A}}=\sqrt{\frac{2(1.2566
 **(c)** Hay **dos** entrehierros en serie (uno por polo). Con hierro despreciable:
 
 ```math
-\mathcal F=2H_gl_g=2\frac{B}{\mu_0}l_g=2\frac{1.282}{1.2566\times10^{-6}}(0.0002)=408.1\ \text{A·v}
+\mathcal F=2H_gl_g=2\frac{B}{\mu_0}l_g=2\frac{1.282}{1.2566\times10^{-6}}(0.0002)=408.1\ \text{A}\cdot\text{v}
 ```
 
 ```math
@@ -407,10 +407,10 @@ E_A=240-42(0.30)=\mathbf{227.4\ V}
 ```
 
 ```math
-\omega=\frac{2\pi(1150)}{60}=120.43\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{227.4}{120.43}=\mathbf{1.888\ V·s/rad}
+\omega=\frac{2\pi(1150)}{60}=120.43\ \text{rad/s}\ \Rightarrow\ K\phi=\frac{227.4}{120.43}=\mathbf{1.888\ V\cdots/rad}
 ```
 
-**(b)** $\tau_{ind}=1.888(42)=\mathbf{79.3\ \text{N·m}}$ · $P_{conv}=E_AI_A=227.4(42)=\mathbf{9551\ W}$
+**(b)** $\tau_{ind}=1.888(42)=\mathbf{79.3\ \text{N}\cdot\text{m}}$ · $P_{conv}=E_AI_A=227.4(42)=\mathbf{9551\ W}$
 *(Verificación: $\tau\omega=79.3(120.43)=9551$ W ✔)*
 
 **(c)**
@@ -493,7 +493,7 @@ E_{A2}=250-30(0.35)=239.5\ \text{V}
 \omega_2=\frac{239.5}{0.04050(30)}=197.1\ \text{rad/s}\ \Rightarrow\ n_2=\mathbf{1882.5\ \text{rpm}}
 ```
 
-**Pares:** $\tau_1=0.04050(60)^2=\mathbf{145.8\ \text{N·m}}$ · $\tau_2=0.04050(30)^2=\mathbf{36.4\ \text{N·m}}$
+**Pares:** $\tau_1=0.04050(60)^2=\mathbf{145.8\ \text{N}\cdot\text{m}}$ · $\tau_2=0.04050(30)^2=\mathbf{36.4\ \text{N}\cdot\text{m}}$
 
 **Resumen:** al **reducir la corriente a la mitad**, la velocidad **se duplicó** y el par
 cayó a **la cuarta parte** ($\tau\propto I_A^2$).
@@ -611,7 +611,7 @@ P=V_TI_A=500(-80)=\mathbf{-40\ kW}\quad(\text{devuelve 40 kW a la fuente})
 ```
 
 ```math
-\tau_{ind}=7.639(-80)=\mathbf{-611\ \text{N·m}}\quad(\text{par de FRENADO})
+\tau_{ind}=7.639(-80)=\mathbf{-611\ \text{N}\cdot\text{m}}\quad(\text{par de FRENADO})
 ```
 
 > 🔑 **Frenado regenerativo:** la energía potencial de la carga que baja se convierte en
@@ -902,7 +902,7 @@ P_{sal}=30\,235-800=\mathbf{29\,435\ W}=\mathbf{39.5\ HP}
 **Paso 5 — Pares**
 
 ```math
-\tau_{ind}=\frac{31\,332}{125.66}=\mathbf{249.3\ \text{N·m}}\qquad \tau_{carga}=\frac{29\,435}{121.26}=\mathbf{242.7\ \text{N·m}}
+\tau_{ind}=\frac{31\,332}{125.66}=\mathbf{249.3\ \text{N}\cdot\text{m}}\qquad \tau_{carga}=\frac{29\,435}{121.26}=\mathbf{242.7\ \text{N}\cdot\text{m}}
 ```
 
 **Paso 6 — Eficiencia**
@@ -945,13 +945,13 @@ s_{max}=\frac{0.22}{\sqrt{0.2868^2+(0.4927+0.50)^2}}=\frac{0.22}{1.0334}=\mathbf
 **Par máximo:**
 
 ```math
-\tau_{max}=\frac{3(270.95)^2}{2(125.66)(0.2868+1.0334)}=\mathbf{663.8\ \text{N·m}}
+\tau_{max}=\frac{3(270.95)^2}{2(125.66)(0.2868+1.0334)}=\mathbf{663.8\ \text{N}\cdot\text{m}}
 ```
 
 **Par de arranque ($s=1$):**
 
 ```math
-\tau_{arr}=\frac{3(270.95)^2(0.22)}{125.66\left[(0.2868+0.22)^2+0.9927^2\right]}=\mathbf{310.4\ \text{N·m}}
+\tau_{arr}=\frac{3(270.95)^2(0.22)}{125.66\left[(0.2868+0.22)^2+0.9927^2\right]}=\mathbf{310.4\ \text{N}\cdot\text{m}}
 ```
 
 **Corriente de arranque:** recalculando $\mathbf Z_{tot}$ con $s=1$:
@@ -985,7 +985,7 @@ en el arranque, ¿arranca? (c) ¿Cambió $s_{max}$?**
 **(a)** $\tau\propto V^2$, y $(0.90)^2=0.81$:
 
 ```math
-\tau_{max}=663.8(0.81)=\mathbf{537.7\ \text{N·m}}\qquad \tau_{arr}=310.4(0.81)=\mathbf{251.4\ \text{N·m}}
+\tau_{max}=663.8(0.81)=\mathbf{537.7\ \text{N}\cdot\text{m}}\qquad \tau_{arr}=310.4(0.81)=\mathbf{251.4\ \text{N}\cdot\text{m}}
 ```
 
 **(b)** La carga exige **300 N·m** y el motor solo puede dar **251.4 N·m** en el arranque:
@@ -1210,7 +1210,7 @@ i=\frac{n_{motor}}{n_{carga}}=\frac{3000}{90}=33.3\ \Rightarrow\ \text{se elige 
 **(b) Acoplamiento de inercias**
 
 ```math
-J_{ref}=\frac{0.12}{30^2}=\frac{0.12}{900}=1.333\times10^{-4}\ \text{kg·m}^2
+J_{ref}=\frac{0.12}{30^2}=\frac{0.12}{900}=1.333\times10^{-4}\ \text{kg}\cdot\text{m}^2
 ```
 
 ```math
@@ -1226,7 +1226,7 @@ Aceleración de la carga: $\omega_L=90\cdot\frac{2\pi}{60}=9.425$ rad/s en 0.15 
 $\alpha_L=62.83$ rad/s². En el motor: $\alpha_m=30(62.83)=1885$ rad/s².
 
 ```math
-\tau_{\text{fricción,ref}}=\frac{2.5}{30(0.90)}=0.0926\ \text{N·m}
+\tau_{\text{fricción,ref}}=\frac{2.5}{30(0.90)}=0.0926\ \text{N}\cdot\text{m}
 ```
 
 | Fase | Cálculo | $\tau$ | $t$ |
@@ -1245,7 +1245,7 @@ $\alpha_L=62.83$ rad/s². En el motor: $\alpha_m=30(62.83)=1885$ rad/s².
 ```
 
 ```math
-=\sqrt{\frac{0.0996+0.0052+0.0595}{1.30}}=\sqrt{0.1264}=\mathbf{0.356\ \text{N·m}}
+=\sqrt{\frac{0.0996+0.0052+0.0595}{1.30}}=\sqrt{0.1264}=\mathbf{0.356\ \text{N}\cdot\text{m}}
 ```
 
 **(d) Verificación**

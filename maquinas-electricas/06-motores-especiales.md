@@ -283,7 +283,7 @@ n_{vacío}\ [\text{rpm}]\approx K_V\times V
 Y su relación con la constante de par (SI):
 
 ```math
-\boxed{K_t\ [\text{N·m/A}]=\frac{60}{2\pi\,K_V}=\frac{9.549}{K_V}}
+\boxed{K_t\ [\text{N}\cdot\text{m/A}]=\frac{60}{2\pi\,K_V}=\frac{9.549}{K_V}}
 ```
 
 **Ejemplo 6.1** — Motor de dron **900 KV** con batería **3S LiPo (11.1 V)**:
@@ -293,7 +293,7 @@ n_{vacío}=900\times11.1=\mathbf{9990\ \text{rpm}}
 ```
 
 ```math
-K_t=\frac{9.549}{900}=\mathbf{0.01061\ \text{N·m/A}}
+K_t=\frac{9.549}{900}=\mathbf{0.01061\ \text{N}\cdot\text{m/A}}
 ```
 
 Si consume 20 A en vuelo: $\tau\approx0.01061(20)=0.212$ N·m.
@@ -455,7 +455,7 @@ de fricción constante.
 ```
 
 ```math
-\tau=J_L\alpha+\tau_f=0.05(31.42)+2.0=\mathbf{3.57\ \text{N·m}\ a\ 60\ \text{rpm}}
+\tau=J_L\alpha+\tau_f=0.05(31.42)+2.0=\mathbf{3.57\ \text{N}\cdot\text{m}\ a\ 60\ \text{rpm}}
 ```
 
 Un servomotor de 3.6 N·m a 60 rpm es **grande, pesado y caro** (los servos rinden a miles de
@@ -464,7 +464,7 @@ rpm, no a 60).
 **Opción B — Con reductor $i=10$** (supongamos $\eta_{caja}=1$ y $J_{motor}=5\times10^{-4}$ kg·m²):
 
 ```math
-J_{reflejada}=\frac{0.05}{10^2}=5\times10^{-4}\ \text{kg·m}^2\quad(\text{relación de inercias}=1.0\ \text{✅ perfecta})
+J_{reflejada}=\frac{0.05}{10^2}=5\times10^{-4}\ \text{kg}\cdot\text{m}^2\quad(\text{relación de inercias}=1.0\ \text{✅ perfecta})
 ```
 
 ```math
@@ -472,7 +472,7 @@ J_{reflejada}=\frac{0.05}{10^2}=5\times10^{-4}\ \text{kg·m}^2\quad(\text{relaci
 ```
 
 ```math
-\tau_{motor}=(J_m+J_{ref})\alpha_m+\frac{\tau_f}{i}=(1\times10^{-3})(314.2)+0.20=\mathbf{0.514\ \text{N·m}\ a\ 600\ \text{rpm}}
+\tau_{motor}=(J_m+J_{ref})\alpha_m+\frac{\tau_f}{i}=(1\times10^{-3})(314.2)+0.20=\mathbf{0.514\ \text{N}\cdot\text{m}\ a\ 600\ \text{rpm}}
 ```
 
 **Conclusión: 7 veces menos par, a una velocidad donde el servo trabaja bien.** Un motor
@@ -492,7 +492,7 @@ NEMA 23 de 0.6 N·m basta.
 | Reposo | 0 | 0.3 s |
 
 ```math
-\tau_{RMS}=\sqrt{\frac{(3.0)^2(0.2)+(1.0)^2(0.5)+(2.5)^2(0.2)+0}{1.2}}=\sqrt{\frac{3.55}{1.2}}=\mathbf{1.72\ \text{N·m}}
+\tau_{RMS}=\sqrt{\frac{(3.0)^2(0.2)+(1.0)^2(0.5)+(2.5)^2(0.2)+0}{1.2}}=\sqrt{\frac{3.55}{1.2}}=\mathbf{1.72\ \text{N}\cdot\text{m}}
 ```
 
 **Se selecciona un motor con par continuo ≥ 1.72 N·m y par pico ≥ 3.0 N·m.**
@@ -565,8 +565,8 @@ real es usar un ángulo o una reducción que sí divida exacto.)*
 (c) $\dfrac{30\ \text{mm/s}}{8\ \text{mm/rev}}=3.75$ rev/s $\times200=\mathbf{750\ \text{pasos/s}}$.
 
 **P6.3** (a) $1400\times14.8=\mathbf{20\,720\ \text{rpm}}$ en vacío.
-(b) $K_t=\dfrac{9.549}{1400}=\mathbf{6.82\times10^{-3}\ \text{N·m/A}}$.
-(c) $\tau=6.82\times10^{-3}(30)=\mathbf{0.205\ \text{N·m}}$.
+(b) $K_t=\dfrac{9.549}{1400}=\mathbf{6.82\times10^{-3}\ \text{N}\cdot\text{m/A}}$.
+(c) $\tau=6.82\times10^{-3}(30)=\mathbf{0.205\ \text{N}\cdot\text{m}}$.
 (d) A media velocidad de vacío: $n=10\,360$ rpm → $\omega=1085$ rad/s →
 $P=0.205(1085)=\mathbf{222\ W}$. *(Consistente con un consumo de $14.8\times30=444$ W
 eléctricos: el punto de máxima potencia mecánica de un motor con curva lineal está a
@@ -575,7 +575,7 @@ velocidad para tener buena eficiencia.)*
 
 **P6.4** (a) $i=\dfrac{3000}{45}=\mathbf{66.7}$ (se elegiría una caja comercial de 1:70 o
 1:50 + ajuste).
-(b) $\tau_{motor}=\dfrac{\tau_{carga}}{i\,\eta}=\dfrac{12}{66.7(0.90)}=\mathbf{0.200\ \text{N·m}}$.
+(b) $\tau_{motor}=\dfrac{\tau_{carga}}{i\,\eta}=\dfrac{12}{66.7(0.90)}=\mathbf{0.200\ \text{N}\cdot\text{m}}$.
 Un servo de 200 W y 0.64 N·m nominales sobra con margen amplio.
 
 **P6.5** $J_{ref}=5\,J_{motor}=5(1.2\times10^{-4})=6\times10^{-4}$ kg·m².
@@ -589,7 +589,7 @@ Se elegiría una caja de **1:35 o 1:40** comercial.
 **P6.6** $\sum t=2.0$ s.
 
 ```math
-\tau_{RMS}=\sqrt{\frac{(2.4)^2(0.3)+(0.8)^2(1.0)+(2.0)^2(0.3)}{2.0}}=\sqrt{\frac{1.728+0.64+1.2}{2.0}}=\sqrt{1.784}=\mathbf{1.34\ \text{N·m}}
+\tau_{RMS}=\sqrt{\frac{(2.4)^2(0.3)+(0.8)^2(1.0)+(2.0)^2(0.3)}{2.0}}=\sqrt{\frac{1.728+0.64+1.2}{2.0}}=\sqrt{1.784}=\mathbf{1.34\ \text{N}\cdot\text{m}}
 ```
 
 Pico $=2.4$ N·m.

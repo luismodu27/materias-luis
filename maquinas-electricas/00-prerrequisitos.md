@@ -589,7 +589,7 @@ H=\frac{Ni}{l_c}
 2 A. Con $\mu_r=3000$ y $A_c = 25\ \text{cm}^2$, halla $H$, $B$ y $\Phi$.
 
 ```math
-H=\frac{(500)(2)}{0.40}=2500\ \text{A·v/m}
+H=\frac{(500)(2)}{0.40}=2500\ \text{A}\cdot\text{v/m}
 ```
 
 ```math
@@ -786,7 +786,7 @@ n\ [\text{rpm}] = \frac{60\,\omega}{2\pi}=9.549\,\omega
 ### 0.5.3 Potencia mecánica — la fórmula más usada del curso
 
 ```math
-\boxed{\;P\ [\text{W}]=\tau\ [\text{N·m}]\times\omega\ [\text{rad/s}]\;}
+\boxed{\;P\ [\text{W}]=\tau\ [\text{N}\cdot\text{m}]\times\omega\ [\text{rad/s}]\;}
 ```
 
 Versión con rpm, muy práctica:
@@ -806,7 +806,7 @@ P=5\times746=3730\ \text{W}
 ```
 
 ```math
-\tau=\frac{3730}{183.3}=\mathbf{20.35\ \text{N·m}}
+\tau=\frac{3730}{183.3}=\mathbf{20.35\ \text{N}\cdot\text{m}}
 ```
 
 > 💡 **Lectura de ingeniero:** para la misma potencia, **más velocidad = menos par**. Por eso
@@ -986,7 +986,7 @@ baja) y se quema.
 **7.** $I_L=\sqrt3\,(10)=\mathbf{17.32\ A}$.
 
 **8.** $P=7460$ W; $\omega=2\pi(1200)/60=125.7$ rad/s; por lo tanto
-$\tau=7460/125.7=\mathbf{59.4\ \text{N·m}}$.
+$\tau=7460/125.7=\mathbf{59.4\ \text{N}\cdot\text{m}}$.
 
 **9.** Al conectar carga circula corriente en el estator; por Lenz esa corriente crea un
 campo que **se opone al movimiento** del rotor, produciendo un par resistente. El motor

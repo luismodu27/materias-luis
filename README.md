@@ -10,6 +10,14 @@ Guías de estudio de **Ingeniería Mecatrónica** (TecNM).
 
 ---
 
+## 📄 PDF para compartir
+
+**[`Maquinas-Electricas-Guia-Completa.pdf`](maquinas-electricas/Maquinas-Electricas-Guia-Completa.pdf)**
+— los 12 archivos unidos en un solo documento de 155 páginas, con portada, índice
+numerado y fórmulas renderizadas. Se genera con [`tools/pdf/`](tools/pdf/README.md).
+
+---
+
 ## Máquinas Eléctricas — contenido de la guía
 
 Guía completa, escrita bajo la regla de **no dar por hecho ningún prerrequisito**: todo lo

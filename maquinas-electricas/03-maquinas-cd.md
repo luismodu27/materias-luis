@@ -200,11 +200,11 @@ E_A=250-40(0.25)=240\ \text{V}
 ```
 
 ```math
-K\phi=\frac{E_A}{\omega}=\frac{240}{125.66}=\mathbf{1.910\ \text{V·s/rad}}
+K\phi=\frac{E_A}{\omega}=\frac{240}{125.66}=\mathbf{1.910\ \text{V}\cdot\text{s/rad}}
 ```
 
 ```math
-\tau_{ind}=K\phi\,I_A=1.910(40)=\mathbf{76.4\ \text{N·m}}
+\tau_{ind}=K\phi\,I_A=1.910(40)=\mathbf{76.4\ \text{N}\cdot\text{m}}
 ```
 
 ```math
@@ -793,7 +793,7 @@ Ondulado: $a=2$ → $E_A=\dfrac{720(6)(0.025)(1200)}{60(2)}=\mathbf{1080\ V}$ (3
 
 **P3.2** (a) $I_F=120/60=2$ A; $I_A=32-2=30$ A; $E_A=120-30(0.2)=114$ V;
 $\omega=2\pi(1500)/60=157.1$ rad/s; $K\phi=114/157.1=\mathbf{0.7257}$ V·s/rad.
-(b) $\tau=0.7257(30)=\mathbf{21.77\ \text{N·m}}$.
+(b) $\tau=0.7257(30)=\mathbf{21.77\ \text{N}\cdot\text{m}}$.
 (c) En vacío $E_A\approx120$ V → $n_0=1500(120/114)=\mathbf{1578.9\ \text{rpm}}$;
 $\text{RV}_n=(1578.9-1500)/1500=\mathbf{5.26\ \%}$.
 
@@ -833,16 +833,16 @@ $2.101(115)=241.6$ N·m. Esto es **frenado regenerativo**: exactamente lo que oc
 un auto eléctrico baja una pendiente. 🔧
 *(Nota: 115 A es mucho; en la práctica el controlador limita esta corriente.)*
 
-**P3.8** (a) $K_V=470$ rpm/V → $K_e=\dfrac{1}{470}\ \text{V/rpm}=\dfrac{60}{2\pi(470)}=\mathbf{0.02032\ \text{V·s/rad}}$.
-En SI, $K_t=K_e=\mathbf{0.02032\ \text{N·m/A}}$.
+**P3.8** (a) $K_V=470$ rpm/V → $K_e=\dfrac{1}{470}\ \text{V/rpm}=\dfrac{60}{2\pi(470)}=\mathbf{0.02032\ \text{V}\cdot\text{s/rad}}$.
+En SI, $K_t=K_e=\mathbf{0.02032\ \text{N}\cdot\text{m/A}}$.
 (b) En vacío ideal $I_A\to0$, $E_A\to12$ V → $\omega_0=12/0.02032=590.6$ rad/s =
 $\mathbf{5640\ \text{rpm}}$ (= $470\times12$ ✔).
-(c) *Stall*: $\omega=0$, $I_{stall}=12/0.35=34.3$ A → $\tau_{stall}=0.02032(34.3)=\mathbf{0.697\ \text{N·m}}$.
+(c) *Stall*: $\omega=0$, $I_{stall}=12/0.35=34.3$ A → $\tau_{stall}=0.02032(34.3)=\mathbf{0.697\ \text{N}\cdot\text{m}}$.
 (d) La curva $\tau$-$\omega$ de un PMDC es una **recta** entre $(\tau_{stall},0)$ y
 $(0,\omega_0)$. La potencia $P=\tau\omega$ es una parábola con máximo **justo a la mitad**:
 
 ```math
-\omega=\frac{\omega_0}{2}=295.3\ \text{rad/s}=\mathbf{2820\ \text{rpm}},\quad \tau=\frac{\tau_{stall}}{2}=0.348\ \text{N·m}
+\omega=\frac{\omega_0}{2}=295.3\ \text{rad/s}=\mathbf{2820\ \text{rpm}},\quad \tau=\frac{\tau_{stall}}{2}=0.348\ \text{N}\cdot\text{m}
 ```
 
 ```math

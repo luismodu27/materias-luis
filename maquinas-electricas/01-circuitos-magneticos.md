@@ -63,7 +63,7 @@ La analogía es **útil pero imperfecta**. Cuatro diferencias reales:
 ## 1.2 Reluctancia y Ley de Hopkinson
 
 ```math
-\boxed{\mathcal F = \Phi\,\mathcal R} \qquad \mathcal R=\frac{l}{\mu A}=\frac{l}{\mu_r\mu_0 A}\ \left[\frac{\text{A·v}}{\text{Wb}}\right]
+\boxed{\mathcal F = \Phi\,\mathcal R} \qquad \mathcal R=\frac{l}{\mu A}=\frac{l}{\mu_r\mu_0 A}\ \left[\frac{\text{A}\cdot\text{v}}{\text{Wb}}\right]
 ```
 
 📐 **De dónde sale** (dos líneas, de Ampère y de la definición de flujo):
@@ -145,25 +145,25 @@ A=0.05\times0.05=2.5\times10^{-3}\ \text{m}^2 \qquad \Phi=BA=1.0\times2.5\times1
 **Paso 2 — Reluctancia del hierro:**
 
 ```math
-\mathcal R_c=\frac{0.60}{(4000)(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.60}{1.2566\times10^{-5}}=4.775\times10^{4}\ \text{A·v/Wb}
+\mathcal R_c=\frac{0.60}{(4000)(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.60}{1.2566\times10^{-5}}=4.775\times10^{4}\ \text{A}\cdot\text{v/Wb}
 ```
 
 **Paso 3 — Reluctancia del entrehierro:**
 
 ```math
-\mathcal R_g=\frac{0.005}{(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.005}{3.1416\times10^{-9}}=1.5915\times10^{6}\ \text{A·v/Wb}
+\mathcal R_g=\frac{0.005}{(4\pi\times10^{-7})(2.5\times10^{-3})}=\frac{0.005}{3.1416\times10^{-9}}=1.5915\times10^{6}\ \text{A}\cdot\text{v/Wb}
 ```
 
 **Paso 4 — Serie:**
 
 ```math
-\mathcal R_{eq}=4.775\times10^{4}+1.5915\times10^{6}=1.6393\times10^{6}\ \text{A·v/Wb}
+\mathcal R_{eq}=4.775\times10^{4}+1.5915\times10^{6}=1.6393\times10^{6}\ \text{A}\cdot\text{v/Wb}
 ```
 
 **Paso 5 — fmm y corriente:**
 
 ```math
-\mathcal F=\Phi\mathcal R_{eq}=(2.5\times10^{-3})(1.6393\times10^{6})=4098\ \text{A·v}
+\mathcal F=\Phi\mathcal R_{eq}=(2.5\times10^{-3})(1.6393\times10^{6})=4098\ \text{A}\cdot\text{v}
 ```
 
 ```math

@@ -393,11 +393,11 @@ P_{sal}=P_{conv}-P_{rot}=11\,578-1100=\mathbf{10\,478\ W}=\mathbf{14.05\ HP}
 **Paso 5 — Pares**
 
 ```math
-\tau_{ind}=\frac{P_{AG}}{\omega_s}=\frac{11\,839}{188.5}=\mathbf{62.81\ \text{N·m}}
+\tau_{ind}=\frac{P_{AG}}{\omega_s}=\frac{11\,839}{188.5}=\mathbf{62.81\ \text{N}\cdot\text{m}}
 ```
 
 ```math
-\tau_{carga}=\frac{P_{sal}}{\omega}=\frac{10\,478}{184.3}=\mathbf{56.84\ \text{N·m}}
+\tau_{carga}=\frac{P_{sal}}{\omega}=\frac{10\,478}{184.3}=\mathbf{56.84\ \text{N}\cdot\text{m}}
 ```
 
 *(La diferencia de 6 N·m es el par que consumen las pérdidas rotacionales.)*
@@ -484,7 +484,7 @@ s_{max}=\frac{0.332}{\sqrt{0.590^2+1.539^2}}=\mathbf{0.201}\quad\Rightarrow\quad
 ```
 
 ```math
-\tau_{max}=\mathbf{230.8\ \text{N·m}}\qquad \tau_{arranque}=\mathbf{106.6\ \text{N·m}}\qquad \tau_{nom}=62.8\ \text{N·m}
+\tau_{max}=\mathbf{230.8\ \text{N}\cdot\text{m}}\qquad \tau_{arranque}=\mathbf{106.6\ \text{N}\cdot\text{m}}\qquad \tau_{nom}=62.8\ \text{N}\cdot\text{m}
 ```
 
 **Relaciones características:** $\dfrac{\tau_{max}}{\tau_{nom}}=3.67$ y
@@ -968,9 +968,9 @@ $f_r=0.03(60)=\mathbf{1.8\ Hz}$. $n_{desl}=1200-1164=\mathbf{36\ \text{rpm}}$.
 
 **P5.2** $P_{RCL}=sP_{AG}=0.03(48\,000)=\mathbf{1440\ W}$.
 $P_{conv}=0.97(48\,000)=\mathbf{46\,560\ W}$.
-$\omega_s=188.5$ rad/s → $\tau_{ind}=48\,000/188.5=\mathbf{254.6\ \text{N·m}}$.
+$\omega_s=188.5$ rad/s → $\tau_{ind}=48\,000/188.5=\mathbf{254.6\ \text{N}\cdot\text{m}}$.
 $P_{sal}=46\,560-1200=\mathbf{45\,360\ W}$ (60.8 HP).
-$n=1800(0.97)=1746$ rpm → $\omega=182.8$ rad/s → $\tau_{carga}=45\,360/182.8=\mathbf{248.1\ \text{N·m}}$.
+$n=1800(0.97)=1746$ rpm → $\omega=182.8$ rad/s → $\tau_{carga}=45\,360/182.8=\mathbf{248.1\ \text{N}\cdot\text{m}}$.
 
 **P5.3** $V_\phi=208/\sqrt3=120.1$ V; $\omega_s=188.5$ rad/s.
 $\mathbf Z_2=0.12/0.05+j0.41=2.40+j0.41$.
@@ -979,18 +979,18 @@ $\mathbf Z_{tot}=(0.20+j0.41)+(2.220+j0.7449)=2.420+j1.1549=2.682\angle25.51^\ci
 $\mathbf I_1=120.1/2.682=\mathbf{44.78\angle{-25.51^\circ}\ A}$, **fp $=0.903$ atrasado**.
 $P_{ent}=3(120.1)(44.78)(0.903)=\mathbf{14\,561\ W}$.
 $P_{AG}=3(44.78)^2(2.220)=\mathbf{13\,358\ W}$.
-$\tau_{ind}=13\,358/188.5=\mathbf{70.86\ \text{N·m}}$.
+$\tau_{ind}=13\,358/188.5=\mathbf{70.86\ \text{N}\cdot\text{m}}$.
 $P_{conv}=0.95(13\,358)=12\,690$ W → $P_{sal}=12\,690-300=\mathbf{12\,390\ W}$ (16.6 HP).
 $\eta=12\,390/14\,561=\mathbf{85.1\ \%}$.
 
 **P5.4** $V_{TH}=120.1\dfrac{15.0}{\sqrt{0.20^2+15.41^2}}=\mathbf{116.88\ V}$.
 $\mathbf Z_{TH}=\dfrac{(j15)(0.20+j0.41)}{0.20+j15.41}=\mathbf{0.1895+j0.4016\ \Omega}$.
 $s_{max}=\dfrac{0.12}{\sqrt{0.1895^2+(0.4016+0.41)^2}}=\dfrac{0.12}{0.8334}=\mathbf{0.1440}$ ($n=1541$ rpm).
-$\tau_{max}=\dfrac{3(116.88)^2}{2(188.5)(0.1895+0.8334)}=\mathbf{106.3\ \text{N·m}}$.
-$\tau_{arr}=\dfrac{3(116.88)^2(0.12)}{188.5[(0.1895+0.12)^2+0.8116^2]}=\mathbf{34.6\ \text{N·m}}$.
+$\tau_{max}=\dfrac{3(116.88)^2}{2(188.5)(0.1895+0.8334)}=\mathbf{106.3\ \text{N}\cdot\text{m}}$.
+$\tau_{arr}=\dfrac{3(116.88)^2(0.12)}{188.5[(0.1895+0.12)^2+0.8116^2]}=\mathbf{34.6\ \text{N}\cdot\text{m}}$.
 *(Relación $\tau_{max}/\tau_{nom}=106.3/70.86=1.50$: este motor tiene poco margen de par.)*
 
-**P5.5** (a) $\tau\propto V^2$: $250(414/460)^2=250(0.81)=\mathbf{202.5\ \text{N·m}}$.
+**P5.5** (a) $\tau\propto V^2$: $250(414/460)^2=250(0.81)=\mathbf{202.5\ \text{N}\cdot\text{m}}$.
 (b) La carga pide 200 N·m y el máximo disponible es 202.5 N·m: **está al borde del
 desenganche**. Cualquier pico de carga, o una caída de voltaje un poco mayor, hará que el
 motor **se cale**, la corriente suba a valores de rotor bloqueado y se **queme** si la

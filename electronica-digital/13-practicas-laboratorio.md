@@ -151,10 +151,11 @@ Diseñar un circuito desde una especificación verbal, simplificarlo y comprobar
 versión simplificada es funcionalmente idéntica.
 
 ### Problema a resolver
-*Un sistema de riego activa la bomba (`P=1`) si:*
-- *el sensor de humedad indica suelo seco (`H=0`), **y***
-- *el tanque tiene agua (`T=1`), **y***
-- *(es horario permitido (`R=1`) **o** el modo manual está activo (`M=1`))*
+*Un sistema de riego activa la bomba (`P=1`) si se cumplen las tres condiciones:*
+
+- el sensor de humedad indica suelo seco (`H=0`), **y**
+- el tanque tiene agua (`T=1`), **y**
+- es horario permitido (`R=1`) **o** el modo manual está activo (`M=1`)
 
 *Además, la bomba nunca debe activarse si el tanque está vacío, sin importar nada más.*
 

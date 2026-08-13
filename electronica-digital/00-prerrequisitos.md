@@ -653,6 +653,7 @@ log₂(x) = ln(x) / ln(2)       = ln(x) / 0.6931
 > De Metrología y Normalización. Aquí solo lo que usarás en el laboratorio de digital.
 
 ### Multímetro
+
 | Medición | Cómo se conecta | Cuidado |
 |---|---|---|
 | **Voltaje (DC)** | En **paralelo** con el elemento | Punta negra a GND, roja al punto |

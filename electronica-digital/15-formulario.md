@@ -8,6 +8,7 @@
 ## 1. Sistemas numéricos
 
 ### Potencias de 2
+
 | n | 2ⁿ | n | 2ⁿ |
 |---|---|---|---|
 | 0 | 1 | 9 | 512 |
@@ -21,6 +22,7 @@
 | 8 | **256** | 20 | 1 048 576 (1M) |
 
 ### Tabla maestra de conversión
+
 | Dec | Bin | Hex | Oct | Gray | BCD |
 |---|---|---|---|---|---|
 | 0 | 0000 | 0 | 0 | 0000 | 0000 |
@@ -462,6 +464,7 @@ JOHNSON:   realimenta Q0' → SI. Módulo = 2n. Solo cambia un bit.
 ```
 
 ### Chips comunes
+
 | Chip | Función |
 |---|---|
 | 7490 | Década asíncrona |
@@ -522,6 +525,7 @@ EXPANSIÓN DE CAPACIDAD: líneas bajas a todos, líneas altas al decodificador
 ```
 
 ### Señales de control
+
 | CS' | OE' | WE' | Operación |
 |---|---|---|---|
 | 1 | X | X | Deshabilitado (alta Z) |
@@ -529,6 +533,7 @@ EXPANSIÓN DE CAPACIDAD: líneas bajas a todos, líneas altas al decodificador
 | 0 | X | 0 | Escritura |
 
 ### Tipos
+
 | Tipo | Volátil | Escribible | Uso |
 |---|---|---|---|
 | SRAM | Sí | Sí | Caché (6T/bit, rápida) |

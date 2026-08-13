@@ -335,6 +335,7 @@ selección** multiplicado por su entrada de datos. Eso es lo que permite el truc
 sección siguiente.
 
 ### Chips comerciales
+
 | Chip | Tipo |
 |---|---|
 | `74157` | Cuádruple MUX 2:1 |

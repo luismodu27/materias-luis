@@ -47,6 +47,7 @@ Verificación: F = C(A'B' + A'B + AB' + AB)
 ```
 
 **Lo que ahorras al simplificar:**
+
 | | Sin simplificar | Simplificado |
 |---|---|---|
 | Chips | 3 | 0 |

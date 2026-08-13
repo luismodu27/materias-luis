@@ -85,6 +85,17 @@ elegir un sensor de flujo, o estimar el arrastre de un dron.
 | 13 | [**Plan de estudio y errores comunes**](./13-plan-de-estudio.md) | Calendario 16 semanas, las 20 trampas más frecuentes, cómo presentar examen | Semana 1 y antes de cada parcial |
 | 14 | [**Glosario ES/EN**](./14-glosario.md) | Términos técnicos con su equivalente en inglés | Para leer bibliografía |
 
+### 📄 Guía completa en PDF (para compartir o imprimir)
+
+**[`Analisis-de-Fluidos-Guia-Completa.pdf`](./Analisis-de-Fluidos-Guia-Completa.pdf)** — 245 páginas,
+tamaño carta. Todo lo de arriba en un solo archivo: portada, índice general con
+números de página, los 16 capítulos y las **30 soluciones en el Apéndice A**
+(separadas de los enunciados para que se pueda usar como cuaderno de ejercicios).
+Se manda por WhatsApp o correo y funciona sin internet.
+
+> Se genera automáticamente desde estos mismos archivos Markdown.
+> Si editas la guía, regenéralo siguiendo [`herramientas/pdf/README.md`](./herramientas/pdf/README.md).
+
 ### 🧮 Herramienta interactiva
 
 **En línea:** https://claude.ai/code/artifact/fd0df986-6f68-4f0e-b21d-89bdad527700

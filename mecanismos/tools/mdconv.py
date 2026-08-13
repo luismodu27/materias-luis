@@ -56,8 +56,9 @@ DIAGRAM_CHARS = set('─│┌┐└┘├┤┬┴┼╱╲╳═║╭╮╰�
 
 
 class Converter:
-    def __init__(self, chapter_id):
+    def __init__(self, chapter_id, link_mode='app'):
         self.ch = chapter_id
+        self.link_mode = link_mode
         self.code = []          # bloques cercados
         self.icode = []         # código en línea
         self.mathd = []         # $$ ... $$
@@ -134,7 +135,10 @@ class Converter:
                         % (target, self.inline_no_link(label)))
             path, _, anc = target.partition('#')
             ch = re.sub(r'\.md$', '', path) if path else self.ch
-            href = '#/%s' % ch + ('/%s' % anc if anc else '')
+            if self.link_mode == 'doc':
+                href = '#%s--%s' % (ch, anc) if anc else '#ch-%s' % ch
+            else:
+                href = '#/%s' % ch + ('/%s' % anc if anc else '')
             return '<a class="xref" href="%s">%s</a>' % (href, self.inline_no_link(label))
         s = re.sub(r'\[([^\]]*)\]\(([^)\s]+)\)', link, s)
 
@@ -335,6 +339,6 @@ class Converter:
         return self.restore(body)
 
 
-def convert(text, chapter_id):
-    c = Converter(chapter_id)
+def convert(text, chapter_id, link_mode='app'):
+    c = Converter(chapter_id, link_mode)
     return c.run(text), c.headings

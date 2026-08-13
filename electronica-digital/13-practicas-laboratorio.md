@@ -316,12 +316,14 @@ conectada al otro terminal de cada XOR y también a C0.
       Ciclo de trabajo D = (R1 + R2)/(R1 + 2·R2)
 ```
 
-1. Diseña un reloj de **1 Hz** (para ver los LEDs) y otro de **1 kHz**.
-   ```
-   Para 1 Hz con C = 10 µF:
-      R1 + 2R2 = 1.44/(1 × 10×10⁻⁶) = 144 000 Ω
-      Eligiendo R1 = 10 kΩ:  R2 = (144000 − 10000)/2 = 67 kΩ  →  usa 68 kΩ
-   ```
+1. Diseña un reloj de **1 Hz** (para ver los LEDs) y otro de **1 kHz**:
+
+```
+Para 1 Hz con C = 10 µF:
+   R1 + 2R2 = 1.44/(1 × 10×10⁻⁶) = 144 000 Ω
+   Eligiendo R1 = 10 kΩ:  R2 = (144000 − 10000)/2 = 67 kΩ  →  usa 68 kΩ
+```
+
 2. Mide la frecuencia real con el osciloscopio y compárala con la calculada.
 3. Mide el ciclo de trabajo.
 

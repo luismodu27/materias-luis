@@ -1,8 +1,8 @@
 # Módulo 03 — Simplificación: mapas de Karnaugh
 
-> **La herramienta más rentable de la materia.** Reduce circuitos de 12 compuertas a
-> 3. Se pregunta en todos los parciales y en el examen final. Con práctica, un mapa
-> de 4 variables se resuelve en menos de 2 minutos.
+> **La herramienta más rentable de la materia.** Reduce circuitos de 12
+> compuertas a 3. Se pregunta en todos los parciales y en el examen final.
+> Con práctica, un mapa de 4 variables se resuelve en menos de 2 minutos.
 
 ---
 
@@ -504,8 +504,8 @@ compuertas y literales, es válida. Argumenta el conteo.
 
 ### Idea central
 A veces ciertas combinaciones de entrada **nunca ocurren** en el sistema real. Como no
-te importa qué haga la salida ahí, puedes **elegir el valor que más te convenga** (0 o
-1) para simplificar más. Se marcan con `X` o `d`.
+te importa qué haga la salida ahí, puedes **elegir el valor que más te
+convenga** (0 o 1) para simplificar más. Se marcan con `X` o `d`.
 
 ### El caso clásico: entrada BCD
 

@@ -1079,11 +1079,12 @@ Ahorro: de 3 flip-flops (5 estados) a 2 flip-flops (3 estados)  ✔
 15. Para la FSM del ejemplo 1 (detector 1011), reescribe todas las ecuaciones usando
     codificación one-hot. Compara la cantidad de compuertas.
 16. Analiza la siguiente FSM y determina qué secuencia detecta:
-    ```
-    D1 = X·Q0
-    D0 = X
-    Z  = Q1·Q0·X'
-    ```
+
+```
+D1 = X·Q0
+D0 = X
+Z  = Q1·Q0·X'
+```
 
 ---
 

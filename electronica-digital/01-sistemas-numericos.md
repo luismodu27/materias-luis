@@ -594,6 +594,7 @@ REGLA 2 (por acarreos, la que implementa el hardware):
 ```
 
 > **⚠️ No confundas acarreo (carry) con desbordamiento (overflow).**
+>
 > - **Carry** importa en aritmética **sin signo**.
 > - **Overflow** importa en aritmética **con signo**.
 > - Un mismo resultado puede tener carry sin overflow y viceversa.
@@ -646,6 +647,7 @@ Se lee DE ARRIBA HACIA ABAJO (¡al revés que la parte entera!):  0.101₂  ✔
 ```
 
 > **⚠️ Doble trampa de examen:**
+>
 > - Parte **entera** → divisiones → residuos **de abajo hacia arriba**
 > - Parte **fraccionaria** → multiplicaciones → enteros **de arriba hacia abajo**
 

@@ -801,13 +801,14 @@ end behavioral;
 > de otros procesos (`rising_edge(clk_out)`). Eso crea un dominio de reloj derivado y
 > problemas de tiempos. Lo correcto es usarla como **señal de habilitación (enable)**
 > con el reloj original:
-> ```vhdl
-> if rising_edge(clk_100MHz) then
->     if tick_1Hz = '1' then
->         -- hacer algo una vez por segundo
->     end if;
-> end if;
-> ```
+
+```vhdl
+if rising_edge(clk_100MHz) then
+    if tick_1Hz = '1' then
+        -- hacer algo una vez por segundo
+    end if;
+end if;
+```
 
 ---
 

@@ -1,7 +1,6 @@
 # Mini-Proyecto, Parte 1: Categoría, velocidad y aceleración (mecanismos a–e)
 
 Resolución de los puntos 2 a 9 del pizarrón para los cinco mecanismos de cuatro barras de la diapositiva.
-El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 - Figuras: [`figuras/`](figuras) (una por mecanismo).
 - Tablas completas: [`resultados.md`](resultados.md).
@@ -30,6 +29,16 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
   - **Panel izquierdo:** las 3 posiciones, las trayectorias (círculos punteados y arcos recorridos), los vectores de velocidad tangencial en cada arco y el vector a_t punteado en la posición 2.
   - **Paneles derechos:** el hodógrafo, es decir la "trayectoria de la velocidad". Ahí se dibujan V₁₂ y V₂₃ desde un origen común. El vector ΔV (punteado) da la dirección de la aceleración: su componente a lo largo de la trayectoria es a_t y su componente hacia el pivote es a_n.
 
+## Punto 1: equipo
+
+El equipo es de máximo 3 integrantes.
+
+| # | Nombre |
+|---|---|
+| 1 | |
+| 2 | |
+| 3 | |
+
 ## Resumen (puntos 2, 3 y 4)
 
 | Mec. | A | B | C | D | S + L | P + Q | Criterio de Grashof | Categoría | Rango de movimiento |
@@ -48,6 +57,9 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 ![Mecanismo a](figuras/mecanismo_a.png)
 
+- **Punto 2, criterio de Grashof:** S = D = 1.0, L = C = 2.5, P = A = 1.5 y Q = B = 2.0. S + L = 3.5 = P + Q, así que es un caso especial de Grashof.
+- **Punto 3, categoría:** SCCC, doble manivela con punto de cambio. El eslabón más corto es la bancada.
+- **Punto 4, rango de movimiento:** C y A giran 360°. En θC = 0° todo queda alineado (punto de cambio).
 - **Posiciones (5):** se eligió **Δθ = −30°**. La entrada C pasa por θC = 100° → 70° → 40°. Resultado: θA = 129.4° → 88.3° → 49.7°, y θB = 40.6° → 25.1° → 13.4°.
 - **Velocidades tangenciales (6 y 7):**
   - Entrada C: ω = (30° = 0.5236 rad) / 0.5 s = **1.047 rad/s**. V_Q = 2.5 · 1.047 = **2.618 m/s** en los dos tramos.
@@ -62,6 +74,9 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 ![Mecanismo b](figuras/mecanismo_b.png)
 
+- **Punto 2, criterio de Grashof:** S = A = 1.0, L = B = 3.5, P = C = 2.0 y Q = D = 2.5. S + L = 4.5 = P + Q, así que es un caso especial de Grashof.
+- **Punto 3, categoría:** SCRR, manivela-balancín con punto de cambio. El más corto es A.
+- **Punto 4, rango de movimiento:** A gira 360° y C oscila de 0° a 113.6°.
 - **Posiciones (5):** se eligió **Δθ = −30°**. La entrada A pasa por θA = 90° → 60° → 30°. Resultado: θC = 62.9° → 42.9° → 21.7°, y θB = 12.9° → 8.1° → 3.9°.
 - **Velocidades tangenciales (6 y 7):**
   - Entrada A: ω = 0.5236 / 0.9 = **0.582 rad/s**. V_P = 1.0 · 0.582 = **0.582 m/s**.
@@ -75,6 +90,9 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 ![Mecanismo c](figuras/mecanismo_c.png)
 
+- **Punto 2, criterio de Grashof:** S = B = 0.5, L = A = 3.0, P = D = 1.5 y Q = C = 2.0. S + L = 3.5 = P + Q, así que es un caso especial de Grashof.
+- **Punto 3, categoría:** SRCR, doble balancín con punto de cambio. El acoplador es el más corto y gira 360°.
+- **Punto 4, rango de movimiento:** C oscila de 0° a 90° y A de 0° a 56.2°.
 - **Posiciones (5):** se eligió **Δθ = −15°**. Es más chico porque C sólo oscila 90°. La entrada C pasa por θC = 80° → 65° → 50°. Resultado: θA = 54.9° → 47.3° → 37.5°, y θB = −75.8° → −51.6° → −35.9°.
 - **Velocidades tangenciales (6 y 7):**
   - Entrada C: ω = 0.2618 / 1.2 = **0.218 rad/s**. V_Q = 2.0 · 0.218 = **0.436 m/s**.
@@ -88,6 +106,9 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 ![Mecanismo d](figuras/mecanismo_d.png)
 
+- **Punto 2, criterio de Grashof:** S = A = C = 1.0 y L = B = D = 2.0. S + L = 3.0 = P + Q, así que es un caso especial de Grashof.
+- **Punto 3, categoría:** S2X, paralelogramo (doble manivela).
+- **Punto 4, rango de movimiento:** A y C giran 360°. Hay puntos de cambio en 0° y 180°.
 - **Posiciones (5):** se eligió **Δθ = −30°**. La entrada A pasa por θA = 90° → 60° → 30°. Se evitó θ = 0°, que es un punto de cambio. Resultado: θC = θA en todo momento y θB = 0°, así que el acoplador se traslada sin girar.
 - **Velocidades tangenciales (6 y 7):** ω_A = ω_C = 0.5236 / 1.6 = **0.327 rad/s**. **V_P = V_Q = 1.0 · 0.327 = 0.327 m/s**, iguales y paralelas.
 - **Aceleración tangencial (8 y 9):**
@@ -98,6 +119,9 @@ El punto 1 (equipos de máximo 3) no se resuelve aquí.
 
 ![Mecanismo e](figuras/mecanismo_e.png)
 
+- **Punto 2, criterio de Grashof:** S = B = 1.0, L = 2.0, P = D = 1.5 y Q = 2.0. S + L = 3.0 < P + Q = 3.5, así que sí es Grashof.
+- **Punto 3, categoría:** GRCR, doble balancín Grashof. El acoplador es el más corto y gira 360°.
+- **Punto 4, rango de movimiento:** A oscila de 29.0° a 117.2° y C de 62.8° a 151.0°.
 - **Posiciones (5):** se eligió **Δθ = −10°**. La entrada A pasa por θA = 80° → 70° → 60°. Resultado: θC = 94.4° → 84.9° → 76.2°, y θB = 1.4° → 6.5° → 12.1°.
 - **Velocidades tangenciales (6 y 7):**
   - Entrada A: ω = 0.1745 / 2.2 = **0.0793 rad/s**. V_P = 2.0 · 0.0793 = **0.159 m/s**.

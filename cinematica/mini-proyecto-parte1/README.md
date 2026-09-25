@@ -29,6 +29,25 @@ Resolución de los puntos 2 a 9 del pizarrón para los cinco mecanismos de cuatr
   - **Panel izquierdo:** las 3 posiciones, las trayectorias (círculos punteados y arcos recorridos), los vectores de velocidad tangencial en cada arco y el vector a_t punteado en la posición 2.
   - **Paneles derechos:** el hodógrafo, es decir la "trayectoria de la velocidad". Ahí se dibujan V₁₂ y V₂₃ desde un origen común. El vector ΔV (punteado) da la dirección de la aceleración: su componente a lo largo de la trayectoria es a_t y su componente hacia el pivote es a_n.
 
+## Cómo se calcularon los vectores de velocidad tangencial
+
+Cada vector tiene magnitud r·|Δφ|/Δt, es perpendicular al eslabón (tangente al arco) y apunta en el sentido del giro. Se dibuja en el punto medio del arco de cada tramo.
+
+1. **Medir los ángulos:** en cada posición se mide el ángulo φ de cada eslabón desde su pivote fijo (O2 para A, O4 para C).
+2. **Cambio de ángulo por tramo:** Δφ₁₂ = φ₂ − φ₁ y Δφ₂₃ = φ₃ − φ₂. Negativo es horario y positivo antihorario.
+3. **Magnitud:** V = r·|Δφ|/Δt = r·ω, con Δφ en radianes y r igual a la longitud del eslabón.
+4. **Dirección:** perpendicular al eslabón, tomada en el ángulo medio φm = (φ₁ + φ₂)/2.
+5. **Componentes:** si el giro es antihorario, V·(−sen φm, cos φm); si es horario, V·(sen φm, −cos φm).
+
+**Ejemplo, mecanismo a), tramo 1→2:**
+
+| Junta | φ₁ (°) | φ₂ (°) | Δφ (° / rad) | V (m/s) | φm (°) | (Vx, Vy) (m/s) |
+|---|---|---|---|---|---|---|
+| Q (C, r = 2.5) | 100.0 | 70.0 | −30.00 / 0.5236 | 2.5 × 0.5236 / 0.5 = 2.618 | 85.0 | (2.608, −0.228) |
+| P (A, r = 1.5) | 129.4 | 88.3 | −41.09 / 0.7171 | 1.5 × 0.7171 / 0.5 = 2.151 | 108.8 | (2.036, 0.695) |
+
+ΔV = V₂₃ − V₁₂. Su componente a lo largo de la trayectoria entre Δt es a_t y su componente hacia el pivote corresponde a a_n.
+
 ## Punto 1: equipo
 
 El equipo es de máximo 3 integrantes.

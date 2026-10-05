@@ -3,7 +3,8 @@
 
 Armado en protoboard de la práctica de rectificadores con transformador
 (120 V → 12 V con derivación central): media onda, onda completa con
-derivación central y puente. Incluye dónde medir y los valores esperados.
+derivación central y puente. Incluye dónde medir, los valores esperados
+y cómo simular los tres circuitos en Multisim.
 
 Reutiliza el dibujo del protoboard de generar_pdf_protoboard.py.
 
@@ -26,7 +27,7 @@ from generar_pdf_protoboard import (
 
 AQUI = Path(__file__).resolve().parent
 PDF_SALIDA = AQUI.parent / "protoboard_rectificadores.pdf"
-TOTAL_PAGINAS = 7
+TOTAL_PAGINAS = 11
 
 RES["120 Ω"] = ["café", "rojo", "café", "dorado"]
 NODE_FILL.update({"A": "#c8eccd", "B": "#e3d1f6", "OUT": "#f7caca", "CT": "#d6d6d6"})
@@ -659,7 +660,7 @@ table.res td:first-child, table.res th:first-child { text-align: left; }
 
 
 def pie(pagina):
-    return (f'<footer><span>Rectificadores con transformador · armado en protoboard</span>'
+    return (f'<footer><span>Rectificadores con transformador · protoboard y Multisim</span>'
             f'<span>{pagina} / {TOTAL_PAGINAS}</span></footer>')
 
 
@@ -765,11 +766,12 @@ def pagina_intro():
     return f"""
 <section class="page">
   <div class="kicker">Electrónica · práctica de rectificadores</div>
-  <h1 style="font-size:26px">Rectificadores con transformador · armado en protoboard</h1>
+  <h1 style="font-size:26px">Rectificadores con transformador · protoboard y Multisim</h1>
   <p class="lead">Media onda, onda completa con derivación central y puente, con el transformador de 120 V a 12 V con
   derivación central. Los tres circuitos se arman en las <b>mismas columnas</b> del protoboard: de uno al
-  siguiente solo se agregan o mueven unas piezas. Cada circuito tiene una página de armado y otra de mediciones.
-  (Aquí no hay fuentes de CD: todo sale del transformador.)</p>
+  siguiente solo se agregan o mueven unas piezas. Cada circuito tiene una página de armado y otra de mediciones;
+  al final (páginas 8 a 11) está cómo simularlos en Multisim. (Aquí no hay fuentes de CD: todo sale del
+  transformador.)</p>
   <div class="grid3b">
     <div class="card peligro">
       <h2>⚠ Seguridad: aquí hay 120 V</h2>
@@ -832,14 +834,480 @@ def pagina_intro():
 </section>"""
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Multisim: cómo simular la práctica
+# ─────────────────────────────────────────────────────────────────────────────
+MS_ROJO = "#e3262b"
+_ms_id = [0]
+
+
+def ms_cable(*pts, cls="mcab"):
+    d = "M" + " L".join(f"{n(x)},{n(y)}" for x, y in pts)
+    return f'<path d="{d}" class="{cls}"/>'
+
+
+def ms_nodo(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="2.3" fill="{MS_ROJO}"/>'
+
+
+def ms_txt(x, y, t, cls="mlbl", anchor="start"):
+    return f'<text x="{n(x)}" y="{n(y)}" class="{cls}" text-anchor="{anchor}">{t}</text>'
+
+
+def ms_tierra(x, y):
+    return (f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + 7}" class="mcmp"/>'
+            f'<line x1="{x - 8}" y1="{y + 7}" x2="{x + 8}" y2="{y + 7}" class="mcmp"/>'
+            f'<line x1="{x - 5}" y1="{y + 10}" x2="{x + 5}" y2="{y + 10}" class="mcmp"/>'
+            f'<line x1="{x - 2}" y1="{y + 13}" x2="{x + 2}" y2="{y + 13}" class="mcmp"/>')
+
+
+def ms_ac(x, y):
+    """Fuente AC_POWER (V1) con centro en (x, y); terminales en (x, y - 13) y (x, y + 13)."""
+    d = f"M{x - 7},{y} C{x - 4},{y - 7} {x - 1},{y - 7} {x},{y} S{x + 4},{y + 7} {x + 7},{y}"
+    return (f'<circle cx="{x}" cy="{y}" r="13" class="mcmpf"/><path d="{d}" class="mcmp"/>'
+            + ms_txt(x - 18, y - 6, "+", "msig") + ms_txt(x - 18, y + 12, "−", "msig")
+            + ms_txt(x + 18, y - 14, "V1", "mref") + ms_txt(x + 18, y - 3, "120 Vrms", "mval")
+            + ms_txt(x + 18, y + 8, "60 Hz", "mval") + ms_txt(x + 18, y + 19, "0°", "mval"))
+
+
+def ms_bobina(x, y1, y2, lado, vueltas):
+    h = (y2 - y1) / vueltas
+    d = f"M{x},{y1}" + "".join(
+        f" A{n(h / 2)},{n(h / 2)} 0 0 {1 if lado > 0 else 0} {x},{n(y1 + (i + 1) * h)}" for i in range(vueltas))
+    return f'<path d="{d}" class="mcmp"/>'
+
+
+def ms_trafo(x, y, ct=""):
+    """Transformador 1P2S con la esquina superior izquierda en (x, y).
+
+    Los dos pines de en medio del secundario se unen con un cable: ese punto es el CT.
+    Devuelve el SVG y las coordenadas de sus pines.
+    """
+    pines = {"P1": (x, y), "P2": (x, y + 80), "A": (x + 52, y), "B": (x + 52, y + 80), "CT": (x + 58, y + 40)}
+    o = [f'<path d="M{x},{y} H{x + 12} V{y + 8}" class="mcmp"/>', ms_bobina(x + 12, y + 8, y + 72, 1, 5),
+         f'<path d="M{x + 12},{y + 72} V{y + 80} H{x}" class="mcmp"/>',
+         f'<line x1="{x + 26}" y1="{y + 4}" x2="{x + 26}" y2="{y + 76}" class="mcmp"/>',
+         f'<line x1="{x + 30}" y1="{y + 4}" x2="{x + 30}" y2="{y + 76}" class="mcmp"/>',
+         f'<path d="M{x + 52},{y} H{x + 40} V{y + 5}" class="mcmp"/>', ms_bobina(x + 40, y + 5, y + 31, -1, 3),
+         f'<path d="M{x + 40},{y + 31} V{y + 34} H{x + 52}" class="mcmp"/>',
+         f'<path d="M{x + 52},{y + 46} H{x + 40} V{y + 49}" class="mcmp"/>', ms_bobina(x + 40, y + 49, y + 75, -1, 3),
+         f'<path d="M{x + 40},{y + 75} V{y + 80} H{x + 52}" class="mcmp"/>',
+         f'<circle cx="{x + 21}" cy="{y + 9}" r="1.4" class="mfill"/>',
+         f'<circle cx="{x + 34}" cy="{y + 8}" r="1.4" class="mfill"/>',
+         ms_cable((x + 52, y + 34), (x + 58, y + 34), (x + 58, y + 46), (x + 52, y + 46)), ms_nodo(x + 58, y + 40),
+         ms_txt(x + 28, y - 7, "T1", "mref", "middle"), ms_txt(x + 28, y + 93, "1P2S", "mval", "middle"),
+         ms_txt(x + 28, y + 103, "120 : 6 : 6", "mval", "middle")]
+    if ct == "libre":
+        o += [ms_txt(x + 62, y + 37, "CT", "mlbl"), ms_txt(x + 62, y + 47, "(libre)", "mnote")]
+    return "".join(o), pines
+
+
+def ms_diodo(x1, x2, y, ref, valor="", abajo=False):
+    xm = (x1 + x2) / 2
+    dy_ref, dy_val = (18, 28) if abajo else (-10, 16)
+    o = [f'<line x1="{x1}" y1="{y}" x2="{xm - 6}" y2="{y}" class="mcmp"/>',
+         f'<line x1="{xm + 6}" y1="{y}" x2="{x2}" y2="{y}" class="mcmp"/>',
+         f'<path d="M{xm - 6},{y - 6} L{xm + 6},{y} L{xm - 6},{y + 6} Z" class="mfill"/>',
+         f'<line x1="{xm + 6}" y1="{y - 6}" x2="{xm + 6}" y2="{y + 6}" class="mcmp"/>',
+         ms_txt(xm, y + dy_ref, ref, "mref", "middle")]
+    if valor:
+        o.append(ms_txt(xm, y + (dy_val if not abajo else -10), valor, "mval", "middle"))
+    return "".join(o)
+
+
+def ms_res_v(x, y1, y2, ref="R1", valor="120Ω"):
+    ya, yb = y1 + 12, y2 - 12
+    paso = (yb - ya) / 6
+    zig = [(x + (5 if i % 2 == 0 else -5), ya + paso * (i + 0.5)) for i in range(6)]
+    d = "M" + " L".join(f"{n(px)},{n(py)}" for px, py in [(x, y1), (x, ya), *zig, (x, yb), (x, y2)])
+    ym = (y1 + y2) / 2
+    return (f'<path d="{d}" class="mcmp"/>' + ms_txt(x + 10, ym - 3, ref, "mref")
+            + ms_txt(x + 10, ym + 8, valor, "mval"))
+
+
+def ms_xmm(x, y, nota):
+    """Multímetro XMM1: caja de 30 x 22; pines + (x + 8, y + 28) y − (x + 22, y + 28)."""
+    return (f'<rect x="{x}" y="{y}" width="30" height="22" rx="2" class="mins"/>'
+            f'<rect x="{x + 5}" y="{y + 3}" width="20" height="8" rx="1" fill="#fff" stroke="#3b4148" stroke-width=".6"/>'
+            f'<text x="{x + 15}" y="{y + 9.3}" class="mtiny">V</text>'
+            f'<text x="{x + 8}" y="{y + 19}" class="mtiny">+</text><text x="{x + 22}" y="{y + 19}" class="mtiny">−</text>'
+            f'<line x1="{x + 8}" y1="{y + 22}" x2="{x + 8}" y2="{y + 25.6}" class="mcmp"/>'
+            f'<line x1="{x + 22}" y1="{y + 22}" x2="{x + 22}" y2="{y + 25.6}" class="mcmp"/>'
+            f'<circle cx="{x + 8}" cy="{y + 28}" r="2.4" class="mpin"/><circle cx="{x + 22}" cy="{y + 28}" r="2.4" class="mpin"/>'
+            + ms_txt(x + 15, y - 4, "XMM1", "mref", "middle") + ms_txt(x + 34, y + 8, nota[0], "mnote")
+            + ms_txt(x + 34, y + 16, nota[1], "mnote"))
+
+
+def ms_xsc(x, y, nota):
+    """Osciloscopio XSC1 (2 canales): caja de 64 x 34; pines en y + 40:
+    A+ (x + 8), A− (x + 16), B+ (x + 30), B− (x + 38), Ext+ (x + 50), Ext− (x + 58)."""
+    o = [f'<rect x="{x}" y="{y}" width="64" height="34" rx="2" class="mins"/>',
+         f'<rect x="{x + 6}" y="{y + 3}" width="52" height="15" rx="1.5" fill="#173326"/>',
+         f'<path d="M{x + 9},{y + 10.5} C{x + 14},{y + 3} {x + 18},{y + 3} {x + 22},{y + 10.5} '
+         f'S{x + 31},{y + 18} {x + 35},{y + 10.5} S{x + 44},{y + 3} {x + 48},{y + 10.5} S{x + 53},{y + 16} {x + 55},{y + 12}" '
+         f'fill="none" stroke="#5ef08f" stroke-width="1"/>',
+         ms_txt(x + 32, y - 4, "XSC1", "mref", "middle")]
+    for etq, xa in (("A", x + 8), ("B", x + 30), ("Ext", x + 50)):
+        o.append(f'<text x="{xa + 4}" y="{y + 25}" class="mtiny">{etq}</text>'
+                 f'<text x="{xa}" y="{y + 31.5}" class="mtiny">+</text><text x="{xa + 8}" y="{y + 31.5}" class="mtiny">−</text>')
+        for xp in (xa, xa + 8):
+            o.append(f'<line x1="{xp}" y1="{y + 34}" x2="{xp}" y2="{y + 37.6}" class="mcmp"/>'
+                     f'<circle cx="{xp}" cy="{y + 40}" r="2.4" class="mpin"/>')
+    o += [ms_txt(x + 68, y + 8, nota[0], "mnote"), ms_txt(x + 68, y + 16, nota[1], "mnote")]
+    return "".join(o)
+
+
+def ms_lienzo(partes):
+    _ms_id[0] += 1
+    pid = f"rejilla{_ms_id[0]}"
+    fondo = (f'<defs><pattern id="{pid}" width="10" height="10" patternUnits="userSpaceOnUse">'
+             f'<circle cx="5" cy="5" r="0.55" fill="#c5c9ce"/></pattern></defs>'
+             f'<rect x="0" y="0" width="450" height="236" fill="url(#{pid})"/>')
+    return svg("0 0 450 236", [fondo] + partes, "msesq")
+
+
+def ms_entrada(ct=""):
+    """V1, su tierra y el transformador T1 conectados (común a los tres circuitos)."""
+    t1, p = ms_trafo(110, 100, ct)
+    o = [ms_ac(40, 140), t1, ms_cable((40, 127), (40, 100), p["P1"]), ms_cable((40, 153), (40, 180), p["P2"]),
+         ms_nodo(40, 180), ms_cable((40, 180), (40, 190)), ms_tierra(40, 190),
+         ms_txt(166, 94, "A", "mlbl"), ms_txt(166, 194, "B", "mlbl")]
+    return o, p
+
+
+def ms_media():
+    o, p = ms_entrada("libre")
+    o += [ms_cable(p["A"], (200, 100)), ms_diodo(200, 236, 100, "D1", "1N4001"),
+          ms_cable((236, 100), (330, 100), (330, 112)), ms_res_v(330, 100, 180),
+          ms_cable((330, 168), (330, 180), p["B"]), ms_nodo(230, 180), ms_cable((230, 180), (230, 190)),
+          ms_tierra(230, 190), ms_txt(246, 94, "SALIDA", "mlbl"),
+          ms_xsc(170, 14, ("A: secundario", "B: salida")),
+          ms_cable((178, 54), (178, 100)), ms_nodo(178, 100),
+          ms_cable((200, 54), (200, 62), (282, 62), (282, 100), cls="mcab az"), ms_nodo(282, 100),
+          ms_xmm(296, 14, ("V CD en e)", "V CA en f)")),
+          ms_cable((304, 42), (304, 100)), ms_nodo(304, 100), ms_cable((318, 42), (318, 48)), ms_tierra(318, 48)]
+    return ms_lienzo(o)
+
+
+def ms_ct():
+    o, p = ms_entrada()
+    o += [ms_cable(p["CT"], (190, 140), (190, 148)), ms_tierra(190, 148), ms_txt(170, 133, "CT", "mlbl"),
+          ms_cable(p["A"], (206, 100)), ms_diodo(206, 242, 100, "D1", "1N4001"),
+          ms_cable((242, 100), (290, 100), (290, 180), (242, 180)),
+          ms_cable(p["B"], (206, 180)), ms_diodo(206, 242, 180, "D2", "1N4001", abajo=True),
+          ms_nodo(290, 140), ms_cable((290, 140), (340, 140), (340, 152)), ms_res_v(340, 140, 210),
+          ms_cable((340, 198), (340, 210)), ms_tierra(340, 210), ms_txt(296, 154, "SALIDA", "mlbl"),
+          ms_xsc(170, 14, ("A: mitad A", "B: salida")),
+          ms_cable((178, 54), (178, 100)), ms_nodo(178, 100),
+          ms_cable((200, 54), (200, 62), (310, 62), (310, 140), cls="mcab az"), ms_nodo(310, 140),
+          ms_xmm(318, 14, ("V CD en e)", "V CA en f)")),
+          ms_cable((326, 42), (326, 140)), ms_nodo(326, 140), ms_cable((340, 42), (340, 48)), ms_tierra(340, 48)]
+    return ms_lienzo(o)
+
+
+def ms_puente():
+    o, p = ms_entrada("libre")
+    o += [ms_cable(p["A"], (180, 100), (180, 76), (270, 76), (270, 100)),
+          ms_cable(p["B"], (180, 180), (180, 214), (270, 214), (270, 180)),
+          ms_diodo(210, 270, 100, "D3"), ms_diodo(270, 340, 100, "D1"),
+          ms_diodo(210, 270, 180, "D2", abajo=True), ms_diodo(270, 340, 180, "D4", abajo=True),
+          ms_nodo(270, 100), ms_nodo(270, 180),
+          ms_cable((210, 100), (210, 180)), ms_cable((340, 100), (340, 180)),
+          ms_nodo(210, 180), ms_cable((210, 180), (210, 190)), ms_tierra(210, 190),
+          ms_txt(214, 130, "(−)", "mlbl"), ms_txt(344, 130, "(+)", "mlbl"),
+          ms_nodo(340, 140), ms_cable((340, 140), (400, 140), (400, 152)), ms_res_v(400, 140, 210),
+          ms_cable((400, 198), (400, 210)), ms_tierra(400, 210), ms_txt(362, 154, "SALIDA", "mlbl"),
+          ms_xsc(192, 14, ("A: secundario A–B", "B: salida")),
+          ms_cable((200, 54), (200, 76)), ms_nodo(200, 76),
+          # el − del canal A brinca (no toca) el cable del + del canal A
+          '<path d="M208,54 L208,64 L203.6,64 A3.6,3.6 0 0 0 196.4,64 L16,64 L16,226 L240,226 L240,214" class="mcab"/>',
+          ms_nodo(240, 214),
+          ms_cable((222, 54), (222, 66), (360, 66), (360, 140), cls="mcab az"), ms_nodo(360, 140),
+          ms_xmm(370, 14, ("V CD en d)", "V CA en e)")),
+          ms_cable((378, 42), (378, 140)), ms_nodo(378, 140), ms_cable((392, 42), (392, 48)), ms_tierra(392, 48)]
+    return ms_lienzo(o)
+
+
+MS_TRAZA_A, MS_TRAZA_B = "#ff5c5c", "#5aa9ff"     # traza roja (cable rojo) y azul (cable azul)
+
+
+def ms_pantalla(ms):
+    """Pantalla de XSC1 como debe verse (5 V/Div, 5 ms/Div, Y pos. 0) con el cursor T1 en un pico."""
+    va, vb = ms["picos"]
+    forma = abs if ms["onda"] == "completa" else (lambda v: v)
+    pantalla = osc([(lambda t: va * math.sin(W60 * t), MS_TRAZA_A, False),
+                    (lambda t: max(0.0, va * forma(math.sin(W60 * t)) - (va - vb)), MS_TRAZA_B, False)], 5)
+    x = 1000 / 60 * 1.25 / 50 * 200          # segundo pico positivo (t = 20.8 ms)
+    cursor = (f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="160" stroke="#e6edf3" stroke-width=".9"/>'
+              f'<rect x="{x - 7:.1f}" y="1" width="14" height="9" rx="1.5" fill="#e6edf3"/>'
+              f'<text x="{x:.1f}" y="8" class="oscm" fill="#101418" text-anchor="middle">T1</text>')
+    return pantalla.replace("</svg>", cursor + "</svg>")
+
+
+AJUSTES_XSC = [("XSC1 · Timebase", "Scale 5 ms/Div · Y/T"), ("XSC1 · Canales A y B", "5 V/Div · Y pos. 0 · DC"),
+               ("XSC1 · Trigger", "Auto")]
+
+MULTISIM = [
+    dict(
+        num=1, titulo="Rectificador de media onda en Multisim", esquema=ms_media, xmm=("e", "f"),
+        onda="media", picos=(17.0, 16.1), canal_a="secundario (A)",
+        fallas=["Error al simular: falta una tierra. Va una en V1 y otra en B (el transformador separa los "
+                "dos lados).",
+                "La salida sale negativa: D1 está al revés (su triángulo debe apuntar a la SALIDA).", "Las dos trazas salen rojas: cambia el color del cable del canal B (clic derecho › Segment color)."],
+        chips=["V1 AC_POWER 120 V", "T1 1P2S · CT libre", "D1 1N4001 · R1 120 Ω"],
+        pasos=[
+            "<b>V1</b>: Sources › POWER_SOURCES › AC_POWER. Doble clic › Value: Voltage (RMS) = 120 V y Frequency "
+            "= 60 Hz. Su terminal − va a tierra (Sources › POWER_SOURCES › GROUND).",
+            "<b>T1</b>: Basic › TRANSFORMER › 1P2S. Doble clic › Value › Turns: Primary coil 1 = 120, Secondary coil 1 "
+            "= 6 y Secondary coil 2 = 6. Une con un cable los 2 pines de en medio del secundario: ese punto es el "
+            "<b>CT</b>. Aquí no se conecta a nada más.",
+            "Primario: el + de V1 al pin de arriba del primario y la tierra al de abajo.",
+            "<b>D1</b> (Diodes › DIODE › 1N4001): ánodo en el pin de arriba del secundario (<b>A</b>). Su cátodo es la "
+            "<b>SALIDA</b>.",
+            "<b>R1</b> = 120 Ω (Basic › RESISTOR) de la SALIDA al pin de abajo del secundario (<b>B</b>). Pon una "
+            "tierra en B.",
+            "<b>XMM1</b> (multímetro): + a la SALIDA y − a tierra. Botón V y luego ⎓ para el inciso e) o ~ para el f).",
+            "<b>XSC1</b> (osciloscopio): + del canal A en A y + del canal B en la SALIDA; los − quedan libres. Pon "
+            "azul el cable del canal B (clic derecho › Segment color).",
+            "Corre la simulación (▶ o F5). Inciso a): pasa XMM1 en ~ a A–tierra (secundario) y a las terminales de V1 "
+            "(línea).",
+            "Inciso d): detén la simulación, voltea D1 (clic derecho › Flip horizontally) y vuelve a correrla.",
+        ],
+        ajustes=AJUSTES_XSC,
+        lecturas=[("a) Línea", "XMM1 V~ en V1", "120 V → Vp ≈ 170 V"),
+                  ("a) Secundario A–B", "XMM1 V~ de A a tierra", "12.0 V → Vp ≈ 17.0 V"),
+                  ("b) Vp del secundario", "Canal A, con T1 en un pico", "17.0 V"),
+                  ("b) Vp de salida", "Canal B, con el mismo T1", "≈ 16.1 V"),
+                  ("c) PIV de D1", "Canal A con + al cátodo y − al ánodo de D1 (lee el pico)", "≈ 17.0 V"),
+                  ("d) D1 volteado", "Canal B y XMM1 V⎓", "≈ −16.1 V pico · ≈ −5.0 V"),
+                  ("e) V⎓ en R1", "XMM1 V⎓", "≈ 5.0 V → I ≈ 42 mA"), ("f) V~ en R1", "XMM1 V~", "≈ 6.2 V")],
+    ),
+    dict(
+        num=2, titulo="Onda completa con derivación central en Multisim", esquema=ms_ct, xmm=("e", "f"),
+        onda="completa", picos=(8.5, 7.7), canal_a="mitad A del secundario",
+        fallas=["Error al simular: revisa la tierra de V1 y la del CT.",
+                "Solo hay un pulso por ciclo (60 Hz): D2 no está conectado o su ánodo no está en B.", "Las dos trazas salen rojas: cambia el color del cable del canal B (clic derecho › Segment color)."],
+        chips=["V1 AC_POWER 120 V", "T1 1P2S · CT a tierra", "D1, D2 1N4001 · R1 120 Ω"],
+        pasos=[
+            "<b>V1</b> y <b>T1</b> igual que en el circuito 1 (AC_POWER 120 V, 60 Hz; 1P2S con vueltas 120 : 6 : 6 y "
+            "los 2 pines de en medio unidos).",
+            "Ahora el <b>CT</b> (los pines de en medio) <b>va a tierra</b>.",
+            "<b>D1</b>: ánodo en A. <b>D2</b>: ánodo en B. Une los dos cátodos: ese punto es la <b>SALIDA</b>.",
+            "<b>R1</b> = 120 Ω de la SALIDA a tierra.",
+            "<b>XMM1</b>: + a la SALIDA y − a tierra (⎓ para el inciso e, ~ para el f). Para el inciso a) mide en ~ "
+            "de A a tierra, de B a tierra y de A a B.",
+            "<b>XSC1</b>: + del canal A en A y + del canal B (cable azul) en la SALIDA. Para ver las dos mitades del "
+            "secundario, pasa el + del canal B a B.",
+            "Corre la simulación (▶ o F5).",
+            "Inciso d): voltea <b>los dos</b> diodos (clic derecho › Flip horizontally). Si volteas solo uno, también "
+            "en Multisim haces un corto: verás corrientes enormes o un error de simulación.",
+        ],
+        ajustes=AJUSTES_XSC,
+        lecturas=[("a) Línea", "XMM1 V~ en V1", "120 V → Vp ≈ 170 V"),
+                  ("a) Cada mitad", "XMM1 V~ de A (o B) a tierra", "6.0 V → Vp ≈ 8.5 V"),
+                  ("a) Secundario A–B", "XMM1 V~ de A a B", "12.0 V → Vp ≈ 17.0 V"),
+                  ("b) Vp de cada mitad", "Canal A, con T1 en un pico", "8.5 V"),
+                  ("b) Vp de salida", "Canal B, con el mismo T1", "≈ 7.7 V"),
+                  ("c) PIV de D1", "Canal A con + al cátodo y − al ánodo de D1 (lee el pico)", "≈ 16.2 V"),
+                  ("d) Diodos volteados", "Canal B y XMM1 V⎓", "≈ −7.7 V pico · ≈ −4.7 V"),
+                  ("e) V⎓ en R1", "XMM1 V⎓", "≈ 4.7 V → I ≈ 39 mA"), ("f) V~ en R1", "XMM1 V~", "≈ 2.5 V")],
+    ),
+    dict(
+        num=3, titulo="Puente rectificador en Multisim", esquema=ms_puente, xmm=("d", "e"),
+        onda="completa", picos=(17.0, 15.3), canal_a="secundario completo (A − B)",
+        fallas=["Error al simular: revisa la tierra de V1 y la del (−).",
+                "El canal A no se ve senoidal: falta conectar su − en B.",
+                "Corrientes enormes o una salida rara: revisa que los cuatro diodos apunten a la derecha."],
+        chips=["V1 AC_POWER 120 V", "T1 1P2S · CT libre", "D1 a D4 1N4001 · R1 120 Ω"],
+        pasos=[
+            "<b>V1</b> y <b>T1</b> igual que en el circuito 1. El <b>CT</b> (pines de en medio unidos) "
+            "<b>no se conecta</b>.",
+            "Coloca 4 diodos 1N4001 horizontales, todos apuntando a la derecha: arriba D3 y D1, abajo D2 y D4 "
+            "(Ctrl+R gira la pieza si hace falta).",
+            "Conecta <b>A</b> al punto entre D3 y D1, y <b>B</b> al punto entre D2 y D4.",
+            "Une los ánodos de D3 y D2 (lado izquierdo): es el <b>(−)</b>, ponle tierra. Une los cátodos de D1 y D4 "
+            "(lado derecho): es el <b>(+)</b>, la SALIDA.",
+            "<b>R1</b> = 120 Ω de la SALIDA a tierra.",
+            "<b>XMM1</b> en R1 (⎓ para el inciso d, ~ para el e). Para el inciso a), mídelo en ~ de A a B: el "
+            "multímetro de Multisim no está conectado a tierra.",
+            "<b>XSC1</b>: + del canal A en A y − del canal A en B, así el canal A muestra el secundario completo; "
+            "+ del canal B (cable azul) en la SALIDA.",
+            "Corre la simulación (▶ o F5). En el laboratorio real no puedes poner el − del osciloscopio en B: allí "
+            "usa MATH (página 7).",
+        ],
+        ajustes=[AJUSTES_XSC[0], (AJUSTES_XSC[1][0], AJUSTES_XSC[1][1] + " (el A mide A − B)"), AJUSTES_XSC[2]],
+        lecturas=[("a) Línea", "XMM1 V~ en V1", "120 V → Vp ≈ 170 V"),
+                  ("a) Secundario A–B", "XMM1 V~ de A a B", "12.0 V → Vp ≈ 17.0 V"),
+                  ("b) Vp del secundario", "Canal A, con T1 en un pico", "17.0 V"),
+                  ("b) Vp de salida", "Canal B, con el mismo T1", "≈ 15.3 V"),
+                  ("c) PIV de D3", "Canal A con + en A y − en el (−): es el voltaje de D3 (lee el pico)", "≈ 16.2 V"),
+                  ("d) V⎓ en R1", "XMM1 V⎓", "≈ 9.3 V → I ≈ 77 mA"), ("e) V~ en R1", "XMM1 V~", "≈ 5.1 V")],
+    ),
+]
+
+
+def pagina_multisim_intro(pagina):
+    comp = [("Fuente de 120 V (la línea)", "Sources › POWER_SOURCES › AC_POWER",
+             "Voltage (RMS) = 120 V · Frequency = 60 Hz"),
+            ("Tierra", "Sources › POWER_SOURCES › GROUND", "Una en la fuente y otra del lado del secundario"),
+            ("Transformador con derivación central", "Basic › TRANSFORMER › 1P2S",
+             "Turns: Primary coil 1 = 120 · Secondary coil 1 = 6 · Secondary coil 2 = 6. Une los 2 pines de en "
+             "medio: es el CT"),
+            ("Diodos", "Diodes › DIODE › 1N4001 (o 1N4001G)", "Nada"),
+            ("Resistor de carga (RL)", "Basic › RESISTOR › 120 Ω", "Resistance = 120 Ω (Multisim lo llama R1)"),
+            ("Fusible (opcional)", "Escribe «fuse» en Search…", "En la simulación no hace falta")]
+    filas = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c_}</td></tr>" for a, b, c_ in comp)
+    return f"""
+<section class="page">
+  <div class="kicker">Simulación</div>
+  <h1>Cómo hacer la práctica en Multisim</h1>
+  <p class="lead">Arma los mismos tres circuitos en Multisim antes del laboratorio y compara. En la simulación no hay
+  120 V reales, así que puedes medir donde quieras. Usa el <b>mismo transformador 1P2S</b> en los tres circuitos,
+  como en el real: solo cambia lo que se conecta a su derivación central (CT).</p>
+  <div class="msgrid">
+    <div class="card">
+      <h2>Componentes · Place › Component (Ctrl+W)</h2>
+      <table class="t ms"><tr><th>Pieza</th><th>Group › Family › Component</th><th>Qué cambiar (doble clic › Value)</th></tr>
+        {filas}</table>
+      <p style="margin:8px 0 0">¿No encuentras algo? En la ventana <b>Select a Component</b> usa el botón
+        <b>Search…</b> y escribe el nombre (1N4001, 1P2S, AC_POWER).</p>
+      <p style="margin:6px 0 0">Para conectar, haz clic en la punta de un pin y luego en otro pin o en un cable.
+        <b>Ctrl+R</b> gira la pieza seleccionada; clic derecho › <b>Flip horizontally</b> la voltea.</p>
+    </div>
+    <div class="card">
+      <h2>Instrumentos (barra de la derecha)</h2>
+      <ul class="tips" style="margin-top:0">
+        <li><b>Multímetro (XMM1)</b>: doble clic para abrirlo; botón <b>V</b> y luego <b>~</b> (alterna) o el
+          de la línea recta (directa; aquí la escribimos ⎓). En ~ Multisim quita la parte de CD: muestra solo el rms del rizo.</li>
+        <li><b>Osciloscopio (XSC1)</b>: el <b>+</b> de cada canal va al punto que quieres ver. Si dejas el <b>−</b>
+          libre, mide respecto a tierra; si lo conectas, mide la diferencia entre + y −.</li>
+        <li>Para leer voltajes, arrastra los cursores <b>T1</b> y <b>T2</b> sobre los picos: abajo de la pantalla
+          aparece el valor de cada canal.</li>
+        <li><b>Y pos.</b> sube o baja una traza si quieres separarlas. <b>Reverse</b> pone el fondo blanco
+          para tus capturas.</li>
+        <li>El color de cada traza es el del cable que llega al canal: clic derecho en el cable ›
+          <b>Segment color</b>. En estas páginas el cable del canal B va en azul.</li>
+        <li>Puedes poner más de un multímetro (XMM2, XMM3…) para tener varias lecturas a la vez.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Simular</h2>
+      <ul class="tips" style="margin-top:0">
+        <li>Corre la simulación con <b>▶</b> (Run) o <b>F5</b>; deja que avance un poco para que las lecturas se
+          estabilicen.</li>
+        <li>Para mover piezas o cables, primero detén la simulación (<b>■</b>). Al detenerla, el osciloscopio
+          conserva la última pantalla: es buen momento para tu captura (también está View › Grapher).</li>
+        <li>Si al correrla sale un error, casi siempre falta una tierra: va una en V1 y otra del lado del
+          secundario, porque el transformador separa los dos lados.</li>
+        <li>Extra: <b>Place › Probe › Voltage</b> pone una sonda que muestra V(rms), V(dc) y V(p-p) en un punto.</li>
+        <li>Multisim no muestra el calentamiento: aunque R1 disipe 1 W, no se quema. En el real sí, por eso allá se
+          recomienda una de 2 W.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Lo que debe marcar Multisim (aprox.)</h2>
+      <table class="res">
+        <tr><th></th><th>Media onda</th><th>Con CT</th><th>Puente</th></tr>
+        <tr><td>Secundario (V~)</td><td>12.0 V (A–B)</td><td>6.0 V cada mitad</td><td>12.0 V (A–B)</td></tr>
+        <tr><td>Vp de salida</td><td>≈ 16.1 V</td><td>≈ 7.7 V</td><td>≈ 15.3 V</td></tr>
+        <tr><td>V⎓ en R1 · corriente</td><td>≈ 5.0 V · 42 mA</td><td>≈ 4.7 V · 39 mA</td><td>≈ 9.3 V · 77 mA</td></tr>
+        <tr><td>V~ en R1 (sin la CD)</td><td>≈ 6.2 V</td><td>≈ 2.5 V</td><td>≈ 5.1 V</td></tr>
+        <tr><td>PIV de cada diodo</td><td>≈ 17.0 V</td><td>≈ 16.2 V</td><td>≈ 16.2 V</td></tr>
+      </table>
+      <p style="margin:6px 0 0;color:#57606a">Salen un poco abajo del cálculo con 0.7 V de las páginas anteriores:
+        el modelo del 1N4001 de Multisim cae ≈ 0.8 V en el pico. Con otro diodo los números cambian un poco.</p>
+    </div>
+  </div>
+  {pie(pagina)}
+</section>"""
+
+
+def pagina_multisim(ms, pagina):
+    chips = "".join(f'<span class="chip{" k" if i == 0 else ""}">{t}</span>' for i, t in enumerate(ms["chips"]))
+    pasos = "".join(f"<li>{p_}</li>" for p_ in ms["pasos"])
+    ajustes = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td></tr>" for a, b in ms["ajustes"])
+    cd, ca = ms["xmm"]
+    ajustes += f'<tr><td><b>XMM1</b></td><td>V · ⎓ (inciso {cd}) o ~ (inciso {ca})</td></tr>'
+    lecturas = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td class='esp'>{v}</td></tr>"
+                       for a, b, v in ms["lecturas"])
+    va, vb = ms["picos"]
+    fallas = "".join(f"<li>{f_}</li>" for f_ in ms["fallas"])
+    return f"""
+<section class="page">
+  <header class="ph">
+    <div><div class="kicker">Circuito {ms["num"]} de 3 · en Multisim</div><h1>{ms["titulo"]}</h1></div>
+    <div class="chips">{chips}</div>
+  </header>
+  <div class="ms-top">
+    <div class="panel"><h2>Así debe quedar tu circuito</h2>{ms["esquema"]()}</div>
+    <div class="panel"><h2>Pasos</h2><ol class="pms">{pasos}</ol></div>
+  </div>
+  <div class="ms-bot">
+    <div class="panel"><h2>Ajustes de los instrumentos</h2><table class="t aj">{ajustes}</table>
+      <p class="ms-nota">Doble clic en XSC1 o XMM1 abre su ventana. Los ajustes se pueden cambiar con la simulación
+        corriendo.</p>
+      <h2 style="margin-top:12px">Si algo no sale</h2><ul class="tips fallas">{fallas}</ul></div>
+    <div class="panel"><h2>Así se ve en XSC1</h2>{ms_pantalla(ms)}
+      <div class="ms-ley"><span class="ln" style="background:{MS_TRAZA_A}"></span>Canal A: {ms["canal_a"]}</div>
+      <div class="ms-ley"><span class="ln" style="background:{MS_TRAZA_B}"></span>Canal B: salida (en R1)</div>
+      <table class="lect"><tr><th></th><th>Channel_A</th><th>Channel_B</th></tr>
+        <tr><td>T1</td><td>{va:.1f} V</td><td>{vb:.1f} V</td></tr></table>
+      <p class="ms-nota">Arrastra el cursor T1 hasta un pico: abajo de la pantalla lees los dos canales.</p></div>
+    <div class="panel"><h2>Lo que debe marcar (aprox.)</h2>
+      <table class="t aj lec"><tr><th>Inciso</th><th>Dónde</th><th>Valor</th></tr>{lecturas}</table></div>
+  </div>
+  {pie(pagina)}
+</section>"""
+
+
+CSS_MULTISIM = """
+.msgrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-top: 10px; flex: 1; min-height: 0; }
+table.t.ms td { font-size: 10.4px; vertical-align: top; }
+.ms-top { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; margin-top: 8px; }
+.ms-bot { display: grid; grid-template-columns: 0.9fr 0.72fr 1.45fr; gap: 12px; margin-top: 10px; flex: 1;
+          min-height: 0; }
+table.t.aj td:first-child { white-space: nowrap; }
+ul.tips.fallas { margin-top: 0; }
+ul.tips.fallas li { font-size: 10px; line-height: 1.38; }
+.ms-nota { margin: 6px 0 0; font-size: 9.6px; line-height: 1.35; color: #57606a; }
+.ms-ley { display: flex; align-items: center; gap: 6px; font-size: 9.8px; margin-top: 4px; }
+.ms-ley .ln { width: 16px; height: 3px; border-radius: 2px; flex: none; }
+table.lect { border-collapse: collapse; margin-top: 6px; font-family: 'DejaVu Sans Mono', monospace; font-size: 9.4px; }
+table.lect th, table.lect td { border: 1px solid #c9d1d9; padding: 2px 6px; text-align: right; }
+table.lect th { background: #eef1f4; font-weight: 700; }
+table.lect td:first-child { font-weight: 700; text-align: left; }
+.mcab.az { stroke: #1f6feb; }
+.msesq { width: 100%; height: auto; display: block; border: 1px solid #e3e6ea; border-radius: 6px; }
+ol.pms { margin: 0; padding-left: 18px; font-size: 10.4px; line-height: 1.38; }
+ol.pms li { margin-bottom: 4px; }
+table.t.aj td { padding: 3.6px 5px; font-size: 10.4px; }
+table.t.aj td.esp { font-weight: 700; white-space: nowrap; }
+.mcab { fill: none; stroke: #e3262b; stroke-width: 1.5; stroke-linejoin: round; }
+.mcmp { fill: none; stroke: #1f2328; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.mcmpf { fill: #fff; stroke: #1f2328; stroke-width: 1.3; }
+.mfill { fill: #1f2328; }
+.mins { fill: #d9e2d3; stroke: #3b4148; stroke-width: 1; }
+.mpin { fill: #fff; stroke: #1f2328; stroke-width: 1; }
+.mref { font-size: 8px; font-weight: 700; fill: #1f2328; }
+.mval { font-size: 7.2px; fill: #1f2328; }
+.mlbl { font-size: 7px; font-weight: 700; fill: #1f2328; }
+.mnote { font-size: 6.3px; font-weight: 700; fill: #1b4fa8; }
+.msig { font-size: 8px; font-weight: 700; fill: #1f2328; text-anchor: middle; }
+.mtiny { font-size: 5px; font-weight: 700; fill: #1f2328; text-anchor: middle; }
+"""
+
+
 def documento():
     paginas = [pagina_intro()]
     for i, ci in enumerate(CIRCUITOS):
         paginas += [pagina_armado(ci, 2 + 2 * i), pagina_mediciones(ci, 3 + 2 * i)]
+    paginas.append(pagina_multisim_intro(8))
+    paginas += [pagina_multisim(ms, 9 + i) for i, ms in enumerate(MULTISIM)]
     cuerpo = "".join(paginas).replace("V⎓", "V" + DC)   # el símbolo ⎓ no viene en las fuentes
+    cuerpo = cuerpo.replace("⎓", DC)
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8">'
-            f'<title>Rectificadores con transformador · armado en protoboard</title>'
-            f'<style>{base.CSS}{CSS_EXTRA}</style></head><body>{cuerpo}</body></html>')
+            f'<title>Rectificadores con transformador · protoboard y Multisim</title>'
+            f'<style>{base.CSS}{CSS_EXTRA}{CSS_MULTISIM}</style></head><body>{cuerpo}</body></html>')
 
 
 def main():

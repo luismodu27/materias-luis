@@ -710,6 +710,10 @@ body { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; color: 
 .page { width: 11in; height: 8.5in; padding: 30px 38px 34px; position: relative; overflow: hidden;
         display: flex; flex-direction: column; break-after: page; }
 .page:last-child { break-after: auto; }
+@media screen {   /* solo al abrir el HTML en el navegador; no cambia el PDF */
+  body { background: #e9ecef; padding: 16px 0; }
+  .page { background: #fff; margin: 0 auto 16px; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); }
+}
 footer { position: absolute; left: 38px; right: 38px; bottom: 12px; display: flex;
          justify-content: space-between; font-size: 9px; color: #8c959f; }
 .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0f766e; }

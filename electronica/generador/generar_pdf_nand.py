@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Genera «protoboard_combinacionales_nand.pdf».
 
-Práctica 2 de Electrónica Digital: circuitos combinacionales hechos solo
-con compuertas NAND (dos 7400). Tiene el diseño de los dos problemas del
-procedimiento (1.1 sumador de dos números de un bit y 1.2 alarma que
-elige entre dos sensores de nivel y que necesita un interruptor de
-habilitación cerrado) y su armado en el protoboard, paso a paso.
+Práctica 2 de Electrónica Digital: circuitos combinacionales con
+compuertas NAND (un 7400) y los inversores de un SN74LS04N. Tiene el
+diseño de los dos problemas del procedimiento (1.1 sumador de dos
+números de un bit y 1.2 alarma que elige entre dos sensores de nivel y
+que necesita un interruptor de habilitación cerrado) y su armado en el
+protoboard, paso a paso.
 
 Los dos circuitos usan la misma base (minidip con sus 10 kΩ, tres LEDs
-con 330 Ω y los dos 7400 alimentados); de uno a otro solo se cambian los
-cables de colores.
+con 330 Ω, el 74LS04 en U1 y el 7400 en U2, alimentados); de uno a otro
+solo se cambian los cables de colores.
 
 Reutiliza el dibujo del protoboard y de las piezas de
 generar_pdf_protoboard.py y generar_pdf_compuertas.py.
@@ -29,7 +30,8 @@ from generar_pdf_protoboard import (
     FL, NODE_FILL, NODE_INK, NODE_TXT, RAIL_Y, ROW_Y, WIRE, bw, c, hx, ruta_riel, s_diodo_v, s_linea, s_punto,
     s_res_h, s_terminal, s_txt, svg, svg_badge, svg_etiquetas_rieles, svg_explicacion, svg_protoboard)
 from generar_pdf_compuertas import (
-    CSS_EXTRA, badge_auto, dibujar, g_nand, led, nand, r, r2, recto, s_flechas, s_pin, sobre_ci, svg_7400)
+    CSS_EXTRA, badge_auto, dibujar, g_nand, led, nand, r, r2, recto, s_flechas, s_pin, sobre_ci, svg_7400,
+    svg_ci)
 
 AQUI = Path(__file__).resolve().parent
 PDF_SALIDA = AQUI.parent / "protoboard_combinacionales_nand.pdf"
@@ -38,7 +40,7 @@ TOTAL_PAGINAS = 9
 NCOL = 40                                   # columnas dibujadas
 W = bw(NCOL)
 DIP_COL = 3                                 # minidip: interruptores 1 a 4 en las columnas 3 a 6
-U1, U2 = 11, 22                             # columna del pin 1 de cada 7400
+U1, U2 = 11, 22                             # columna del pin 1 del 74LS04 (U1) y del 7400 (U2)
 LED_COL = {"C": 32, "S": 34, "AL": 38}      # columna de cada LED (y de su resistor de 330 Ω)
 
 WIRE["cafe"] = ("#94612f", "#5e3a17")
@@ -77,7 +79,7 @@ def cable(color, senal=""):
 BASE = dict(
     num=1, grupo="base", kicker="Paso 1 · base para los dos problemas",
     titulo="Entradas, LEDs y alimentación de los chips",
-    chips=["Minidip + 4 × 10 kΩ", "3 × (330 Ω + LED)", "U1 y U2 con +5 V y GND"],
+    chips=["Minidip + 4 × 10 kΩ", "3 × (330 Ω + LED)", "U1 = 74LS04 · U2 = 7400"],
     items=[
         dict(t="fuente", n=1, badge=(-106, 68)),
         dict(t="dip", k=DIP_COL, n=2, badge=(hx(2) - 1, 101)),
@@ -94,8 +96,8 @@ BASE = dict(
         dict(t="cable", color="rojo", ruta=ruta_riel("A22", "T+", -1)),
         dict(t="cable", color="negro", ruta=ruta_riel("J17", "B-", 1), n=8, badge=(hx(19) + 1, 176)),
         dict(t="cable", color="negro", ruta=ruta_riel("J28", "B-", 1)),
-        dict(t="ci", k=U1, nombre="U1", n=9, badge=(hx(U1) - 9, 101)),
-        dict(t="ci", k=U2, nombre="U2"),
+        dict(t="ci", k=U1, nombre="U1", tipo="74LS04", n=9, badge=(hx(U1) - 14, 101)),
+        dict(t="ci", k=U2, nombre="U2", tipo="7400"),
     ],
     pasos=[
         (1, "Fuente 5 V", f"<b>apagada</b>; terminal + {FL} riel rojo de arriba, terminal − {FL} riel azul de "
@@ -110,111 +112,99 @@ BASE = dict(
                       "el riel azul de abajo"),
         (7, cable("rojo") + " × 2", f"{c('A11')} y {c('A22')} {FL} riel rojo de arriba (pines 14: +5 V)"),
         (8, cable("negro") + " × 2", f"{c('J17')} y {c('J28')} {FL} riel azul de abajo (pines 7: GND)"),
-        (9, "U1 y U2 · 7400", f"<b>después de verificar</b> y con la fuente apagada; muesca a la izquierda: "
-                              f"pin 1 de U1 en {c('F11')} y de U2 en {c('F22')}"),
+        (9, "U1 y U2", f"<b>después de verificar</b> y con la fuente apagada, muesca a la izquierda: el "
+                       f"<b>74LS04</b> con el pin 1 en {c('F11')} y el <b>7400</b> con el pin 1 en {c('F22')}"),
     ],
 )
 
 PASOS = [
     BASE,
     dict(
-        num=2, grupo="suma", kicker="Problema 1.1 · paso 2 · U1 completo y U2, compuerta 3",
+        num=2, grupo="suma", kicker="Problema 1.1 · paso 2 · U1: 2 inversores · U2: 3 NAND",
         titulo=f"Suma: S = {NA}·B + A·{NB}",
-        chips=["U1: 1, 2 → 3 · 4, 5 → 6 · 12, 13 → 11 · 9, 10 → 8", "U2: 9, 10 → 8", "Salida en el LED S"],
+        chips=["U1 (74LS04): 5 → 6 y 3 → 4", "U2 (7400): 1, 2 → 3 · 5, 4 → 6 · 10, 9 → 8", "Salida en el LED S"],
         items=[
-            dict(t="cable", color="verde", ruta=r2("D3", "I11", 81, 27, 141), n=1, badge=(27, 101)),
-            dict(t="cable", color="verde", ruta=recto("G11", "G12"), n=2, badge=(hx(11) + 5, 121)),
-            dict(t="cable", color="verde", ruta=r("B3", "B15", 51), n=3, badge=(hx(9), 51)),
-            dict(t="cable", color="azul", ruta=r("C4", "C12", 61), n=4, badge=(hx(9), 61)),
-            dict(t="cable", color="azul", ruta=r2("D4", "H14", 81, 97, 131), n=5, badge=(97, 101)),
-            dict(t="cable", color="azul", ruta=recto("G14", "G15"), n=6, badge=(hx(14) + 5, 131.5)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G13", "D13"), n=7, badge=(hx(13) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G16", "D16"), n=8, badge=(hx(16) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=r("C14", "C26", 61), n=9, badge=(hx(20), 61)),
-            dict(t="cable", color="amarillo", ruta=r("C17", "C27", 71), n=10, badge=(hx(22), 71)),
-            dict(t="cable", color="naranja", ruta=r("B28", "B34", 51), n=11, badge=(hx(31), 51)),
+            dict(t="cable", color="verde", ruta=r2("C3", "G15", 71, 157, 121), n=1, badge=(hx(9), 71)),
+            dict(t="cable", color="azul", ruta=r2("D4", "G13", 81, 97, 121), n=2, badge=(97, 101)),
+            dict(t="cable", color="amarillo", ruta=r("G16", "G22", 121), n=3, badge=(hx(19) + 5, 121)),
+            dict(t="cable", color="azul", ruta=r("H13", "H23", 141), n=4, badge=(hx(19) + 5, 141)),
+            dict(t="cable", color="amarillo", ruta=r("G14", "G25", 131), n=5, badge=(hx(20) + 5, 131)),
+            dict(t="cable", color="verde", ruta=r("J15", "I26", 151), n=6, badge=(hx(20) + 5, 151)),
+            dict(t="cable", color="amarillo", ruta=r2("C26", "H24", 71, 277, 141), n=7, badge=(277, 101)),
+            dict(t="cable", color="amarillo", ruta=sobre_ci("G27", "D27"), n=8, badge=(hx(27) + 5, 69)),
+            dict(t="cable", color="naranja", ruta=r("C28", "C34", 61), n=9, badge=(hx(31), 61)),
         ],
         pasos=[
-            (1, cable("verde", "A"), f"{c('D3')} {FL} {c('I11')} (pin 1 de U1), rodeando el minidip"),
-            (2, cable("verde", "A"), f"{c('G11')} {FL} {c('G12')} (une los pines 1 y 2)"),
-            (3, cable("verde", "A"), f"{c('B3')} {FL} {c('B15')} (pin 10 de U1)"),
-            (4, cable("azul", "B"), f"{c('C4')} {FL} {c('C12')} (pin 13 de U1)"),
-            (5, cable("azul", "B"), f"{c('D4')} {FL} {c('H14')} (pin 4 de U1)"),
-            (6, cable("azul", "B"), f"{c('G14')} {FL} {c('G15')} (une los pines 4 y 5)"),
-            (7, cable("amarillo"), f"{c('G13')} (pin 3 = {NA}) {FL} {c('D13')} (pin 12), sobre el chip"),
-            (8, cable("amarillo"), f"{c('G16')} (pin 6 = {NB}) {FL} {c('D16')} (pin 9), sobre el chip"),
-            (9, cable("amarillo"), f"{c('C14')} (pin 11 de U1 = X) {FL} {c('C26')} (pin 10 de U2)"),
-            (10, cable("amarillo"), f"{c('C17')} (pin 8 de U1 = Y) {FL} {c('C27')} (pin 9 de U2)"),
-            (11, cable("naranja"), f"{c('B28')} (pin 8 de U2 = S) {FL} {c('B34')} (LED S)"),
+            (1, cable("verde", "A"), f"{c('C3')} {FL} {c('G15')} (pin 5 de U1), sobre el chip"),
+            (2, cable("azul", "B"), f"{c('D4')} {FL} {c('G13')} (pin 3 de U1)"),
+            (3, cable("amarillo"), f"{c('G16')} (pin 6 de U1 = {NA}) {FL} {c('G22')} (pin 1 de U2)"),
+            (4, cable("azul", "B"), f"{c('H13')} {FL} {c('H23')} (pin 2 de U2)"),
+            (5, cable("amarillo"), f"{c('G14')} (pin 4 de U1 = {NB}) {FL} {c('G25')} (pin 4 de U2)"),
+            (6, cable("verde", "A"), f"{c('J15')} {FL} {c('I26')} (pin 5 de U2)"),
+            (7, cable("amarillo"), f"{c('H24')} (pin 3 = X) {FL} {c('C26')} (pin 10), sobre el chip"),
+            (8, cable("amarillo"), f"{c('G27')} (pin 6 = Y) {FL} {c('D27')} (pin 9), sobre el chip"),
+            (9, cable("naranja"), f"{c('C28')} (pin 8 de U2 = S) {FL} {c('C34')} (LED S)"),
         ],
     ),
     dict(
-        num=3, grupo="suma", kicker="Problema 1.1 · paso 3 · U2, compuertas 1 y 4",
+        num=3, grupo="suma", kicker="Problema 1.1 · paso 3 · U2: 1 NAND · U1: 1 inversor",
         titulo="Acarreo: C = A·B",
-        chips=["U2: 1, 2 → 3 y 12, 13 → 11", "Salida en el LED C", "LEDs C S = A + B"],
+        chips=["U2 (7400): 12, 13 → 11", "U1 (74LS04): 9 → 8", "LEDs C S = A + B"],
         items=[
-            dict(t="cable", color="verde", ruta=r("I12", "I22", 151), n=1, badge=(hx(14) + 5, 151)),
-            dict(t="cable", color="azul", ruta=r("H15", "H23", 141), n=2, badge=(hx(20) + 5, 141)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G24", "D24"), n=3, badge=(hx(24) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=recto("A23", "A24"), n=4, badge=(hx(23) + 5, 40)),
-            dict(t="cable", color="naranja", ruta=r("A25", "A32", 40), n=5, badge=(hx(29), 40)),
+            dict(t="cable", color="verde", ruta=r2("D24", "G26", 81, 267, 121), n=1, badge=(267, 101)),
+            dict(t="cable", color="azul", ruta=r2("C23", "G23", 71, 247, 121), n=2, badge=(247, 101)),
+            dict(t="cable", color="amarillo", ruta=r("C25", "C16", 61), n=3, badge=(hx(20) + 5, 61)),
+            dict(t="cable", color="naranja", ruta=r("A17", "B32", 51), n=4, badge=(hx(29) + 5, 51)),
         ],
         pasos=[
-            (1, cable("verde", "A"), f"{c('I12')} {FL} {c('I22')} (pin 1 de U2)"),
-            (2, cable("azul", "B"), f"{c('H15')} {FL} {c('H23')} (pin 2 de U2)"),
-            (3, cable("amarillo"), f"{c('G24')} (pin 3 = Z) {FL} {c('D24')} (pin 12), sobre el chip"),
-            (4, cable("amarillo"), f"{c('A23')} {FL} {c('A24')} (une los pines 13 y 12)"),
-            (5, cable("naranja"), f"{c('A25')} (pin 11 de U2 = C) {FL} {c('A32')} (LED C)"),
+            (1, cable("verde", "A"), f"{c('G26')} {FL} {c('D24')} (pin 12 de U2), sobre el chip"),
+            (2, cable("azul", "B"), f"{c('G23')} {FL} {c('C23')} (pin 13 de U2), sobre el chip"),
+            (3, cable("amarillo"), f"{c('C25')} (pin 11 de U2 = Z) {FL} {c('C16')} (pin 9 de U1)"),
+            (4, cable("naranja"), f"{c('A17')} (pin 8 de U1 = C) {FL} {c('B32')} (LED C)"),
         ],
     ),
     dict(
-        num=4, grupo="alarma", kicker="Problema 1.2 · paso 4 · U1 completo",
+        num=4, grupo="alarma", kicker="Problema 1.2 · paso 4 · U1: 1 inversor · U2: 3 NAND",
         titulo=f"Selector de sensor: M = {NSEL}·N1 + SEL·N2",
-        chips=["Primero quita los cables del 1.1", "U1: 1, 2 → 3 · 12, 13 → 11 · 4, 5 → 6 · 9, 10 → 8",
-               "M en el pin 8 de U1"],
+        chips=["Primero quita los cables del 1.1", "U1: 5 → 6 · U2: 1, 2 → 3 · 12, 13 → 11 · 4, 5 → 6",
+               "M en el pin 6 de U2"],
         items=[
-            dict(t="cable", color="azul", ruta=r2("C4", "G11", 71, 107, 121), n=1, badge=(107, 101)),
-            dict(t="cable", color="azul", ruta=recto("H11", "H12"), n=2, badge=(hx(11) + 5, 141)),
-            dict(t="cable", color="azul", ruta=r("I12", "I14", 141), n=3, badge=(hx(14) + 5, 151)),
-            dict(t="cable", color="morado", ruta=r("C5", "C12", 61), n=4, badge=(hx(9), 61)),
-            dict(t="cable", color="cafe", ruta=r2("D6", "H15", 81, 97, 131), n=5, badge=(86, 81)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G13", "D13"), n=6, badge=(hx(13) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G16", "D16"), n=7, badge=(hx(16) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=recto("C14", "C15"), n=8, badge=(hx(14) + 5, 57)),
+            dict(t="cable", color="azul", ruta=r2("D4", "G15", 81, 27, 121), n=1, badge=(27, 101)),
+            dict(t="cable", color="amarillo", ruta=r("H16", "G22", 131), n=2, badge=(hx(19) + 5, 131)),
+            dict(t="cable", color="morado", ruta=r2("D5", "G23", 81, 207, 121), n=3, badge=(207, 101)),
+            dict(t="cable", color="azul", ruta=r2("D24", "I15", 81, 247, 141), n=4, badge=(hx(20) + 5, 141)),
+            dict(t="cable", color="cafe", ruta=r("C6", "C23", 71), n=5, badge=(hx(9), 71)),
+            dict(t="cable", color="amarillo", ruta=recto("I24", "I25"), n=6, badge=(hx(24) + 5, 151)),
+            dict(t="cable", color="amarillo", ruta=r2("D25", "G26", 81, 267, 121), n=7, badge=(267, 101)),
         ],
         pasos=[
             (0, "Antes", "quita <b>todos</b> los cables de colores del 1.1; deja lo del paso 1"),
-            (1, cable("azul", "SEL"), f"{c('C4')} {FL} {c('G11')} (pin 1 de U1)"),
-            (2, cable("azul", "SEL"), f"{c('H11')} {FL} {c('H12')} (une los pines 1 y 2)"),
-            (3, cable("azul", "SEL"), f"{c('I12')} {FL} {c('I14')} (pin 4 de U1)"),
-            (4, cable("morado", "N1"), f"{c('C5')} {FL} {c('C12')} (pin 13 de U1)"),
-            (5, cable("cafe", "N2"), f"{c('D6')} {FL} {c('H15')} (pin 5 de U1)"),
-            (6, cable("amarillo"), f"{c('G13')} (pin 3 = {NSEL}) {FL} {c('D13')} (pin 12), sobre el chip"),
-            (7, cable("amarillo"), f"{c('G16')} (pin 6 = Q) {FL} {c('D16')} (pin 9), sobre el chip"),
-            (8, cable("amarillo"), f"{c('C14')} (pin 11 = P) {FL} {c('C15')} (pin 10)"),
+            (1, cable("azul", "SEL"), f"{c('D4')} {FL} {c('G15')} (pin 5 de U1), rodeando el minidip"),
+            (2, cable("amarillo"), f"{c('H16')} (pin 6 de U1 = {NSEL}) {FL} {c('G22')} (pin 1 de U2)"),
+            (3, cable("morado", "N1"), f"{c('D5')} {FL} {c('G23')} (pin 2 de U2)"),
+            (4, cable("azul", "SEL"), f"{c('I15')} {FL} {c('D24')} (pin 12 de U2), sobre el chip"),
+            (5, cable("cafe", "N2"), f"{c('C6')} {FL} {c('C23')} (pin 13 de U2)"),
+            (6, cable("amarillo"), f"{c('I24')} (pin 3 = P) {FL} {c('I25')} (pin 4)"),
+            (7, cable("amarillo"), f"{c('D25')} (pin 11 = Q) {FL} {c('G26')} (pin 5), sobre el chip"),
         ],
     ),
     dict(
-        num=5, grupo="alarma", kicker="Problema 1.2 · paso 5 · U2, compuertas 1, 4 y 3",
+        num=5, grupo="alarma", kicker="Problema 1.2 · paso 5 · U1: 2 inversores · U2: 1 NAND",
         titulo=f"Habilitación: ALARMA = {NH}·M",
-        chips=["U2: 1, 2 → 3 · 12, 13 → 11 · 9, 10 → 8", "Salida en el LED ALARMA", "Suena solo con H en ON"],
+        chips=["U1: 11 → 10 y 9 → 8 · U2: 10, 9 → 8", "Salida en el LED ALARMA", "Suena solo con H en ON"],
         items=[
-            dict(t="cable", color="verde", ruta=r2("D3", "I22", 81, 27, 151), n=1, badge=(27, 101)),
-            dict(t="cable", color="verde", ruta=recto("H22", "H23"), n=2, badge=(hx(22) + 5, 141)),
-            dict(t="cable", color="amarillo", ruta=sobre_ci("G24", "D24"), n=3, badge=(hx(24) + 5, 69)),
-            dict(t="cable", color="amarillo", ruta=r("C17", "C23", 61), n=4, badge=(hx(20), 61)),
-            dict(t="cable", color="amarillo", ruta=recto("B25", "B26"), n=5, badge=(hx(25) + 5, 51)),
-            dict(t="cable", color="amarillo", ruta=recto("C26", "C27"), n=6, badge=(hx(26) + 5, 71.5)),
-            dict(t="cable", color="naranja", ruta=r("B28", "B38", 51), n=7, badge=(hx(33), 51)),
+            dict(t="cable", color="verde", ruta=r("B3", "B14", 61), n=1, badge=(hx(9), 61)),
+            dict(t="cable", color="amarillo", ruta=r("A15", "A26", 40), n=2, badge=(hx(19) + 5, 40)),
+            dict(t="cable", color="amarillo", ruta=sobre_ci("G27", "D27"), n=3, badge=(hx(27) + 5, 69)),
+            dict(t="cable", color="amarillo", ruta=r("B28", "B16", 61), n=4, badge=(hx(20) + 5, 61)),
+            dict(t="cable", color="naranja", ruta=r("A17", "A38", 51), n=5, badge=(hx(33), 51)),
         ],
         pasos=[
-            (1, cable("verde", "H"), f"{c('D3')} {FL} {c('I22')} (pin 1 de U2), rodeando el minidip"),
-            (2, cable("verde", "H"), f"{c('H22')} {FL} {c('H23')} (une los pines 1 y 2)"),
-            (3, cable("amarillo"), f"{c('G24')} (pin 3 = {NH}) {FL} {c('D24')} (pin 12), sobre el chip"),
-            (4, cable("amarillo"), f"{c('C17')} (pin 8 de U1 = M) {FL} {c('C23')} (pin 13 de U2)"),
-            (5, cable("amarillo"), f"{c('B25')} (pin 11 = R) {FL} {c('B26')} (pin 10)"),
-            (6, cable("amarillo"), f"{c('C26')} {FL} {c('C27')} (une los pines 10 y 9)"),
-            (7, cable("naranja"), f"{c('B28')} (pin 8 de U2 = ALARMA) {FL} {c('B38')} (LED ALARMA)"),
+            (1, cable("verde", "H"), f"{c('B3')} {FL} {c('B14')} (pin 11 de U1)"),
+            (2, cable("amarillo"), f"{c('A15')} (pin 10 de U1 = {NH}) {FL} {c('A26')} (pin 10 de U2)"),
+            (3, cable("amarillo"), f"{c('G27')} (pin 6 = M) {FL} {c('D27')} (pin 9), sobre el chip"),
+            (4, cable("amarillo"), f"{c('B28')} (pin 8 de U2 = R) {FL} {c('B16')} (pin 9 de U1)"),
+            (5, cable("naranja"), f"{c('A17')} (pin 8 de U1 = ALARMA) {FL} {c('A38')} (LED ALARMA)"),
         ],
     ),
 ]
@@ -269,6 +259,12 @@ def svg_leyenda(grupo):
     return "".join(o)
 
 
+def dibujar_pieza(it):
+    if it["t"] == "ci":
+        return svg_ci(it["k"], it["nombre"], it.get("tipo", "7400"))
+    return dibujar(it)
+
+
 def svg_armado(num, badges=True):
     """Protoboard con la base y los pasos de su mismo problema hasta «num»; lo anterior va en gris."""
     actual_paso = next(p for p in PASOS if p["num"] == num)
@@ -282,7 +278,7 @@ def svg_armado(num, badges=True):
         actual = paso["num"] == num
         for it in paso["items"]:
             capa = "ci" if it["t"] in ("ci", "dip", "fuente") else "res" if it["t"] in ("res", "led") else "cable"
-            capas[capa].append((actual, dibujar(it)))
+            capas[capa].append((actual, dibujar_pieza(it)))
             if actual and badges and "n" in it:
                 x, y = it.get("badge") or badge_auto(it["ruta"])
                 insignias.append(svg_badge(x, y, it["n"]))
@@ -315,101 +311,109 @@ def s_salida_led(x, y, nombre, ancho=62):
             + s_txt(xl - 9, y + 22, nombre, "sl", "end") + base.s_tierra(xl, y + 32))
 
 
-def inversor(x, y, etq, pins, entrada_x):
-    """NAND con las dos entradas unidas; la señal llega por la izquierda a la altura y."""
-    g, (e1, e2), sal = g_nand(x, y, etq)
-    xj = x - 8
-    o = [g, s_linea((entrada_x, y), (xj, y)), s_punto(xj, y), s_linea((xj, y), (xj, e1[1]), e1),
-         s_linea((xj, y), (xj, e2[1]), e2),
-         s_pin(x - 3.5, e1[1] - 2.5, pins[0], "end"), s_pin(x - 3.5, e2[1] + 7.5, pins[1], "end"),
-         s_pin(sal[0] + 3, sal[1] - 4, pins[2], "start")]
+def g_not(x, y, etq="", w=16, h=16):
+    """Inversor (NOT) con la entrada en (x, y). Devuelve (svg, entrada, salida)."""
+    d = f"M{x},{y - h / 2} L{x + w},{y} L{x},{y + h / 2} Z"
+    o = [f'<path d="{d}" class="gnd"/>', f'<circle cx="{x + w + 2.3}" cy="{y}" r="2.3" class="gbub"/>']
+    if etq:
+        o.append(s_txt(x + w * 0.36, y + 1.8, etq, "gl2"))
+    return "".join(o), (x, y), (x + w + 4.6, y)
+
+
+def no(x, y, etq, pins, entrada_x):
+    """Inversor del 74LS04 con su línea de entrada desde entrada_x y sus números de pin."""
+    g, e, sal = g_not(x, y, etq)
+    o = [g, s_linea((entrada_x, y), e), s_pin(x - 1.5, y - 4, pins[0], "end"),
+         s_pin(sal[0] + 2, sal[1] - 4, pins[1], "start")]
     return "".join(o), sal
 
 
-def esquema_suma(con_led=True):
-    o = []
+def parte_suma(o):
+    """Ā, B̄ (74LS04) y X, Y, S (7400). Devuelve la salida S y las uniones de A y B."""
     o += [s_entrada(12, 16, "A", "I1"), s_entrada(12, 104, "B", "I2")]
-    # A: inversor U1·1 y entrada 10 de U1·3; B: inversor U1·2 y entrada 13 de U1·4
-    g1, sa = inversor(52, 16, "U1", ("1", "2", "3"), 15.2)
-    g2, sb = inversor(52, 104, "U1", ("4", "5", "6"), 15.2)
-    gx, (x1, x2), sx = g_nand(112, 40, "U1")
-    gy, (y1, y2), sy = g_nand(112, 80, "U1")
+    na, sa = no(42, 16, "U1", ("5", "6"), 15.2)
+    nb, sb = no(42, 104, "U1", ("3", "4"), 15.2)
+    gx, (x1, x2), sx = g_nand(112, 40, "U2")
+    gy, (y1, y2), sy = g_nand(112, 80, "U2")
     gs, (s1, s2), ss = g_nand(170, 60, "U2")
-    o += [g1, g2, gx, gy, gs]
-    o += [s_punto(26, 16), s_linea((26, 16), (26, y1[1]), y1),          # A → pin 10
-          s_punto(32, 104), s_linea((32, 104), (32, x2[1]), x2),        # B → pin 13
-          s_linea(sa, (96, sa[1]), (96, x1[1]), x1),                     # Ā → pin 12
-          s_linea(sb, (96, sb[1]), (96, y2[1]), y2),                     # B̄ → pin 9
-          s_linea(sx, (156, sx[1]), (156, s1[1]), s1), s_linea(sy, (156, sy[1]), (156, s2[1]), s2)]
-    o += [s_pin(108.5, x1[1] - 2.5, "12", "end"), s_pin(108.5, x2[1] + 7.5, "13", "end"),
-          s_pin(sx[0] + 3, sx[1] - 4, "11", "start"),
-          s_pin(108.5, y1[1] - 2.5, "10", "end"), s_pin(108.5, y2[1] + 7.5, "9", "end"),
-          s_pin(sy[0] + 3, sy[1] + 9, "8", "start"),
+    o += [na, nb, gx, gy, gs,
+          s_punto(26, 16), s_linea((26, 16), (26, y1[1]), y1),          # A → pin 5 de U2
+          s_punto(32, 104), s_linea((32, 104), (32, x2[1]), x2),        # B → pin 2 de U2
+          s_linea(sa, (96, sa[1]), (96, x1[1]), x1),                     # Ā → pin 1 de U2
+          s_linea(sb, (96, sb[1]), (96, y2[1]), y2),                     # B̄ → pin 4 de U2
+          s_linea(sx, (156, sx[1]), (156, s1[1]), s1), s_linea(sy, (156, sy[1]), (156, s2[1]), s2),
+          s_pin(108.5, x1[1] - 2.5, "1", "end"), s_pin(108.5, x2[1] + 7.5, "2", "end"),
+          s_pin(sx[0] + 3, sx[1] - 4, "3", "start"),
+          s_pin(108.5, y1[1] - 2.5, "5", "end"), s_pin(108.5, y2[1] + 7.5, "4", "end"),
+          s_pin(sy[0] + 3, sy[1] + 9, "6", "start"),
           s_pin(166.5, s1[1] - 2.5, "10", "end"), s_pin(166.5, s2[1] + 7.5, "9", "end"),
-          s_pin(ss[0] + 3, ss[1] - 4, "8", "start")]
-    o += [s_txt(sa[0] + 5, sa[1] + 10, NA_SVG, "sv", "start"), s_txt(sb[0] + 5, sb[1] + 10, NB_SVG, "sv", "start"),
+          s_pin(ss[0] + 3, ss[1] - 4, "8", "start"),
+          s_txt(sa[0] + 5, sa[1] + 10, NA_SVG, "sv", "start"), s_txt(sb[0] + 5, sb[1] + 10, NB_SVG, "sv", "start"),
           s_txt(sx[0] + 4, sx[1] + 10, "X", "sl", "start"), s_txt(sy[0] + 4, sy[1] - 4, "Y", "sl", "start")]
-    if con_led:
-        o += [s_salida_led(ss[0], ss[1], "LED S", 58), s_txt(ss[0] + 4, ss[1] + 10, "S", "sl", "start")]
-        return svg("0 0 262 122", o, "esq")
-    o += [s_linea(ss, (ss[0] + 10, ss[1])), s_terminal(ss[0] + 13.2, ss[1]),
-          s_txt(ss[0] + 20, ss[1] + 3, "S", "sl", "start")]
-    return svg("0 0 222 122", o, "esq")
+    return ss, y1
 
 
-def esquema_acarreo(con_led=True):
-    g1, (a1, b1), s1 = g_nand(64, 50, "U2")
-    g2, s2 = inversor(124, 50, "U2", ("12", "13", "11"), s1[0])
-    o = [s_entrada(14, 30, "A", "I1"), s_entrada(14, 70, "B", "I2"), g1, g2,
+def esquema_suma():
+    o = []
+    ss, _ = parte_suma(o)
+    o += [s_salida_led(ss[0], ss[1], "LED S", 58), s_txt(ss[0] + 4, ss[1] + 10, "S", "sl", "start")]
+    return svg("0 0 262 122", o, "esq")
+
+
+def esquema_acarreo():
+    gz, (a1, b1), sz = g_nand(64, 50, "U2")
+    nc, sc = no(116, 50, "U1", ("9", "8"), sz[0])
+    o = [s_entrada(14, 30, "A", "I1"), s_entrada(14, 70, "B", "I2"), gz, nc,
          s_linea((17.2, 30), (50, 30), (50, a1[1]), a1), s_linea((17.2, 70), (50, 70), (50, b1[1]), b1),
-         s_pin(60.5, a1[1] - 2.5, "1", "end"), s_pin(60.5, b1[1] + 7.5, "2", "end"),
-         s_pin(s1[0] + 3, s1[1] - 4, "3", "start"), s_txt(s1[0] + 3, s1[1] + 10, "Z", "sl", "start")]
-    if con_led:
-        o += [s_salida_led(s2[0], s2[1], "LED C", 58), s_txt(s2[0] + 4, s2[1] + 10, "C", "sl", "start")]
-        return svg("0 0 222 100", o, "esq")
-    o += [s_linea(s2, (s2[0] + 10, s2[1])), s_terminal(s2[0] + 13.2, s2[1]),
-          s_txt(s2[0] + 20, s2[1] + 3, "C", "sl", "start")]
+         s_pin(60.5, a1[1] - 2.5, "12", "end"), s_pin(60.5, b1[1] + 7.5, "13", "end"),
+         s_pin(sz[0] + 3, sz[1] - 4, "11", "start"), s_txt(sz[0] + 3, sz[1] + 10, "Z", "sl", "start"),
+         s_salida_led(sc[0], sc[1], "LED C", 58), s_txt(sc[0] + 4, sc[1] + 10, "C", "sl", "start")]
     return svg("0 0 222 100", o, "esq")
 
 
-def esquema_selector(salida="pin 8"):
-    o = [s_entrada(12, 14, "N1", "I3"), s_entrada(12, 56, "SEL", "I2"), s_entrada(12, 104, "N2", "I4")]
-    gi, si = inversor(52, 40, "U1", ("1", "2", "3"), 30)
-    gp, (p1, p2), sp = g_nand(112, 22, "U1")
-    gq, (q1, q2), sq = g_nand(112, 88, "U1")
-    gm, (m1, m2), sm = g_nand(170, 55, "U1")
-    o += [gi, gp, gq, gm,
+def parte_selector(o):
+    """S̄EL (74LS04) y P, Q, M (7400). Devuelve la salida M."""
+    o += [s_entrada(12, 14, "N1", "I3"), s_entrada(12, 56, "SEL", "I2"), s_entrada(12, 104, "N2", "I4")]
+    ns, sn = no(42, 40, "U1", ("5", "6"), 30)
+    gp, (p1, p2), sp = g_nand(112, 22, "U2")
+    gq, (q1, q2), sq = g_nand(112, 88, "U2")
+    gm, (m1, m2), sm = g_nand(170, 55, "U2")
+    o += [ns, gp, gq, gm,
           s_linea((15.2, 56), (30, 56)), s_punto(30, 56), s_linea((30, 56), (30, 40)),
-          s_linea((30, 56), (30, q1[1]), q1),                             # SEL → pin 4
-          s_linea((15.2, 14), (100, 14), (100, p1[1]), p1),               # N1 → pin 13
-          s_linea(si, (96, si[1]), (96, p2[1]), p2),                       # S̄EL → pin 12
-          s_linea((15.2, 104), (100, 104), (100, q2[1]), q2),             # N2 → pin 5
+          s_linea((30, 56), (30, q1[1]), q1),                             # SEL → pin 12 de U2
+          s_linea((15.2, 14), (100, 14), (100, p1[1]), p1),               # N1 → pin 2
+          s_linea(sn, (96, sn[1]), (96, p2[1]), p2),                       # S̄EL → pin 1
+          s_linea((15.2, 104), (100, 104), (100, q2[1]), q2),             # N2 → pin 13
           s_linea(sp, (156, sp[1]), (156, m1[1]), m1), s_linea(sq, (156, sq[1]), (156, m2[1]), m2),
-          s_pin(108.5, p1[1] - 2.5, "13", "end"), s_pin(108.5, p2[1] + 7.5, "12", "end"),
-          s_pin(sp[0] + 3, sp[1] - 4, "11", "start"),
-          s_pin(108.5, q1[1] - 2.5, "4", "end"), s_pin(108.5, q2[1] + 7.5, "5", "end"),
-          s_pin(sq[0] + 3, sq[1] + 9, "6", "start"),
-          s_pin(166.5, m1[1] - 2.5, "10", "end"), s_pin(166.5, m2[1] + 7.5, "9", "end"),
-          s_pin(sm[0] + 3, sm[1] - 4, "8", "start"),
-          s_txt(si[0] + 5, si[1] + 10, NSEL_SVG, "sv", "start"),
-          s_txt(sp[0] + 4, sp[1] + 10, "P", "sl", "start"), s_txt(sq[0] + 4, sq[1] - 4, "Q", "sl", "start"),
-          s_linea(sm, (sm[0] + 10, sm[1])), s_terminal(sm[0] + 13.2, sm[1]),
-          s_txt(sm[0] + 20, sm[1] + 3, "M", "sl", "start")]
-    if salida:
-        o.append(s_txt(sm[0] + 13.2, sm[1] + 16, salida, "sv"))
-    return svg("-18 0 254 118", o, "esq")
+          s_pin(108.5, p1[1] - 2.5, "2", "end"), s_pin(108.5, p2[1] + 7.5, "1", "end"),
+          s_pin(sp[0] + 3, sp[1] - 4, "3", "start"),
+          s_pin(108.5, q1[1] - 2.5, "12", "end"), s_pin(108.5, q2[1] + 7.5, "13", "end"),
+          s_pin(sq[0] + 3, sq[1] + 9, "11", "start"),
+          s_pin(166.5, m1[1] - 2.5, "4", "end"), s_pin(166.5, m2[1] + 7.5, "5", "end"),
+          s_pin(sm[0] + 3, sm[1] - 4, "6", "start"),
+          s_txt(sn[0] + 5, sn[1] + 10, NSEL_SVG, "sv", "start"),
+          s_txt(sp[0] + 4, sp[1] + 10, "P", "sl", "start"), s_txt(sq[0] + 4, sq[1] - 4, "Q", "sl", "start")]
+    return sm
+
+
+def esquema_selector():
+    o = []
+    sm = parte_selector(o)
+    o += [s_linea(sm, (sm[0] + 10, sm[1])), s_terminal(sm[0] + 13.2, sm[1]),
+          s_txt(sm[0] + 20, sm[1] + 3, "M", "sl", "start"), s_txt(sm[0] + 13.2, sm[1] + 16, "pin 6 de U2", "sv")]
+    return svg("-18 0 262 118", o, "esq")
 
 
 def esquema_habilitacion():
-    gi, si = inversor(52, 78, "U2", ("1", "2", "3"), 15.2)
-    gr, (r1, r2_), sr = g_nand(108, 50, "U2")
-    ga, sa = inversor(158, 50, "U2", ("10", "9", "8"), sr[0])
-    o = [s_entrada(12, 26, "M", "M"), s_txt(12, 40, "pin 8 de U1", "sv", "start"), s_entrada(12, 78, "H", "I1"),
-         gi, gr, ga,
-         s_linea((15.2, 26), (96, 26), (96, r1[1]), r1), s_linea(si, (96, si[1]), (96, r2_[1]), r2_),
-         s_pin(104.5, r1[1] - 2.5, "13", "end"), s_pin(104.5, r2_[1] + 7.5, "12", "end"),
-         s_pin(sr[0] + 2, sr[1] - 4, "11", "start"), s_txt(sr[0] + 1, sr[1] + 10, "R", "sl", "start"),
-         s_txt(si[0] + 5, si[1] + 10, NH_SVG, "sv", "start"),
+    nh, sh = no(42, 78, "U1", ("11", "10"), 15.2)
+    gr, (r1, r2_), sr = g_nand(104, 50, "U2")
+    na, sa = no(146, 50, "U1", ("9", "8"), sr[0])
+    o = [s_entrada(12, 26, "M", "M"), s_txt(12, 40, "pin 6 de U2", "sv", "start"), s_entrada(12, 78, "H", "I1"),
+         nh, gr, na,
+         s_linea((15.2, 26), (92, 26), (92, r1[1]), r1), s_linea(sh, (92, sh[1]), (92, r2_[1]), r2_),
+         s_pin(100.5, r1[1] - 2.5, "9", "end"), s_pin(100.5, r2_[1] + 7.5, "10", "end"),
+         s_pin(sr[0] + 2, sr[1] - 4, "8", "start"), s_txt(sr[0] + 1, sr[1] + 10, "R", "sl", "start"),
+         s_txt(sh[0] + 5, sh[1] + 10, NH_SVG, "sv", "start"),
          s_salida_led(sa[0], sa[1], "ALARMA", 52)]
     return svg("0 0 262 100", o, "esq")
 
@@ -452,58 +456,59 @@ def pin_txt(pin, chip=""):
 
 CIRCUITOS = {
     2: dict(esquema=esquema_suma,
-            tabla=lambda: tabla(["A", "B", "X" + pin_txt(11, "U1"), "Y" + pin_txt(8, "U1"), "S" + pin_txt(8, "U2")],
+            tabla=lambda: tabla(["A", "B", "X" + pin_txt(3, "U2"), "Y" + pin_txt(6, "U2"), "S" + pin_txt(8, "U2")],
                                 [(a, b, nand(1 - a, b), nand(a, 1 - b), nand(nand(1 - a, b), nand(a, 1 - b)))
                                  for a, b in AB], 2, 4),
             expresion=f"S = {ov('X·Y')} = {NA}·B + A·{NB}",
-            explica=f"X = {ov(NA + '·B')} y Y = {ov('A·' + NB)}; por De Morgan, la NAND de X y Y es la suma de "
-                    "los dos productos: S vale 1 cuando A y B son distintos (O exclusiva, A ⊕ B).",
-            mide=f"S: roja en {c('A28')} (pin 8 de U2) · X: {c('B14')} · Y: {c('A17')}; negra en GND.",
+            explica=f"El 74LS04 da {NA} y {NB}. X = {ov(NA + '·B')} y Y = {ov('A·' + NB)}; por De Morgan, la NAND "
+                    "de X y Y es la suma de los dos productos: S vale 1 cuando A y B son distintos (A ⊕ B).",
+            mide=f"S: roja en {c('A28')} (pin 8 de U2) · X: {c('I24')} · Y: {c('H27')} · {NA}: {c('H16')} · "
+                 f"{NB}: {c('H14')}; negra en GND.",
             led="LED S",
-            nota="Los puentes 2 y 6 unen las dos entradas de una NAND: así invierte (da " + NA + " y " + NB
-                 + "). Lo ya armado aparece en gris. Antes de mover cables, apaga la fuente.",
+            nota="U1 es el 74LS04: sus pines 5 → 6 invierten a A y 3 → 4 a B. Lo ya armado aparece en gris. Antes "
+                 "de mover cables, apaga la fuente.",
             prueba="El LED S enciende cuando un interruptor está en ON y el otro en OFF; con los dos iguales "
                    "se apaga."),
     3: dict(esquema=esquema_acarreo,
-            tabla=lambda: tabla(["A", "B", "A + B", "Z" + pin_txt(3), "C" + pin_txt(11), "S"],
+            tabla=lambda: tabla(["A", "B", "A + B", "Z" + pin_txt(11, "U2"), "C" + pin_txt(8, "U1"), "S"],
                                 [(a, b, f"{a + b} = {a * b}{a ^ b}", nand(a, b), a * b, a ^ b) for a, b in AB],
                                 2, 4),
             expresion=f"C = {ov(ov('A·B'))} = A·B",
-            explica="La segunda NAND, con las entradas unidas, es un inversor: quita la barra de Z. Los LEDs C y S "
-                    "se leen juntos como el número binario C S = A + B.",
-            mide=f"C: roja en {c('B25')} (pin 11 de U2) · Z: {c('H24')} (pin 3); negra en GND.",
+            explica="La NAND da Z = (A·B)′ y un inversor del 74LS04 (pines 9 → 8) le quita la barra. Los LEDs C y "
+                    "S se leen juntos como el número binario C S = A + B.",
+            mide=f"C: roja en {c('C17')} (pin 8 de U1) · Z: {c('B25')} (pin 11 de U2); negra en GND.",
             led="LED C",
-            nota="El puente 4 une las entradas de la compuerta 4 de U2: así invierte a Z. Lo ya armado aparece "
+            nota="El cable 3 regresa de U2 a U1: el inversor del acarreo está en el 74LS04. Lo ya armado aparece "
                  "en gris. Antes de mover cables, apaga la fuente.",
             prueba="Con A y B en OFF (1 + 1) se enciende solo el LED C: C S = 1 0 = 2. Con uno solo en OFF se "
                    "enciende solo el LED S."),
     4: dict(esquema=esquema_selector,
-            tabla=lambda: tabla(["SEL", "N1", "N2", NSEL + pin_txt(3), "P" + pin_txt(11), "Q" + pin_txt(6),
-                                 "M" + pin_txt(8)],
+            tabla=lambda: tabla(["SEL", "N1", "N2", NSEL + pin_txt(6, "U1"), "P" + pin_txt(3, "U2"),
+                                 "Q" + pin_txt(11, "U2"), "M" + pin_txt(6, "U2")],
                                 [(s, n1, n2, 1 - s, nand(1 - s, n1), nand(s, n2), nand(nand(1 - s, n1), nand(s, n2)))
                                  for s in (0, 1) for n1 in (0, 1) for n2 in (0, 1)], 3, None),
             expresion=f"M = {ov('P·Q')} = {NSEL}·N1 + SEL·N2",
-            explica=f"P = {ov(NSEL + '·N1')} y Q = {ov('SEL·N2')}. M es el sensor elegido: con SEL = 0 copia "
-                    "a N1 y con SEL = 1 copia a N2 (multiplexor de 2 a 1).",
-            mide=f"M: roja en {c('A17')} (pin 8 de U1) · P: {c('B14')} · Q: {c('I16')}; negra en GND. "
-                 "Todavía no hay LED: M se mide con el multímetro.",
+            explica=f"{NSEL} sale del 74LS04 (pines 5 → 6). P = {ov(NSEL + '·N1')} y Q = {ov('SEL·N2')}. M es el "
+                    "sensor elegido: con SEL = 0 copia a N1 y con SEL = 1 copia a N2 (multiplexor de 2 a 1).",
+            mide=f"M: roja en {c('H27')} (pin 6 de U2) · P: {c('H24')} · Q: {c('B25')} · {NSEL}: {c('I16')}; negra "
+                 "en GND. Todavía no hay LED: M se mide con el multímetro.",
             led="M",
-            nota="Sin los cables del 1.1 queda solo la base (en gris). El puente 2 hace de U1·1 el inversor de "
-                 "SEL. Antes de mover cables, apaga la fuente.",
-            prueba="Con SEL en ON, el pin 8 sigue al interruptor 3 (N1); con SEL en OFF, sigue al 4 (N2). El "
+            nota="Sin los cables del 1.1 queda solo la base (en gris). Antes de mover cables, apaga la fuente.",
+            prueba="Con SEL en ON, el pin 6 de U2 sigue al interruptor 3 (N1); con SEL en OFF, sigue al 4 (N2). El "
                    "otro sensor no importa."),
     5: dict(esquema=esquema_habilitacion,
-            tabla=lambda: tabla(["H", "SEL", "N1", "N2", "M", "R" + pin_txt(11), "AL." + pin_txt(8)],
+            tabla=lambda: tabla(["H", "SEL", "N1", "N2", "M", "R" + pin_txt(8, "U2"), "AL." + pin_txt(8, "U1")],
                                 [(0, s, n1, n2, n2 if s else n1, 1 - (n2 if s else n1), n2 if s else n1)
                                  for s in (0, 1) for n1 in (0, 1) for n2 in (0, 1)]
                                 + [(1, "x", "x", "x", "x", 1, 0)], 4, 6, clase="tv tv9"),
             expresion=f"ALARMA = {ov(ov(NH + '·M'))} = {NH}·M",
-            explica=f"{NH} sale de una NAND con las entradas unidas. R = {ov(NH + '·M')} y la última NAND, también "
-                    "con las entradas unidas, la invierte: suena si H = 0 y el sensor elegido vale 1.",
-            mide=f"ALARMA: roja en {c('A28')} (pin 8 de U2) · R: {c('A25')} · {NH}: {c('I24')}; negra en GND.",
+            explica=f"{NH} sale del 74LS04 (pines 11 → 10). R = {ov(NH + '·M')} y otro inversor (pines 9 → 8) le "
+                    "quita la barra: suena si H = 0 y el sensor elegido vale 1.",
+            mide=f"ALARMA: roja en {c('C17')} (pin 8 de U1) · R: {c('C28')} (pin 8 de U2) · {NH}: {c('C15')}; "
+                 "negra en GND.",
             led="LED ALARMA",
-            nota="Los puentes 2 y 6 hacen inversores de H (U2·1) y de R (U2·3). Lo ya armado aparece en gris. "
-                 "Antes de mover cables, apaga la fuente.",
+            nota="El cable 4 regresa de U2 a U1: el inversor final está en el 74LS04, y de ahí sale el cable 5 al "
+                 "LED. Lo ya armado aparece en gris. Antes de mover cables, apaga la fuente.",
             prueba="Con H en OFF (interruptor 1 abierto) el LED nunca enciende. Con H en ON (cerrado), el LED "
                    "hace lo mismo que el sensor elegido con SEL."),
 }
@@ -513,33 +518,16 @@ CIRCUITOS = {
 # Diseño: diagramas completos y mapa de Karnaugh
 # ─────────────────────────────────────────────────────────────────────────────
 def esquema_11_completo():
-    """Sumador completo: las 7 NAND con chip y pines."""
+    """Sumador completo: 3 inversores del 74LS04 (U1) y 4 NAND del 7400 (U2), con pines."""
     o = []
-    o += [s_entrada(12, 16, "A", "I1"), s_entrada(12, 104, "B", "I2")]
-    g1, sa = inversor(52, 16, "U1", ("1", "2", "3"), 15.2)
-    g2, sb = inversor(52, 104, "U1", ("4", "5", "6"), 15.2)
-    gx, (x1, x2), sx = g_nand(112, 40, "U1")
-    gy, (y1, y2), sy = g_nand(112, 80, "U1")
-    gs, (s1, s2), ss = g_nand(170, 60, "U2")
+    ss, y1 = parte_suma(o)
     gz, (z1, z2), sz = g_nand(112, 146, "U2")
-    gc, sc = inversor(170, 146, "U2", ("12", "13", "11"), sz[0])
-    o += [g1, g2, gx, gy, gs, gz, gc]
-    o += [s_punto(26, 16), s_linea((26, 16), (26, y1[1]), y1), s_linea((26, y1[1]), (26, z1[1]), z1),
-          s_punto(26, y1[1]),
-          s_punto(32, 104), s_linea((32, 104), (32, x2[1]), x2), s_linea((32, 104), (32, z2[1]), z2),
-          s_linea(sa, (96, sa[1]), (96, x1[1]), x1), s_linea(sb, (96, sb[1]), (96, y2[1]), y2),
-          s_linea(sx, (156, sx[1]), (156, s1[1]), s1), s_linea(sy, (156, sy[1]), (156, s2[1]), s2)]
-    o += [s_pin(108.5, x1[1] - 2.5, "12", "end"), s_pin(108.5, x2[1] + 7.5, "13", "end"),
-          s_pin(sx[0] + 3, sx[1] - 4, "11", "start"),
-          s_pin(108.5, y1[1] - 2.5, "10", "end"), s_pin(108.5, y2[1] + 7.5, "9", "end"),
-          s_pin(sy[0] + 3, sy[1] + 9, "8", "start"),
-          s_pin(166.5, s1[1] - 2.5, "10", "end"), s_pin(166.5, s2[1] + 7.5, "9", "end"),
-          s_pin(ss[0] + 3, ss[1] - 4, "8", "start"),
-          s_pin(108.5, z1[1] - 2.5, "1", "end"), s_pin(108.5, z2[1] + 7.5, "2", "end"),
-          s_pin(sz[0] + 3, sz[1] - 4, "3", "start")]
-    o += [s_txt(sa[0] + 5, sa[1] + 10, NA_SVG, "sv", "start"), s_txt(sb[0] + 5, sb[1] + 10, NB_SVG, "sv", "start"),
-          s_txt(sx[0] + 4, sx[1] + 10, "X", "sl", "start"), s_txt(sy[0] + 4, sy[1] - 4, "Y", "sl", "start"),
-          s_txt(sz[0] + 3, sz[1] + 10, "Z", "sl", "start")]
+    nc, sc = no(176, 146, "U1", ("9", "8"), sz[0])
+    o += [gz, nc,
+          s_punto(26, y1[1]), s_linea((26, y1[1]), (26, z1[1]), z1),      # A → pin 12
+          s_linea((32, 104), (32, z2[1]), z2),                            # B → pin 13
+          s_pin(108.5, z1[1] - 2.5, "12", "end"), s_pin(108.5, z2[1] + 7.5, "13", "end"),
+          s_pin(sz[0] + 3, sz[1] - 4, "11", "start"), s_txt(sz[0] + 3, sz[1] + 10, "Z", "sl", "start")]
     for (xo, yo), nombre in ((ss, "S"), (sc, "C")):
         o += [s_linea((xo, yo), (232, yo)), s_terminal(235.2, yo), s_txt(242, yo + 3, nombre, "sl", "start")]
     o.append(s_txt(242, ss[1] + 14, "suma", "sv", "start"))
@@ -548,38 +536,57 @@ def esquema_11_completo():
 
 
 def esquema_12_completo():
-    """Alarma completa: selector (U1) y habilitación (U2)."""
-    o = [s_entrada(12, 14, "N1", "I3"), s_entrada(12, 56, "SEL", "I2"), s_entrada(12, 104, "N2", "I4"),
-         s_entrada(12, 140, "H", "I1")]
-    gi, si = inversor(52, 40, "U1", ("1", "2", "3"), 30)
-    gp, (p1, p2), sp = g_nand(112, 22, "U1")
-    gq, (q1, q2), sq = g_nand(112, 88, "U1")
-    gm, (m1, m2), sm = g_nand(170, 55, "U1")
-    gh, sh = inversor(52, 140, "U2", ("1", "2", "3"), 15.2)
+    """Alarma completa: 3 inversores del 74LS04 (U1) y 4 NAND del 7400 (U2), con pines."""
+    o = []
+    sm = parte_selector(o)
+    o.append(s_entrada(12, 140, "H", "I1"))
+    nh, sh = no(42, 140, "U1", ("11", "10"), 15.2)
     gr, (r1, r2_), sr = g_nand(226, 110, "U2")
-    ga, sa = inversor(280, 110, "U2", ("10", "9", "8"), sr[0])
-    o += [gi, gp, gq, gm, gh, gr, ga,
-          s_linea((15.2, 56), (30, 56)), s_punto(30, 56), s_linea((30, 56), (30, 40)),
-          s_linea((30, 56), (30, q1[1]), q1),
-          s_linea((15.2, 14), (100, 14), (100, p1[1]), p1),
-          s_linea(si, (96, si[1]), (96, p2[1]), p2),
-          s_linea((15.2, 104), (100, 104), (100, q2[1]), q2),
-          s_linea(sp, (156, sp[1]), (156, m1[1]), m1), s_linea(sq, (156, sq[1]), (156, m2[1]), m2),
+    na, sa = no(276, 110, "U1", ("9", "8"), sr[0])
+    o += [nh, gr, na,
           s_linea(sm, (212, sm[1]), (212, r1[1]), r1), s_linea(sh, (212, sh[1]), (212, r2_[1]), r2_),
-          s_pin(108.5, p1[1] - 2.5, "13", "end"), s_pin(108.5, p2[1] + 7.5, "12", "end"),
-          s_pin(sp[0] + 3, sp[1] - 4, "11", "start"),
-          s_pin(108.5, q1[1] - 2.5, "4", "end"), s_pin(108.5, q2[1] + 7.5, "5", "end"),
-          s_pin(sq[0] + 3, sq[1] + 9, "6", "start"),
-          s_pin(166.5, m1[1] - 2.5, "10", "end"), s_pin(166.5, m2[1] + 7.5, "9", "end"),
-          s_pin(sm[0] + 3, sm[1] - 4, "8", "start"),
-          s_pin(222.5, r1[1] - 2.5, "13", "end"), s_pin(222.5, r2_[1] + 7.5, "12", "end"),
-          s_pin(sr[0] + 2, sr[1] - 4, "11", "start"),
-          s_txt(si[0] + 5, si[1] + 10, NSEL_SVG, "sv", "start"), s_txt(sh[0] + 5, sh[1] + 10, NH_SVG, "sv", "start"),
-          s_txt(sp[0] + 4, sp[1] + 10, "P", "sl", "start"), s_txt(sq[0] + 4, sq[1] - 4, "Q", "sl", "start"),
+          s_pin(222.5, r1[1] - 2.5, "9", "end"), s_pin(222.5, r2_[1] + 7.5, "10", "end"),
+          s_pin(sr[0] + 2, sr[1] - 4, "8", "start"),
+          s_txt(sh[0] + 5, sh[1] + 10, NH_SVG, "sv", "start"),
           s_txt(sm[0] + 4, sm[1] + 10, "M", "sl", "start"), s_txt(sr[0] + 1, sr[1] + 10, "R", "sl", "start"),
           s_linea(sa, (sa[0] + 10, sa[1])), s_terminal(sa[0] + 13.2, sa[1]),
           s_txt(sa[0] + 13.2, sa[1] + 16, "ALARMA", "sl")]
     return svg("-18 0 368 158", o, "esq")
+
+
+def svg_7404():
+    """Pines e inversores del 74LS04, con el mismo dibujo que el del 7400."""
+    x0, dx = 50, 30
+    yt, yb = 42, 112
+    xs = [x0 + i * dx for i in range(7)]
+    o = [f'<rect x="{x0 - 16}" y="{yt}" width="{6 * dx + 32}" height="{yb - yt}" rx="4" class="fic"/>',
+         f'<path d="M{x0 - 16},{(yt + yb) / 2 - 7} a7,7 0 0 1 0,14 Z" fill="#fff" stroke="#1f2328" stroke-width="1"/>']
+    arriba = [14, 13, 12, 11, 10, 9, 8]
+    abajo = [1, 2, 3, 4, 5, 6, 7]
+    nombres = {14: "Vcc", 13: "6A", 12: "6Y", 11: "5A", 10: "5Y", 9: "4A", 8: "4Y",
+               1: "1A", 2: "1Y", 3: "2A", 4: "2Y", 5: "3A", 6: "3Y", 7: "GND"}
+    for x, p_ in zip(xs, arriba):
+        o.append(f'<rect x="{x - 5}" y="{yt - 12}" width="10" height="12" class="fpin"/>'
+                 f'<text x="{x}" y="{yt - 5.2}" class="fpn">{p_}</text>'
+                 f'<text x="{x}" y="{yt - 16}" class="fpl">{nombres[p_]}</text>')
+    for x, p_ in zip(xs, abajo):
+        o.append(f'<rect x="{x - 5}" y="{yb}" width="10" height="12" class="fpin"/>'
+                 f'<text x="{x}" y="{yb + 7.4}" class="fpn">{p_}</text>'
+                 f'<text x="{x}" y="{yb + 21}" class="fpl">{nombres[p_]}</text>')
+
+    def inv(xa, xy, y, arriba_):
+        borde = yt if arriba_ else yb
+        g, e, sal = g_not((xa + xy) / 2 - 8, y, w=12, h=12)
+        return g + s_linea((xa, borde), (xa, y), e) + s_linea(sal, (xy, y), (xy, borde))
+    o += [inv(xs[1], xs[2], 60, True), inv(xs[3], xs[4], 60, True), inv(xs[5], xs[6], 60, True),
+          inv(xs[0], xs[1], 94, False), inv(xs[2], xs[3], 94, False), inv(xs[4], xs[5], 94, False)]
+    o.append(f'<text x="{x0 + 3 * dx}" y="{(yt + yb) / 2 + 2.5}" class="ftt">74LS04</text>')
+    return svg("0 0 280 140", o, "f7400")
+
+
+def chip_grande(dibujo):
+    """El dibujo del chip sin el margen vacío de su viewBox, para que los pines se lean mejor en la tarjeta."""
+    return dibujo.replace('viewBox="0 0 280 140"', 'viewBox="30 19 220 121"', 1)
 
 
 def svg_karnaugh():
@@ -628,6 +635,9 @@ CSS_NAND = """
 table.tv.tv9 td { padding: 1.2px 3px; }
 table.pasos td.cero { color: #a14d06; }
 .ledt.nu, .ledt2.nu { fill: #9aa0a6; }
+.gl2 { font-size: 4.6px; font-weight: 700; fill: #57606a; }
+.chipsdentro { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 3px; margin-top: 2px; }
+.chipsdentro svg { width: 76%; height: auto; display: block; }
 .bar { text-decoration: overline; }
 /* Diseño */
 .dgrid { display: grid; gap: 12px; margin-top: 10px; flex: 1; min-height: 0; }
@@ -722,44 +732,44 @@ def encabezado(kicker, titulo, chips_html):
 
 def pagina_intro():
     material = [("1", "Protoboard", "de 40 columnas o más"),
-                ("2", "CI 7400 (U1 y U2)", "4 NAND de 2 entradas cada uno (74LS00)"),
+                ("1", "CI 74LS04 (U1)", "SN74LS04N: 6 inversores (NOT)"),
+                ("1", "CI 7400 (U2)", "4 NAND de 2 entradas (74LS00)"),
                 ("1", "Minidip de 4 interruptores", "entradas (el 1.1 usa el 1 y el 2)"),
                 ("4", "Resistencias de 10 kΩ", "café-negro-naranja: una por interruptor"),
                 ("3", "Resistencias de 330 Ω", "naranja-naranja-café: una por LED"),
                 ("3", "LEDs", "C y S del sumador, y la alarma"),
                 ("1", "Fuente de 5 V", "y multímetro (en V⎓)"),
-                ("≈ 25", "Cables", "rojo +5 V · negro GND · verde, azul, morado y café de los interruptores 1 a 4 "
+                ("≈ 22", "Cables", "rojo +5 V · negro GND · verde, azul, morado y café de los interruptores 1 a 4 "
                                    "· amarillo entre compuertas · naranja a los LEDs")]
     filas_mat = "".join(f'<tr><td class="q">{q}</td><td><b>{a}</b></td><td>{b}</td></tr>' for q, a, b in material)
     resumen = [
-        ("1.1", "Sumador de 2 números de 1 bit", "A (1) · B (2)", "LED C y LED S (col. 32 y 34)",
-         f"S = {NA}·B + A·{NB} · C = A·B"),
-        ("1.2", "Alarma con selector de sensor", "H (1) · SEL (2) · N1 (3) · N2 (4)", "LED ALARMA (col. 38)",
-         f"ALARMA = {NH}·({NSEL}·N1 + SEL·N2)"),
+        ("1.1", "Sumador de 2 números de 1 bit", "A (1) · B (2)", "U1: 3 inversores · U2: 4 NAND",
+         "LED C y LED S (col. 32 y 34)", f"S = {NA}·B + A·{NB} · C = A·B"),
+        ("1.2", "Alarma con selector de sensor", "H (1) · SEL (2) · N1 (3) · N2 (4)", "U1: 3 inversores · U2: 4 NAND",
+         "LED ALARMA (col. 38)", f"ALARMA = {NH}·({NSEL}·N1 + SEL·N2)"),
     ]
-    filas_res = "".join(f"<tr><td><b>{p}</b></td><td>{q}</td><td>{g}</td><td>{l}</td><td class='x'>{e}</td></tr>"
-                        for p, q, g, l, e in resumen)
+    filas_res = "".join(f"<tr><td><b>{p}</b></td><td>{q}</td><td>{g}</td><td>{k}</td><td>{l}</td>"
+                        f"<td class='x'>{e}</td></tr>" for p, q, g, k, l, e in resumen)
     return f"""
 <section class="page">
   <div class="kicker">Electrónica digital · Práctica 2</div>
   <h1 style="font-size:26px">Circuitos combinacionales con NAND · diseño y armado en protoboard</h1>
-  <p class="lead">Los dos problemas del procedimiento, resueltos <b>solo con compuertas NAND</b> (dos 7400): 1.1 un
-  sumador de dos números de un bit y 1.2 una alarma que elige cuál de dos sensores de nivel la activa y que solo puede
-  sonar con el interruptor de habilitación cerrado. Las páginas 2 y 3 tienen el diseño; las demás, el armado paso a
-  paso. Los dos usan la <b>misma base</b> (paso 1): entre un problema y otro solo se cambian los cables de colores.</p>
+  <p class="lead">Los dos problemas del procedimiento: 1.1 un sumador de dos números de un bit y 1.2 una alarma que
+  elige cuál de dos sensores de nivel la activa y que solo puede sonar con el interruptor de habilitación cerrado. Las
+  compuertas son <b>NAND (un 7400)</b> y las negaciones las hace un <b>SN74LS04N</b>. Las páginas 2 y 3 tienen el
+  diseño; las demás, el armado paso a paso. Los dos usan la <b>misma base</b> (paso 1): entre un problema y otro solo
+  se cambian los cables de colores.</p>
   <div class="grid-i">
     <div class="card">
       <h2>Material</h2>
       <table class="t mat3">{filas_mat}</table>
     </div>
     <div class="card">
-      <h2>El 7400 por dentro</h2>
-      {svg_7400()}
-      <ul class="reglas" style="margin-top:6px">
-        <li>Con la <b>muesca a la izquierda</b>, el pin 1 queda abajo a la izquierda: se cuenta 1 a 7 hacia la
-          derecha y 8 a 14 de regreso por arriba.</li>
-        <li><b>Pin 14 = +5 V</b> y <b>pin 7 = GND</b>. Si se invierten, el chip se calienta y se daña.</li>
-        <li>Una NAND con sus <b>dos entradas unidas</b> es un inversor: {ov('A·A')} = {NA}.</li>
+      <h2>U1 · 74LS04 y U2 · 7400 por dentro</h2>
+      <div class="chipsdentro">{chip_grande(svg_7404())}{chip_grande(svg_7400())}</div>
+      <ul class="reglas" style="margin-top:4px">
+        <li>Con la <b>muesca a la izquierda</b>, el pin 1 queda abajo a la izquierda. En los dos chips
+          <b>pin&nbsp;14&nbsp;=&nbsp;+5&nbsp;V</b> y <b>pin&nbsp;7&nbsp;=&nbsp;GND</b>.</li>
       </ul>
     </div>
     <div class="card">
@@ -780,11 +790,12 @@ def pagina_intro():
   </div>
   <div class="card" style="margin-top:12px">
     <h2>Los dos circuitos</h2>
-    <table class="res4"><tr><th>Problema</th><th>Qué hace</th><th>Entradas (interruptor)</th><th>Se ve en</th>
-      <th>Ecuación</th></tr>{filas_res}</table>
-    <p class="ord" style="margin-top:8px"><b>Antes de encender:</b> arma todo con la fuente apagada · revisa que la
-      muesca de los dos chips quede a la izquierda y los cables de los pines 14 (+5 V) y 7 (GND) · la fuente debe dar
-      5 V (nunca más de 5.25 V) · nunca conectes una salida directo a +5 V, a GND o a otra salida.</p>
+    <table class="res4"><tr><th>Problema</th><th>Qué hace</th><th>Entradas (interruptor)</th><th>Compuertas</th>
+      <th>Se ve en</th><th>Ecuación</th></tr>{filas_res}</table>
+    <p class="ord" style="margin-top:8px"><b>Antes de encender:</b> arma todo con la fuente apagada · el 74LS04 va
+      en U1 (pin 1 en F11) y el 7400 en U2 (pin 1 en F22), con la muesca a la izquierda · revisa los cables de los
+      pines 14 (+5 V) y 7 (GND) · la fuente debe dar 5 V (nunca más de 5.25 V) · nunca conectes una salida directo a
+      +5 V, a GND o a otra salida.</p>
   </div>
   <div class="grid-b">
     <div class="card">
@@ -837,16 +848,16 @@ def pagina_diseno_11():
         filas_cmp += (f'<tr><td class="e">{a}</td><td class="e">{b}</td>'
                       + "".join(f'<td class="{"f" if i in (4, 6) else "i"}">{v}</td>' for i, v in enumerate(vals))
                       + "</tr>")
-    puertas = [("U1·1", f"{NA} = {ov('A·A')}", "1, 2 → 3"), ("U1·2", f"{NB} = {ov('B·B')}", "4, 5 → 6"),
-               ("U1·4", f"X = {ov(NA + '·B')}", "12, 13 → 11"), ("U1·3", f"Y = {ov('A·' + NB)}", "10, 9 → 8"),
-               ("U2·3", f"S = {ov('X·Y')}", "10, 9 → 8"), ("U2·1", f"Z = {ov('A·B')}", "1, 2 → 3"),
-               ("U2·4", f"C = {ov('Z·Z')}", "12, 13 → 11")]
+    puertas = [("U1·3", f"{NA} (inversor)", "5 → 6"), ("U1·2", f"{NB} (inversor)", "3 → 4"),
+               ("U2·1", f"X = {ov(NA + '·B')}", "1, 2 → 3"), ("U2·2", f"Y = {ov('A·' + NB)}", "5, 4 → 6"),
+               ("U2·3", f"S = {ov('X·Y')}", "10, 9 → 8"), ("U2·4", f"Z = {ov('A·B')}", "12, 13 → 11"),
+               ("U1·4", f"C = {ov('Z')} (inversor)", "9 → 8")]
     filas_g = "".join(f'<tr><td class="g">{g}</td><td>{f}</td><td>{p}</td></tr>' for g, f, p in puertas)
     return f"""
 <section class="page">
   {encabezado("Problema 1.1 · diseño", "Sumador de dos números binarios de un dígito",
               '<span class="chip">Entradas: A y B</span><span class="chip">Salidas: C (acarreo) y S (suma)</span>'
-              '<span class="chip k">7 NAND · 2 × 7400</span>')}
+              '<span class="chip k">4 NAND + 3 inversores</span>')}
   <div class="dgrid d11">
     <div class="dcol">
       <div class="card">
@@ -864,7 +875,7 @@ def pagina_diseno_11():
           si vale 0 en esa fila.</p>
       </div>
       <div class="card">
-        <h2>Comprobación con las 7 NAND</h2>
+        <h2>Comprobación con las compuertas</h2>
         <table class="tvd cmp"><tr><th>A</th><th>B</th><th>{NA}</th><th>{NB}</th><th>X</th><th>Y</th><th>S</th>
           <th>Z</th><th>C</th></tr>{filas_cmp}</table>
         <p class="t" style="margin-top:6px">S y C dan la tabla de verdad: el circuito suma bien.</p>
@@ -888,23 +899,22 @@ def pagina_diseno_11():
           <span class="paso">Acarreo</span>
           <div>C = {ov(ov('A·B'))}</div></div>
         <p class="t">Cada producto negado es una NAND y la barra de arriba es otra NAND: el circuito AND-OR queda
-          como NAND-NAND. {NA} y {NB} salen de una NAND con las dos entradas unidas, y la última NAND de C, también
-          con las entradas unidas, quita la barra de {ov('A·B')}.</p>
+          como NAND-NAND. {NA} y {NB} salen de los inversores del <b>74LS04</b>, y en el acarreo otro inversor le
+          quita la barra a {ov('A·B')}.</p>
       </div>
-      <p class="nota2">Con menos compuertas: reutilizando Z = {ov('A·B')}, la O exclusiva sale con 4 NAND,
-        S = {ov(ov('A·Z') + '·' + ov('B·Z'))} (5 NAND con el acarreo). Aquí se arma la forma del procedimiento de
-        la hoja: suma de productos pasada a NAND-NAND.</p>
+      <p class="nota2">Si te piden <b>solo NAND</b>, cada inversor se cambia por una NAND con las dos entradas
+        unidas, {ov('A·A')} = {NA}: serían 7 NAND (dos 7400) y ningún 74LS04.</p>
     </div>
     <div class="dcol">
       <div class="card">
-        <h2>5 · Circuito solo con NAND (chip · pines)</h2>
+        <h2>5 · Circuito (chip · pines)</h2>
         {esquema_11_completo()}
       </div>
       <div class="card">
         <h2>Compuertas usadas</h2>
         <table class="gates"><tr><th>Compuerta</th><th>Hace</th><th>Pines</th></tr>{filas_g}</table>
-        <p class="t" style="margin:5px 0 0">Sobra la compuerta 2 de U2 (pines 4, 5 y 6). En un 74LS00 se puede
-          dejar sin conectar; en un 74HC00 une sus entradas (pines 4 y 5) a GND.</p>
+        <p class="t" style="margin:5px 0 0">U1 = 74LS04 (inversores) y U2 = 7400 (NAND). Sobran los inversores
+          1, 5 y 6 del 74LS04: en un chip LS se dejan sin conectar.</p>
       </div>
     </div>
   </div>
@@ -935,16 +945,16 @@ def pagina_diseno_12():
         estilo = (f'style="background:{NODE_FILL[nodo]};color:{NODE_INK[nodo]};border-color:{NODE_INK[nodo]}"'
                   if nodo else 'style="background:#fde2e1;color:#a51d1d;border-color:#a51d1d"')
         filas_v += f'<tr><td class="v"><span class="np2" {estilo}>{v}</span></td><td>{que}<br>{val}</td></tr>'
-    puertas = [("U1·1", f"{NSEL} = {ov('SEL·SEL')}", "1, 2 → 3"), ("U1·4", f"P = {ov(NSEL + '·N1')}", "13, 12 → 11"),
-               ("U1·2", f"Q = {ov('SEL·N2')}", "4, 5 → 6"), ("U1·3", f"M = {ov('P·Q')}", "10, 9 → 8"),
-               ("U2·1", f"{NH} = {ov('H·H')}", "1, 2 → 3"), ("U2·4", f"R = {ov('M·' + NH)}", "13, 12 → 11"),
-               ("U2·3", f"ALARMA = {ov('R·R')}", "10, 9 → 8")]
+    puertas = [("U1·3", f"{NSEL} (inv.)", "5 → 6"), ("U1·5", f"{NH} (inv.)", "11 → 10"),
+               ("U2·1", f"P = {ov(NSEL + '·N1')}", "1, 2 → 3"), ("U2·4", f"Q = {ov('SEL·N2')}", "12, 13 → 11"),
+               ("U2·2", f"M = {ov('P·Q')}", "4, 5 → 6"), ("U2·3", f"R = {ov(NH + '·M')}", "10, 9 → 8"),
+               ("U1·4", f"AL. = {ov('R')} (inv.)", "9 → 8")]
     filas_g = "".join(f'<tr><td class="g">{g}</td><td>{f}</td><td>{p}</td></tr>' for g, f, p in puertas)
     return f"""
 <section class="page">
   {encabezado("Problema 1.2 · diseño", "Alarma con selector de sensor y habilitación",
               '<span class="chip">Entradas: H, SEL, N1 y N2</span><span class="chip">Salida: ALARMA</span>'
-              '<span class="chip k">7 NAND · 2 × 7400</span>')}
+              '<span class="chip k">4 NAND + 3 inversores</span>')}
   <div class="dgrid d12">
     <div class="dcol">
       <div class="card">
@@ -955,8 +965,8 @@ def pagina_diseno_12():
         Con el circuito de entrada de la hoja (10 kΩ a +5 V e interruptor a tierra), un interruptor
         <b>cerrado</b> pone la entrada en <b>0</b>. La hoja pide que el de habilitación esté cerrado para que la
         alarma pueda sonar, así que la alarma solo suena con H = 0 y en la ecuación aparece {NH}.</div>
-      <p class="nota2" style="margin-top:0">Si en tu clase toman H = 1 como «cerrado», quita la NAND U2·1 y lleva H
-        directo al pin 12 de U2: ALARMA = H·M.</p>
+      <p class="nota2" style="margin-top:0">Si en tu clase toman H = 1 como «cerrado», quita el inversor U1·5 y
+        lleva H directo al pin 10 de U2: ALARMA = H·M.</p>
     </div>
     <div class="dcol">
       <div class="card">
@@ -988,10 +998,10 @@ def pagina_diseno_12():
         </div>
       </div>
       <div class="card">
-        <h2>4 · Doble complemento y De Morgan · circuito solo con NAND</h2>
+        <h2>4 · Doble complemento y De Morgan · circuito (chip · pines)</h2>
         <div class="eq"><div>M = {ov(ov(NSEL + '·N1 + SEL·N2'))} = {ov(ov(NSEL + '·N1') + '·' + ov('SEL·N2'))}
           <small>(selector: M es el sensor elegido)</small></div>
-          <div>ALARMA = {ov(ov(NH + '·M'))} <small>(NAND y luego NAND con las entradas unidas)</small></div></div>
+          <div>ALARMA = {ov(ov(NH + '·M'))} <small>(una NAND y luego un inversor del 74LS04)</small></div></div>
         {esquema_12_completo()}
       </div>
     </div>
@@ -1050,7 +1060,7 @@ def esquema_io():
          s_linea((42, 99.8), (42, 108)), base.s_tierra(42, 108),
          s_txt(42, 128, "ENTRADA", "szt2"),
          s_terminal(150, 30), s_txt(150, 21, "y", "sl"), s_txt(150, 44, "salida", "sv"),
-         s_txt(150, 53, "de una NAND", "sv"),
+         s_txt(150, 53, "de una compuerta", "sv"),
          s_linea((153.2, 30), (162, 30)), s_res_h(162, 202, 30), s_txt(182, 19, "R2 · 330 Ω", "sv"),
          s_linea((202, 30), (216, 30)), s_diodo_v(216, 30, 62), s_flechas(216, 30),
          s_txt(207, 52, "LED", "sl", "end"), base.s_tierra(216, 62),
@@ -1151,17 +1161,17 @@ def pagina_final(pagina):
       <ul class="reglas">
         <li><b>Ningún LED enciende:</b> mide la fuente (5 V entre el riel rojo de arriba y el azul de abajo) y revisa
           los cables de los pines 14 y 7 de cada chip.</li>
-        <li><b>Un chip se calienta:</b> apaga la fuente; el chip está al revés (revisa la muesca) o tiene el +5 V y
-          la GND cambiados.</li>
+        <li><b>Un chip se calienta:</b> apaga la fuente; el chip está al revés (revisa la muesca), tiene el +5 V y
+          la GND cambiados o el 74LS04 y el 7400 están en el lugar del otro.</li>
         <li><b>Un LED nunca enciende:</b> está al revés (la pata larga va hacia la resistencia) o no le llega su
           cable naranja.</li>
         <li><b>Una salida no cambia con una entrada:</b> falta el cable de esa entrada; en TTL una entrada al aire
-          (sin cable) vale 1. Revisa los puentes de los inversores (dos entradas unidas).</li>
-        <li><b>S sale como una OR</b> (enciende con A = B = 1): falta un cable de {NA} o {NB} (los amarillos por
-          encima de U1).</li>
-        <li><b>La alarma suena con H en OFF:</b> revisa el inversor de H (U2, pines 1 y 2 unidos, y el cable de
-          {c('G24')} a {c('D24')}).</li>
-        <li><b>La alarma no hace caso a SEL:</b> mide M en el pin 8 de U1 con la tabla del paso 4.</li>
+          (sin cable) vale 1.</li>
+        <li><b>S sale como una OR</b> (enciende con A = B = 1): falta un cable de {NA} o {NB}, los que salen de U1
+          en {c('G16')} y {c('G14')}.</li>
+        <li><b>La alarma suena con H en OFF:</b> revisa el inversor de H (U1, pines 11 → 10) y el cable de
+          {c('A15')} a {c('A26')}.</li>
+        <li><b>La alarma no hace caso a SEL:</b> mide M en el pin 6 de U2 con la tabla del paso 4.</li>
         <li><b>Una salida marca entre 0.4 V y 2.4 V:</b> una pata no entró bien o hay dos salidas unidas por un
           cable mal puesto; apaga y revisa ese cable.</li>
         <li><b>Un LED enciende muy débil:</b> revisa que su resistencia sea de 330 Ω (naranja-naranja-café) y no de

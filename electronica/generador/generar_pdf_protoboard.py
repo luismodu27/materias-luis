@@ -1075,7 +1075,7 @@ def documento():
 def buscar_chrome():
     candidatos = [os.environ.get("CHROME"), "chromium", "chromium-browser", "google-chrome",
                   "google-chrome-stable", "chrome"]
-    candidatos += sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome"), reverse=True)
+    candidatos += sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"), reverse=True)
     for cand in candidatos:
         if cand and (shutil.which(cand) or Path(cand).is_file()):
             return shutil.which(cand) or cand

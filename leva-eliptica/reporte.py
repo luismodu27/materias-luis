@@ -79,114 +79,38 @@ S = story.append
 
 # ---------------------------------------------------------------- portada / intro
 S(Paragraph("Práctica: Mecanismo de Leva Elíptica", TIT))
-S(Paragraph("Análisis cinemático del sistema leva–seguidor", ParagraphStyle(
-    "sub", parent=P, alignment=TA_CENTER, fontSize=12, textColor=colors.HexColor("#555555"))))
-S(Paragraph("Simulador: Virtual Labs NITK – <i>Elliptical Cam Mechanism</i> "
-            "(mm2-nitk.vlabs.ac.in/exp/elliptical-cam-mechanism/simulation.html)", CAP))
-S(Paragraph("Nombre: ______________________________ &nbsp;&nbsp; Matrícula: ____________ "
-            "&nbsp;&nbsp; Fecha: ____________", ParagraphStyle("n", parent=CAP, fontSize=10,
-                                                               spaceBefore=10)))
+S(Paragraph("Moreno Durán Luis Carlos<br/>Grupo: T5E", ParagraphStyle(
+    "n", parent=P, alignment=TA_CENTER, fontSize=12, leading=17)))
 S(Spacer(1, 8))
 
-S(Paragraph("1. Objetivo y procedimiento", H1))
-S(p("Analizar la cinemática (posición, velocidad, aceleración y jerk) del seguidor de una leva "
-    "elíptica al variar la geometría de la leva (semiejes <b>a</b> y <b>b</b>) y su velocidad "
-    "angular <b>ω</b>. Procedimiento: (1) se accedió a la página del simulador; (2) se analizó la "
-    "cinemática del mecanismo en los cuatro casos indicados; (3) se graficó cada caso."))
-S(tabla([
-    ["Caso 1", "a = b", "a = 20, b = 20", "ω fija = 0.4"],
-    ["Caso 2", "a > b", "a = 24, b = 15", "ω fija = 0.4"],
-    ["Caso 3", "b > a", "a = 15, b = 24", "ω fija = 0.4"],
-    ["Caso 4", "a > b", "a = 24, b = 15", "ω₁ = 0.2, ω₂ = 0.4, ω₃ = 0.6"],
-], ["Caso", "Condición", "Semiejes [cm]", "ω [rad/s]"], [2.2, 2.6, 4, 5.5]))
-S(Spacer(1, 6))
-S(p("Los valores se eligieron dentro de los rangos del simulador (a: 10–24, b: 10–60, "
-    "ω: 0.1–0.6 rad/s). En los casos 2 y 3 se usan los mismos números intercambiados para "
-    "aislar el efecto de la orientación de la elipse."))
-
-S(Paragraph("2. Modelo cinemático", H1))
-S(p("El simulador modela una leva de disco elíptica que gira alrededor de su centro con un "
-    "seguidor radial de punta (filo de cuchillo) que se mueve verticalmente. <b>a</b> es el "
-    "semieje dibujado en la dirección del ángulo θ (el «eje mayor» del simulador) y <b>b</b> el "
-    "semieje perpendicular. La posición del seguidor es la distancia del centro de la leva al "
-    "punto de contacto en la vertical (radio polar de la elipse):"))
-S(Paragraph("s(θ) = a·b / √( a²·cos²θ + b²·sin²θ ),&nbsp;&nbsp;&nbsp; θ = ω·t", EQ))
-S(Paragraph("v = ds/dt = ω·(ds/dθ),&nbsp;&nbsp; a<sub>s</sub> = ω²·(d²s/dθ²),&nbsp;&nbsp; "
-            "j = ω³·(d³s/dθ³)", EQ))
-S(p("Las gráficas de este reporte se calcularon con estas expresiones (derivadas exactas, "
-    "script <i>analisis.py</i>). Las capturas del simulador se incluyen en la sección 4 como "
-    "evidencia; el simulador dibuja aceleración y jerk por diferencias finitas y con escalas "
-    "propias, por lo que sus curvas son cualitativas. En las gráficas, s = posición, v = velocidad, "
-    "a = aceleración del seguidor (no confundir con el semieje a) y j = jerk."))
-story += fig("perfiles.png", 15, "Figura 1. Perfiles de leva de los casos 1–3 (a en la dirección "
-             "horizontal de referencia θ = 0, b en la perpendicular).")
-
 # ---------------------------------------------------------------- gráficas por caso
-S(Paragraph("3. Gráficas por caso", H1))
-story += fig("caso1.png", 15.5, "Figura 2. Caso 1 (a = b = 20 cm, ω = 0.4 rad/s): la leva es un "
+S(Paragraph("Gráficas por caso", H1))
+S(p("s = posición, v = velocidad, a = aceleración y j = jerk del seguidor."))
+story += fig("caso1.png", 15.5, "Figura 1. Caso 1 (a = b = 20 cm, ω = 0.4 rad/s): la leva es un "
              "círculo concéntrico; el seguidor no se mueve (s = 20 cm constante, v = a = j = 0).")
-story += fig("caso2.png", 15.5, "Figura 3. Caso 2 (a = 24 > b = 15 cm, ω = 0.4 rad/s).")
-story += fig("caso3.png", 15.5, "Figura 4. Caso 3 (b = 24 > a = 15 cm, ω = 0.4 rad/s).")
-story += fig("caso4_w1.png", 15.5, "Figura 5. Caso 4, ω₁ = 0.2 rad/s.")
-story += fig("caso4_w2.png", 15.5, "Figura 6. Caso 4, ω₂ = 0.4 rad/s.")
-story += fig("caso4_w3.png", 15.5, "Figura 7. Caso 4, ω₃ = 0.6 rad/s.")
-
-sims = [("sim_caso1.png", "Caso 1 (a = b = 20, ω = 0.4)"),
-        ("sim_caso2.png", "Caso 2 (a = 24, b = 15, ω = 0.4)"),
-        ("sim_caso3.png", "Caso 3 (a = 15, b = 24, ω = 0.4)"),
-        ("sim_caso4_w1.png", "Caso 4, ω₁ = 0.2"),
-        ("sim_caso4_w2.png", "Caso 4, ω₂ = 0.4"),
-        ("sim_caso4_w3.png", "Caso 4, ω₃ = 0.6")]
-sims = [(n, c) for n, c in sims if os.path.exists(os.path.join(FIG, n))]
-if sims:
-    S(PageBreak())
-    S(Paragraph("4. Capturas del simulador", H1))
-    S(p("Capturas del lienzo del simulador con la opción <i>Graph</i> activada, tras ≈45 s de "
-        "simulación por caso. De arriba hacia abajo: jerk (gris), aceleración (rojo), velocidad "
-        "(verde) y posición (azul) contra el tiempo."))
-    celdas = []
-    for n, c in sims:
-        img = Image(os.path.join(FIG, n))
-        k = 8.2 * cm / img.imageWidth
-        img.drawWidth, img.drawHeight = 8.2 * cm, img.imageHeight * k
-        celdas.append([img, Paragraph(c, CAP)])
-    filas = [[celdas[i], celdas[i + 1] if i + 1 < len(celdas) else ""]
-             for i in range(0, len(celdas), 2)]
-    t = Table(filas, colWidths=[8.6 * cm, 8.6 * cm])
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP")]))
-    S(t)
-
-# ---------------------------------------------------------------- resultados numéricos
-S(Paragraph("5. Resultados numéricos", H1))
-filas = [[r["caso"].replace(" (", "\n("), f2(r["smin"]), f2(r["smax"]), f2(r["carrera"]),
-          f2(r["vmax"]), f2(r["amax"]), f2(r["jmax"]), f2(r["periodo"])] for r in res]
-for f in filas[3:]:
-    f[0] = "Caso 4, " + f[0]
-S(tabla(filas, ["Caso", "s mín\n[cm]", "s máx\n[cm]", "Carrera\n[cm]", "|v| máx\n[cm/s]",
-                "|a| máx\n[cm/s²]", "|j| máx\n[cm/s³]", "Periodo\nseguidor [s]"],
-        [4.4, 1.6, 1.6, 1.7, 1.8, 1.9, 1.9, 2.1]))
-S(Spacer(1, 6))
-S(p("El periodo del movimiento del seguidor es π/ω (la mitad de una revolución), porque la "
-    "elipse tiene dos «narices» (extremos del eje mayor): el seguidor sube y baja <b>dos veces</b> "
-    "por cada vuelta de la leva."))
+story += fig("caso2.png", 15.5, "Figura 2. Caso 2 (a = 24 > b = 15 cm, ω = 0.4 rad/s).")
+story += fig("caso3.png", 15.5, "Figura 3. Caso 3 (b = 24 > a = 15 cm, ω = 0.4 rad/s).")
+story += fig("caso4_w1.png", 15.5, "Figura 4. Caso 4, ω₁ = 0.2 rad/s.")
+story += fig("caso4_w2.png", 15.5, "Figura 5. Caso 4, ω₂ = 0.4 rad/s.")
+story += fig("caso4_w3.png", 15.5, "Figura 6. Caso 4, ω₃ = 0.6 rad/s.")
 
 # ---------------------------------------------------------------- a) comparación
-S(Paragraph("6. Entregables", H1))
+S(PageBreak())
 S(Paragraph("a) Comparación y discusión de diferencias y similitudes entre las gráficas", H2))
-story += fig("comparacion_casos123.png", 15, "Figura 8. Casos 1–3 superpuestos contra el ángulo de "
+story += fig("comparacion_casos123.png", 15, "Figura 7. Casos 1–3 superpuestos contra el ángulo de "
              "la leva θ (ω = 0.4 rad/s).")
 S(p("<b>Similitudes.</b>"))
 story += li([
     "En los casos 2, 3 y 4 todas las curvas son periódicas con periodo π/ω: dos ciclos "
     "subida–bajada por revolución, sin reposos (movimiento tipo subida–retorno–subida–retorno).",
     "Los casos 2 y 3 tienen <b>exactamente</b> la misma carrera (9 cm = |a − b|) y los mismos "
-    "valores máximos de |v|, |a| y |j| (tabla, sección 5). Son la misma elipse girada 90°: sus "
+    "valores máximos de |v|, |a| y |j| (Figuras 2 y 3). Son la misma elipse girada 90°: sus "
     "curvas están desfasadas 90° (un cuarto de vuelta), es decir, uno arranca en el radio mínimo "
     "(15 cm) y el otro en el máximo (24 cm).",
     "En todos los casos con movimiento se cumple la relación de derivadas: v = 0 en los extremos "
     "de s; la aceleración es máxima negativa en la «nariz» (s máximo) y el jerk cruza por cero ahí.",
     "En el caso 4 la curva s(t) tiene la misma forma y la misma amplitud para las tres ω; si se "
-    "grafica contra θ (Figura 10) la posición es idéntica.",
+    "grafica contra θ (Figura 9) la posición es idéntica.",
 ])
 S(p("<b>Diferencias.</b>"))
 story += li([
@@ -200,11 +124,11 @@ story += li([
     "positiva ancha y pequeña (≈ +1.5 a +1.8 cm/s²). El jerk tiene picos de ±6.8 cm/s³ "
     "concentrados justo antes y después de la nariz.",
     "<b>Caso 4:</b> al aumentar ω las curvas se comprimen en el tiempo y crecen en amplitud: "
-    "v ∝ ω, a ∝ ω², j ∝ ω³ (Figura 9 y tabla).",
+    "v ∝ ω, a ∝ ω², j ∝ ω³ (Figura 8).",
 ])
-story += fig("comparacion_caso4_t.png", 15, "Figura 9. Caso 4: misma leva (a = 24, b = 15) con tres "
+story += fig("comparacion_caso4_t.png", 15, "Figura 8. Caso 4: misma leva (a = 24, b = 15) con tres "
              "velocidades angulares, contra el tiempo.")
-story += fig("comparacion_caso4_theta.png", 15, "Figura 10. Caso 4 contra el ángulo θ: la posición "
+story += fig("comparacion_caso4_theta.png", 15, "Figura 9. Caso 4 contra el ángulo θ: la posición "
              "coincide; v, a y j sólo se escalan por ω, ω² y ω³.")
 
 # ---------------------------------------------------------------- b) geometría
@@ -316,15 +240,6 @@ story += li([
     "quedan igual porque la elipse es simétrica.",
 ])
 
-S(Paragraph("7. Conclusiones", H1))
-story += li([
-    "La geometría (a, b) define <b>qué</b> movimiento hace el seguidor: carrera |a − b|, dos "
-    "ciclos por vuelta y la forma no senoidal con desaceleración fuerte en la nariz.",
-    "La velocidad angular define <b>qué tan rápido</b> ocurre: no cambia la carrera pero escala v, "
-    "a y j con ω, ω² y ω³, lo que gobierna las fuerzas dinámicas y el riesgo de salto.",
-    "Una leva sólo realiza trabajo útil si el seguidor se desplaza contra una carga; la leva "
-    "transforma el par del árbol en fuerza lineal sobre el seguidor.",
-])
 
 
 def pie(canvas, doc):

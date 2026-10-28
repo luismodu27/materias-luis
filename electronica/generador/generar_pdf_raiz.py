@@ -564,7 +564,8 @@ def tabla_comprobacion():
     filas = ""
     for n in range(10):
         s = senales(n)
-        filas += (f'<tr><td class="e">{n}</td>' + "".join(f'<td class="i">{s[k]}</td>' for k in ("NB3", "NB2", "X", "Y"))
+        filas += (f'<tr><td class="e">{n}</td>'
+                  + "".join(f'<td class="i">{s[k]}</td>' for k in ("NB3", "NB2", "X", "Y"))
                   + "".join(f'<td class="f{" uno" if s[k] else ""}">{s[k]}</td>' for k in ("R1", "R0"))
                   + f'<td class="f">{2 * s["R1"] + s["R0"]}</td></tr>')
     return f'<table class="tvd cmp"><tr>{cab}</tr>{filas}</table>'

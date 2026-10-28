@@ -85,51 +85,45 @@ S(Spacer(1, 8))
 
 # ---------------------------------------------------------------- gráficas por caso
 S(Paragraph("Gráficas por caso", H1))
-S(p("s = posición, v = velocidad, a = aceleración y j = jerk del seguidor."))
-story += fig("caso1.png", 15.5, "Figura 1. Caso 1 (a = b = 20 cm, ω = 0.4 rad/s): la leva es un "
-             "círculo concéntrico; el seguidor no se mueve (s = 20 cm constante, v = a = j = 0).")
-story += fig("caso2.png", 15.5, "Figura 2. Caso 2 (a = 24 > b = 15 cm, ω = 0.4 rad/s).")
-story += fig("caso3.png", 15.5, "Figura 3. Caso 3 (b = 24 > a = 15 cm, ω = 0.4 rad/s).")
-story += fig("caso4_w1.png", 15.5, "Figura 4. Caso 4, ω₁ = 0.2 rad/s.")
-story += fig("caso4_w2.png", 15.5, "Figura 5. Caso 4, ω₂ = 0.4 rad/s.")
-story += fig("caso4_w3.png", 15.5, "Figura 6. Caso 4, ω₃ = 0.6 rad/s.")
+S(p("Gráficas obtenidas en el simulador (opción <i>Graph</i>), ≈70 s de simulación por caso. "
+    "De abajo hacia arriba: posición (azul), velocidad (verde), aceleración (rojo) y jerk (gris) "
+    "contra el tiempo, con las escalas propias del simulador."))
+story += fig("sim_caso1.png", 14.5, "Figura 1. Caso 1: a = b = 20, ω = 0.4 rad/s.")
+story += fig("sim_caso2.png", 14.5, "Figura 2. Caso 2: a = 24 > b = 15, ω = 0.4 rad/s.")
+story += fig("sim_caso3.png", 14.5, "Figura 3. Caso 3: b = 24 > a = 15, ω = 0.4 rad/s.")
+story += fig("sim_caso4_w1.png", 14.5, "Figura 4. Caso 4: a = 24 > b = 15, ω₁ = 0.2 rad/s.")
+story += fig("sim_caso4_w2.png", 14.5, "Figura 5. Caso 4: a = 24 > b = 15, ω₂ = 0.4 rad/s.")
+story += fig("sim_caso4_w3.png", 14.5, "Figura 6. Caso 4: a = 24 > b = 15, ω₃ = 0.6 rad/s.")
 
 # ---------------------------------------------------------------- a) comparación
 S(PageBreak())
 S(Paragraph("a) Comparación y discusión de diferencias y similitudes entre las gráficas", H2))
-story += fig("comparacion_casos123.png", 15, "Figura 7. Casos 1–3 superpuestos contra el ángulo de "
-             "la leva θ (ω = 0.4 rad/s).")
 S(p("<b>Similitudes.</b>"))
 story += li([
-    "En los casos 2, 3 y 4 todas las curvas son periódicas con periodo π/ω: dos ciclos "
-    "subida–bajada por revolución, sin reposos (movimiento tipo subida–retorno–subida–retorno).",
-    "Los casos 2 y 3 tienen <b>exactamente</b> la misma carrera (9 cm = |a − b|) y los mismos "
-    "valores máximos de |v|, |a| y |j| (Figuras 2 y 3). Son la misma elipse girada 90°: sus "
-    "curvas están desfasadas 90° (un cuarto de vuelta), es decir, uno arranca en el radio mínimo "
-    "(15 cm) y el otro en el máximo (24 cm).",
-    "En todos los casos con movimiento se cumple la relación de derivadas: v = 0 en los extremos "
-    "de s; la aceleración es máxima negativa en la «nariz» (s máximo) y el jerk cruza por cero ahí.",
-    "En el caso 4 la curva s(t) tiene la misma forma y la misma amplitud para las tres ω; si se "
-    "grafica contra θ (Figura 9) la posición es idéntica.",
+    "En los casos 2, 3 y 4 las cuatro curvas son periódicas y se repiten dos veces por cada vuelta "
+    "de la leva (periodo π/ω), porque la elipse tiene dos «narices». No hay reposos: el seguidor "
+    "sube y baja continuamente.",
+    "Los casos 2 y 3 (Figuras 2 y 3) muestran la misma amplitud y la misma forma en las cuatro "
+    "gráficas: es la misma elipse girada 90°, con la misma carrera |a − b| = 9 cm. Sólo cambia el "
+    "punto del ciclo en el que arranca el seguidor (radio mínimo de 15 cm o máximo de 24 cm).",
+    "En todas las gráficas con movimiento la velocidad pasa por cero en los extremos de la "
+    "posición, y la aceleración y el jerk tienen sus picos cerca de la nariz de la leva.",
+    "En el caso 4 la amplitud de la posición es la misma para las tres ω (Figuras 4–6): la carrera "
+    "la fija la geometría, no la velocidad.",
 ])
 S(p("<b>Diferencias.</b>"))
 story += li([
-    "<b>Caso 1 (a = b):</b> la leva es un círculo concéntrico; s = 20 cm constante y v, a, j son "
-    "cero. No hay movimiento útil del seguidor (es la referencia nula).",
-    "<b>Caso 2 vs. caso 3:</b> sólo cambia la fase. En el caso 2 (a > b) el seguidor arranca abajo "
-    "(s = 15 cm, θ = 0°) y alcanza la cresta en θ = 90°; en el caso 3 arranca arriba (24 cm) y la "
-    "cresta está en 0° y 180°.",
-    "Las curvas <b>no son senoidales</b>: la velocidad crece despacio y cae bruscamente cerca de la "
-    "nariz; la aceleración tiene un pico negativo fuerte y angosto (−6.0 cm/s² a ω = 0.4) y una zona "
-    "positiva ancha y pequeña (≈ +1.5 a +1.8 cm/s²). El jerk tiene picos de ±6.8 cm/s³ "
-    "concentrados justo antes y después de la nariz.",
-    "<b>Caso 4:</b> al aumentar ω las curvas se comprimen en el tiempo y crecen en amplitud: "
-    "v ∝ ω, a ∝ ω², j ∝ ω³ (Figura 8).",
+    "<b>Caso 1 (a = b, Figura 1):</b> la leva es un círculo concéntrico; las cuatro gráficas son "
+    "líneas rectas en cero. El seguidor no se mueve.",
+    "<b>Forma de las curvas:</b> en los casos 2 y 3 la posición no es una senoide pura; la "
+    "velocidad tiene forma de diente de sierra (cambia lento en un sentido y rápido en el otro), y "
+    "la aceleración y el jerk aparecen como picos angostos separados por tramos casi planos. Esos "
+    "picos coinciden con el paso de la nariz bajo el seguidor.",
+    "<b>Caso 4:</b> al aumentar ω los ciclos se juntan (más ciclos en el mismo tiempo: periodos de "
+    "15.7, 7.9 y 5.2 s) y la velocidad, la aceleración y el jerk crecen de forma notable: con "
+    "ω₃ = 0.6 rad/s (Figura 6) los picos de aceleración y jerk son mucho mayores que con "
+    "ω₁ = 0.2 rad/s (Figura 4), donde casi no se aprecian. Analíticamente v ∝ ω, a ∝ ω² y j ∝ ω³.",
 ])
-story += fig("comparacion_caso4_t.png", 15, "Figura 8. Caso 4: misma leva (a = 24, b = 15) con tres "
-             "velocidades angulares, contra el tiempo.")
-story += fig("comparacion_caso4_theta.png", 15, "Figura 9. Caso 4 contra el ángulo θ: la posición "
-             "coincide; v, a y j sólo se escalan por ω, ω² y ω³.")
 
 # ---------------------------------------------------------------- b) geometría
 nariz = 15**2 / 24

@@ -85,7 +85,7 @@ S(Spacer(1, 8))
 
 # ---------------------------------------------------------------- gráficas por caso
 S(Paragraph("Gráficas por caso", H1))
-S(p("Gráficas obtenidas en el simulador (opción <i>Graph</i>), ≈70 s de simulación por caso. "
+S(p("Gráficas del simulador. "
     "De abajo hacia arriba: posición (azul), velocidad (verde), aceleración (rojo) y jerk (gris) "
     "contra el tiempo, con las escalas propias del simulador."))
 story += fig("sim_caso1.png", 14.5, "Figura 1. Caso 1: a = b = 20, ω = 0.4 rad/s.")
@@ -95,145 +95,58 @@ story += fig("sim_caso4_w1.png", 14.5, "Figura 4. Caso 4: a = 24 > b = 15, ω₁
 story += fig("sim_caso4_w2.png", 14.5, "Figura 5. Caso 4: a = 24 > b = 15, ω₂ = 0.4 rad/s.")
 story += fig("sim_caso4_w3.png", 14.5, "Figura 6. Caso 4: a = 24 > b = 15, ω₃ = 0.6 rad/s.")
 
-# ---------------------------------------------------------------- a) comparación
-S(PageBreak())
+# ---------------------------------------------------------------- a)–f)
+r4 = res[3:]
+w_salto = (9.81 / (24 * (24**2 - 15**2) / 15**2 / 100)) ** 0.5
 S(Paragraph("a) Comparación y discusión de diferencias y similitudes entre las gráficas", H2))
-S(p("<b>Similitudes.</b>"))
 story += li([
-    "En los casos 2, 3 y 4 las cuatro curvas son periódicas y se repiten dos veces por cada vuelta "
-    "de la leva (periodo π/ω), porque la elipse tiene dos «narices». No hay reposos: el seguidor "
-    "sube y baja continuamente.",
-    "Los casos 2 y 3 (Figuras 2 y 3) muestran la misma amplitud y la misma forma en las cuatro "
-    "gráficas: es la misma elipse girada 90°, con la misma carrera |a − b| = 9 cm. Sólo cambia el "
-    "punto del ciclo en el que arranca el seguidor (radio mínimo de 15 cm o máximo de 24 cm).",
-    "En todas las gráficas con movimiento la velocidad pasa por cero en los extremos de la "
-    "posición, y la aceleración y el jerk tienen sus picos cerca de la nariz de la leva.",
-    "En el caso 4 la amplitud de la posición es la misma para las tres ω (Figuras 4–6): la carrera "
-    "la fija la geometría, no la velocidad.",
-])
-S(p("<b>Diferencias.</b>"))
-story += li([
-    "<b>Caso 1 (a = b, Figura 1):</b> la leva es un círculo concéntrico; las cuatro gráficas son "
-    "líneas rectas en cero. El seguidor no se mueve.",
-    "<b>Forma de las curvas:</b> en los casos 2 y 3 la posición no es una senoide pura; la "
-    "velocidad tiene forma de diente de sierra (cambia lento en un sentido y rápido en el otro), y "
-    "la aceleración y el jerk aparecen como picos angostos separados por tramos casi planos. Esos "
-    "picos coinciden con el paso de la nariz bajo el seguidor.",
-    "<b>Caso 4:</b> al aumentar ω los ciclos se juntan (más ciclos en el mismo tiempo: periodos de "
-    "15.7, 7.9 y 5.2 s) y la velocidad, la aceleración y el jerk crecen de forma notable: con "
-    "ω₃ = 0.6 rad/s (Figura 6) los picos de aceleración y jerk son mucho mayores que con "
-    "ω₁ = 0.2 rad/s (Figura 4), donde casi no se aprecian. Analíticamente v ∝ ω, a ∝ ω² y j ∝ ω³.",
+    "<b>Similitudes:</b> en los casos 2, 3 y 4 las curvas son periódicas y se repiten dos veces "
+    "por vuelta (la elipse tiene dos «narices»), sin reposos. Los casos 2 y 3 tienen la misma "
+    "amplitud y forma: es la misma elipse girada 90°, sólo cambia el punto de arranque.",
+    "<b>Diferencias:</b> en el caso 1 (a = b) todas las gráficas son cero: la leva es un círculo y "
+    "el seguidor no se mueve. En el caso 4, al aumentar ω los ciclos se juntan y crecen la "
+    "velocidad, la aceleración y el jerk, aunque la amplitud de la posición es la misma.",
 ])
 
-# ---------------------------------------------------------------- b) geometría
-nariz = 15**2 / 24
-flanco = 24**2 / 15
 S(Paragraph("b) Relación entre la geometría de la leva y los resultados de las gráficas", H2))
 story += li([
-    f"<b>Carrera (levantamiento):</b> s varía entre el semieje menor y el mayor, así que la "
-    f"carrera es h = |a − b|. Con a = b la carrera es cero (caso 1); con 24 y 15 cm es 9 cm. "
-    f"Mientras mayor sea la diferencia entre semiejes, mayores son v, a y j.",
-    "<b>Número de ciclos:</b> la elipse es simétrica respecto a sus dos ejes, por eso tiene dos "
-    "lóbulos (narices) y el seguidor hace dos ciclos por revolución.",
-    "<b>Orientación:</b> qué semieje queda en la dirección del seguidor en θ = 0 sólo define la "
-    "fase inicial (casos 2 vs. 3); la forma de las curvas no cambia.",
-    f"<b>Curvatura del perfil:</b> el radio de curvatura en la nariz es b²/a = {nariz:.2f} cm "
-    f"(punta «aguda») y en el flanco es a²/b = {flanco:.1f} cm (casi plano). La curvatura pronunciada "
-    f"de la nariz produce la desaceleración fuerte y angosta y los picos de jerk; el flanco suave "
-    f"produce la zona ancha de aceleración positiva pequeña. En la nariz, |a| = ω²·a(a² − b²)/b².",
-    "<b>Ángulo de presión:</b> el perfil es más inclinado respecto al radio entre la nariz y el "
-    "flanco; ahí la velocidad es máxima y también el ángulo de presión (mayor empuje lateral sobre "
-    "el seguidor). Una elipse más alargada aumenta este ángulo.",
-    "<b>Seguidor de punta:</b> s es directamente el radio polar del perfil; con seguidor de rodillo "
-    "o plano la curva cambiaría ligeramente (se seguiría la curva de paso).",
+    "La carrera del seguidor es |a − b| (9 cm en los casos 2–4; 0 en el caso 1). A mayor "
+    "diferencia entre semiejes, mayores velocidad, aceleración y jerk.",
+    "Por ser simétrica, la elipse produce dos subidas y dos bajadas por vuelta.",
+    "La zona más curva (nariz) genera los picos de aceleración y jerk; los flancos, casi planos, "
+    "dan tramos suaves.",
 ])
 
-# ---------------------------------------------------------------- c) clasificación
 S(Paragraph("c) Clasificación de las levas según su geometría", H2))
-S(tabla([
-    ["Leva de disco o placa (radial)", "Perfil plano que gira; el seguidor se mueve perpendicular "
-     "al eje. Ej.: excéntrica, elíptica, de corazón, tangencial, de arcos circulares."],
-    ["Leva de cuña (traslación)", "Placa con contorno que se desplaza linealmente; el seguidor "
-     "sube/baja o gira."],
-    ["Leva cilíndrica (de tambor)", "Ranura en la periferia de un cilindro; el seguidor se mueve "
-     "paralelo al eje."],
-    ["Leva de cara / frontal", "Ranura en la cara de un disco; el seguidor de rodillo queda "
-     "atrapado (movimiento positivo)."],
-    ["Leva cónica, esférica, globoidal", "Superficies de revolución con perfil 3-D, para "
-     "seguidores oscilantes en el espacio."],
-], ["Tipo (por forma)", "Descripción"], [5, 11.5], envolver=True))
-S(Spacer(1, 4))
-S(p("Dentro de las levas de disco, por su <b>perfil</b>: circular concéntrica (sin movimiento, "
-    "caso 1), circular excéntrica (movimiento armónico simple, un ciclo por vuelta), <b>elíptica</b> "
-    "(dos ciclos por vuelta, simétrica, sin reposos), de corazón (velocidad constante), tangencial y "
-    "de arcos circulares, y perfiles diseñados (cicloidal, polinomial) que incluyen reposos."))
-S(p("<b>Clasificación de la leva de esta práctica:</b> leva de disco (radial), perfil elíptico, "
-    "doble lóbulo, simétrica, con seguidor de translación radial (en línea con el centro) de punta, "
-    "ciclo subida–retorno–subida–retorno (R-R-R-R) sin reposos. El caso 1 degenera en un disco "
-    "circular concéntrico."))
-
-# ---------------------------------------------------------------- d) trabajo
-W_lev = 2 * 9.81 * 0.09
-S(Paragraph("d) ¿Puede un mecanismo de leva generar trabajo? ¿Cómo se genera?", H2))
-S(p("Sí, pero hay que precisar: la leva <b>no crea</b> energía, la <b>transmite y transforma</b>. "
-    "El motor aplica un par T al árbol de levas; el perfil convierte ese giro en un desplazamiento "
-    "lineal del seguidor. Hay trabajo cuando la fuerza de contacto leva–seguidor actúa a lo largo "
-    "del desplazamiento:"))
-S(Paragraph("W = ∫ F·ds &nbsp;(sobre el seguidor) &nbsp;=&nbsp; ∫ T·dθ &nbsp;(en el árbol), "
-            "&nbsp;&nbsp; P = T·ω = F·v", EQ))
 story += li([
-    "Durante la <b>subida</b> la leva empuja al seguidor contra su carga (peso, resorte, presión de "
-    "un pistón, válvula): la leva hace trabajo positivo sobre el seguidor.",
-    "Durante el <b>retorno</b> el resorte o la gravedad devuelven el seguidor; la energía almacenada "
-    "regresa a la leva (si la carga es conservativa) o se disipa en la carga útil.",
-    "Sin carga externa (como en el simulador, sin masa ni resortes) el trabajo neto en un ciclo es "
-    "cero: sólo hay movimiento. Con a = b no hay desplazamiento, por lo tanto W = 0 aunque la leva "
-    "gire.",
-    f"Ejemplo: si en el caso 2 el seguidor levanta una carga de 2 kg, cada subida de 9 cm requiere "
-    f"W = m·g·h = 2·9.81·0.09 ≈ {W_lev:.2f} J; por vuelta hay dos subidas ≈ {2 * W_lev:.2f} J, "
-    f"que el motor entrega como un par medio ≈ {2 * W_lev / (2 * 3.1416):.2f} N·m.",
+    "<b>De disco o placa:</b> perfil plano que gira; el seguidor se mueve perpendicular al eje "
+    "(circular, excéntrica, elíptica, de corazón, tangencial).",
+    "<b>De cuña:</b> placa que se desplaza en línea recta.",
+    "<b>Cilíndrica o de tambor:</b> ranura en un cilindro; el seguidor se mueve paralelo al eje.",
+    "<b>De cara, cónica, esférica o globoidal:</b> perfiles en superficies frontales o 3-D.",
+])
+S(p("La leva de la práctica es de disco, elíptica, de doble lóbulo y con seguidor radial de punta."))
+
+S(Paragraph("d) ¿Puede un mecanismo de leva generar un trabajo? ¿Cómo se genera?", H2))
+S(p("Sí, aunque no crea energía: transmite la del motor. El par del árbol hace girar la leva y su "
+    "perfil empuja al seguidor; hay trabajo cuando esa fuerza actúa a lo largo del "
+    "desplazamiento, W = ∫F·ds (potencia P = T·ω). Si no hay carga sobre el seguidor o no hay "
+    "desplazamiento (a = b), el trabajo útil es cero."))
+
+S(Paragraph("e) ¿Qué modificarías para que se produzca un trabajo?", H2))
+story += li([
+    "Usar a ≠ b (y aumentar |a − b|) para que exista carrera.",
+    "Conectar el seguidor a una carga: resorte, válvula, pistón o prensa.",
+    "Agregar un resorte de retorno y un seguidor de rodillo para reducir pérdidas por fricción.",
 ])
 
-# ---------------------------------------------------------------- e) modificaciones
-S(Paragraph("e) ¿Qué modificarías para que se produzca un trabajo (útil)?", H2))
-story += li([
-    "<b>Tener a ≠ b</b> (y aumentar |a − b|) para que exista carrera; con a = b no hay "
-    "desplazamiento y no hay trabajo.",
-    "<b>Acoplar una carga al seguidor</b>: un resorte de retorno, una válvula, un pistón de bomba, "
-    "una prensa o un punzón. Sin una fuerza resistente sobre el seguidor no se realiza trabajo útil.",
-    "<b>Dar masa al seguidor y un resorte</b> que mantenga el contacto; la energía se almacena en la "
-    "subida y se libera en la bajada.",
-    "<b>Usar un seguidor de rodillo</b> y lubricación para reducir la fricción (menos trabajo perdido) "
-    "y, si se requiere, rediseñar el perfil para incluir <b>reposos</b> (ej. abrir y sostener una "
-    "válvula) o un perfil cicloidal con menor jerk.",
-    "<b>Ajustar ω</b> según la potencia requerida (P = T·ω), cuidando que las fuerzas de inercia "
-    "∝ ω² no provoquen separación (ver inciso f).",
-])
-
-# ---------------------------------------------------------------- f) ω
-w_salto = (9.81 / (24 * (24**2 - 15**2) / 15**2 / 100)) ** 0.5
-S(Paragraph("f) ¿Cómo afecta la velocidad angular a la dinámica del seguidor?", H2))
-r4 = res[3:]
-story += li([
-    "La posición en función del ángulo, s(θ), <b>no depende de ω</b>: la geometría fija la carrera "
-    "(9 cm en el caso 4 para las tres velocidades).",
-    "Lo que cambia es el tiempo: el periodo del seguidor es π/ω "
-    f"({f2(r4[0]['periodo'])}, {f2(r4[1]['periodo'])} y {f2(r4[2]['periodo'])} s).",
-    f"Las derivadas escalan con potencias de ω: v ∝ ω, a ∝ ω², j ∝ ω³. Al triplicar ω de 0.2 a "
-    f"0.6 rad/s: |v|máx pasa de {f2(r4[0]['vmax'])} a {f2(r4[2]['vmax'])} cm/s (×3), |a|máx de "
-    f"{f2(r4[0]['amax'])} a {f2(r4[2]['amax'])} cm/s² (×9) y |j|máx de {f2(r4[0]['jmax'])} a "
-    f"{f2(r4[2]['jmax'])} cm/s³ (×27).",
-    "Dinámicamente la fuerza de inercia del seguidor es F = m·a ∝ ω²: a mayor ω, mayores cargas de "
-    "contacto, mayor desgaste, ruido y vibración; el jerk ∝ ω³ excita vibraciones del tren.",
-    f"<b>Salto (separación) del seguidor:</b> en la nariz la aceleración es negativa; si m·|a| supera "
-    f"la fuerza que lo mantiene en contacto (resorte + peso), el seguidor se despega. Sólo con "
-    f"gravedad, para esta leva ocurre cuando ω²·a(a² − b²)/b² > g, es decir ω > {w_salto:.1f} rad/s "
-    f"(≈ {w_salto * 60 / (2 * 3.1416):.0f} rpm). Por eso a altas velocidades se requiere un resorte "
-    f"más rígido o una leva de ranura (cierre de forma).",
-    "Invertir el sentido de giro sólo invierte el signo de v y j; la posición y la aceleración "
-    "quedan igual porque la elipse es simétrica.",
-])
-
+S(Paragraph("f) ¿Cómo afecta la velocidad angular a la dinámica de un seguidor?", H2))
+S(p(f"La posición no depende de ω, pero el movimiento ocurre más rápido: v ∝ ω, a ∝ ω² y j ∝ ω³. "
+    f"Al triplicar ω (0.2 → 0.6 rad/s) la velocidad máxima pasa de {r4[0]['vmax']:.2f} a "
+    f"{r4[2]['vmax']:.2f} cm/s, la aceleración de {r4[0]['amax']:.2f} a {r4[2]['amax']:.2f} cm/s² "
+    f"y el jerk de {r4[0]['jmax']:.2f} a {r4[2]['jmax']:.2f} cm/s³. Esto aumenta las fuerzas de "
+    f"inercia (F = m·a), el desgaste y la vibración; si la ω es muy alta (≈ {w_salto:.1f} rad/s "
+    f"para esta leva sin resorte) el seguidor puede despegarse de la leva."))
 
 
 def pie(canvas, doc):

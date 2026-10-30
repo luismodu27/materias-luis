@@ -236,7 +236,30 @@ P("En los motores de 4 tiempos, el árbol de levas gira a la mitad de la velocid
 P("Tipo de mecanismo elegido: leva de disco (radial) con seguidor de rodillo de traslación, en línea "
   "(sin excentricidad), con cierre por fuerza (resorte).")
 
-H1("2. Imagen del prototipo")
+H1("2. Clasificación general de levas y seguidores")
+P("Una leva es un elemento que, al girar u oscilar, transmite un movimiento definido a otro elemento llamado "
+  "seguidor, que permanece en contacto con ella. Se clasifican así:")
+tb = doc.add_table(rows=1, cols=3); tb.style = "Light Grid Accent 1"; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+for c, txt in zip(tb.rows[0].cells, ["Criterio", "Tipos", "En este proyecto"]): c.text = txt
+for fila in [
+    ("Forma de la leva", "De disco o radial, de cuña (traslación), cilíndrica o de tambor, de cara (frontal), conjugada, globoidal", "De disco (radial)"),
+    ("Movimiento del seguidor", "De traslación (reciprocante) u oscilante (pivotado)", "De traslación"),
+    ("Forma del seguidor", "De cuchilla (punta), de rodillo, de cara plana, de cara esférica (hongo)", "De rodillo"),
+    ("Posición del seguidor", "En línea (radial) o excéntrico (descentrado)", "En línea, e = 0"),
+    ("Cierre del contacto", "Por fuerza (resorte o gravedad) o por forma (ranura o leva conjugada)", "Por fuerza (resorte)"),
+    ("Tipo de movimiento programado", "Subida–detenimiento–bajada–detenimiento (SDBD), SDB, SB; leyes: velocidad constante, armónico simple, parabólico, cicloidal, polinomial", "SDBD con ley cicloidal")]:
+    c = tb.add_row().cells
+    for cc, vv in zip(c, fila):
+        cc.text = vv
+        for pp in cc.paragraphs:
+            for r_ in pp.runs: r_.font.size = Pt(9)
+P("")
+P("Diseño de levas — procedimiento general: (1) definir la aplicación y el movimiento requerido del seguidor; "
+  "(2) dividir el giro de 360° en segmentos (subida, detenimientos, bajada) y elegir la ley de movimiento; "
+  "(3) trazar el diagrama de desplazamiento s–θ; (4) elegir el círculo base y el tipo de seguidor; "
+  "(5) trazar el perfil por el método de inversión; (6) verificar ángulo de presión y radio de curvatura.")
+
+H1("3. Imagen del prototipo")
 IMG("4_prototipo.png", 15.5, "Figura 1. Modelo del prototipo en dos posiciones: válvula cerrada (θ = 0°) y abierta (θ = 150°).")
 P("Nota: sustituir/agregar aquí la fotografía del prototipo físico construido por el equipo.", i=True)
 P("Construcción del prototipo", b=True)
@@ -253,7 +276,7 @@ for x in ["Base y poste: MDF o triplay de 3–6 mm (base 22 × 10 cm, poste de 2
           "Válvula: tapa de botella o disco de cartón en la parte superior para visualizar la apertura."]:
     doc.add_paragraph(x, style="List Bullet")
 
-H1("3. Especificaciones de diseño")
+H1("4. Especificaciones de diseño")
 spec = [("Radio del círculo base, Rb", f"{Rb:.0f} mm"),
         ("Radio del rodillo, rr", f"{rr:.0f} mm"),
         ("Radio del círculo primario, R0 = Rb + rr", f"{R0:.0f} mm"),
@@ -274,7 +297,7 @@ P("Se eligió movimiento cicloidal porque su aceleración inicia y termina en ce
 P("s(θ) = h · [ θ/β − (1/2π)·sen(2πθ/β) ],   con β = 120°", al=WD_ALIGN_PARAGRAPH.CENTER, b=True)
 P("y para la bajada s(θ) = h − h·[ (θ−180°)/β − (1/2π)·sen(2π(θ−180°)/β) ].")
 
-H1("4. Diagrama de desplazamiento")
+H1("5. Diagrama de desplazamiento")
 IMG("1_diagrama_desplazamiento.png", 16.5, "Figura 2. Diagrama de desplazamiento s–θ del seguidor (divisiones cada 15°).")
 P("Tabla de valores (cada 15°):", b=True)
 tb = doc.add_table(rows=1, cols=6); tb.style = "Light Grid Accent 1"; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -294,7 +317,7 @@ P(f"Resultados: velocidad máxima del seguidor = {vmax:.1f} mm/s; aceleración m
   f"radio de curvatura mínimo de la curva de paso = {rho_min:.1f} mm (> rr = {rr:.0f} mm, por lo que no hay "
   "socavado del perfil).")
 
-H1("5. Nuevo diseño de leva y seguidor")
+H1("6. Nuevo diseño de leva y seguidor")
 P("A partir del diagrama de desplazamiento se trazó el perfil de la leva por el método de inversión: se fija "
   "la leva y se hace girar el seguidor alrededor de ella en sentido contrario. En cada división de 15° se "
   "mide, sobre la línea radial, la distancia R = R0 + s(θ) para ubicar el centro del rodillo (curva de paso); "
@@ -310,7 +333,7 @@ for x in ["Seguidor de rodillo: cambia la fricción de deslizamiento por rodadur
     doc.add_paragraph(x, style="List Bullet")
 P("La plantilla a escala 1:1 para recortar la leva se entrega en el archivo plantilla_leva_1a1.pdf.", i=True)
 
-H1("6. Conclusiones")
+H1("7. Conclusiones")
 P("El perfil de la leva es una consecuencia directa del diagrama de desplazamiento: cada punto de la curva "
   "s–θ se convierte en un radio del perfil (R = R0 + s). Las zonas de detenimiento producen arcos de "
   "círculo concéntricos (Rb y Rb + h), mientras que las zonas de subida y bajada producen el 'lóbulo' de la "

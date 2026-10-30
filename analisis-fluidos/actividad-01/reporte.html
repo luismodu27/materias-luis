@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actividad 1 – Principio de Pascal en la Ingeniería Mecatrónica</title>
+<style>
+  @page { size: Letter; margin: 2.2cm 2.2cm 2.2cm 2.5cm; }
+  :root { --azul: #1f3b73; --azul2: #2f5ea8; --gris: #555; --fondo: #eef3fb; }
+  body { font-family: "Liberation Serif", "DejaVu Serif", serif; font-size: 11.5pt; line-height: 1.5; color: #111; text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4 { font-family: "Liberation Sans", "DejaVu Sans", sans-serif; color: var(--azul); text-align: left; break-after: avoid; }
+  h1 { font-size: 17pt; border-bottom: 2px solid var(--azul); padding-bottom: 4px; margin-top: 0; }
+  h2 { font-size: 13.5pt; margin-top: 18px; }
+  h3 { font-size: 12pt; margin-top: 14px; color: var(--azul2); }
+  p { margin: 6px 0; }
+  .salto { break-before: page; }
+  /* Portada */
+  .portada { height: 23cm; display: flex; flex-direction: column; text-align: center; font-family: "Liberation Sans", sans-serif; }
+  .portada .inst { font-size: 15pt; font-weight: bold; color: var(--azul); margin-top: 0.5cm; }
+  .portada .carrera { font-size: 12pt; color: var(--gris); margin-top: 4px; }
+  .portada .barra { height: 6px; background: linear-gradient(90deg, var(--azul), var(--azul2)); margin: 0.8cm 0; }
+  .portada .asig { font-size: 13pt; margin: 2px 0; }
+  .portada .titulo { font-size: 20pt; font-weight: bold; color: var(--azul); margin: 1cm 0 0.3cm; line-height: 1.25; }
+  .portada .sub { font-size: 12.5pt; color: var(--gris); }
+  .portada table { margin: 1cm auto 0; border-collapse: collapse; font-size: 11pt; width: 85%; }
+  .portada th, .portada td { border: 1px solid #9aa9c6; padding: 6px 8px; text-align: left; }
+  .portada th { background: var(--fondo); color: var(--azul); }
+  .portada .datos { margin-top: auto; font-size: 11.5pt; line-height: 1.8; }
+  /* Índice */
+  .toc { list-style: none; padding: 0; font-family: "Liberation Sans", sans-serif; font-size: 11pt; }
+  .toc li { display: flex; align-items: baseline; margin: 5px 0; }
+  .toc li.n2 { padding-left: 1.2em; font-size: 10.5pt; }
+  .toc li.n3 { padding-left: 2.4em; font-size: 10pt; color: #333; }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc .dots { flex: 1; border-bottom: 1px dotted #888; margin: 0 6px; transform: translateY(-4px); }
+  /* Ecuaciones y cajas */
+  .eq { display: flex; justify-content: center; align-items: center; margin: 10px 0; font-family: "Liberation Serif", serif; font-size: 13pt; font-style: italic; position: relative; break-inside: avoid; }
+  .eq .num { position: absolute; right: 0; font-style: normal; font-size: 11pt; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; }
+  .frac > span:first-child { border-bottom: 1px solid #000; padding: 0 3px; }
+  .ejemplo { background: var(--fondo); border-left: 4px solid var(--azul2); padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .ejemplo b.t { color: var(--azul); font-family: "Liberation Sans", sans-serif; }
+  .nota { border: 1px solid #c9d4e8; padding: 6px 10px; font-size: 10.5pt; background: #fafcff; margin: 8px 0; }
+  figure { text-align: center; margin: 12px 0; break-inside: avoid; }
+  figcaption { font-size: 10pt; color: var(--gris); font-style: italic; margin-top: 4px; }
+  /* Tablas */
+  table.t { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 8px 0; text-align: left; line-height: 1.35; }
+  table.t th { background: var(--azul); color: #fff; padding: 5px; font-family: "Liberation Sans", sans-serif; }
+  table.t td { border: 1px solid #b7c3da; padding: 4px 5px; vertical-align: top; }
+  table.t tr:nth-child(even) td { background: #f4f7fc; }
+  table.t td:first-child { font-weight: bold; color: var(--azul); }
+  table.t tr { break-inside: avoid; }
+  .cap { font-size: 10pt; color: var(--gris); font-style: italic; text-align: center; margin-bottom: 4px; }
+  ul, ol { margin: 4px 0 6px; padding-left: 1.4em; }
+  li { margin: 2px 0; }
+  .biblio p { padding-left: 2em; text-indent: -2em; text-align: left; font-size: 10.8pt; }
+  .conc h3 { margin-bottom: 2px; }
+  .ph { background: #fff4c2; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<section class="portada">
+  <div class="inst">Tecnológico Nacional de México</div>
+  <div class="carrera">Ingeniería Mecatrónica</div>
+  <div class="barra"></div>
+  <div class="asig"><b>Asignatura:</b> Análisis de Fluidos</div>
+  <div class="asig"><b>Unidad 2:</b> Principios de Hidrostática</div>
+  <div class="titulo">Actividad # 1:<br>Principio de Pascal en la Ingeniería Mecatrónica</div>
+  <div class="sub">Reporte de investigación documental</div>
+
+  <table>
+    <tr><th style="width:62%">Nombre completo del integrante</th><th>Número de control</th></tr>
+    <tr><td class="ph">[Nombre completo – Integrante 1]</td><td class="ph">[No. de control]</td></tr>
+    <tr><td class="ph">[Nombre completo – Integrante 2]</td><td class="ph">[No. de control]</td></tr>
+    <tr><td class="ph">[Nombre completo – Integrante 3]</td><td class="ph">[No. de control]</td></tr>
+    <tr><td class="ph">[Nombre completo – Integrante 4]</td><td class="ph">[No. de control]</td></tr>
+  </table>
+
+  <div class="datos">
+    <b>Número de equipo:</b> <span class="ph">[X]</span> &nbsp;&nbsp;|&nbsp;&nbsp; <b>Grupo:</b> <span class="ph">[GRUPO]</span><br>
+    <b>Semestre:</b> 2026 – 2<br>
+    <b>Fecha de entrega:</b> 03 de noviembre de 2026
+  </div>
+</section>
+
+<!-- ============================ ÍNDICE ============================ -->
+<section class="salto">
+  <h1>Índice</h1>
+  <ul class="toc">
+    <li class="n1"><a href="#intro">1. Introducción</a><span class="dots"></span><span>{{p:intro}}</span></li>
+    <li class="n1"><a href="#p1">2. Pregunta 1: El principio de Pascal en sistemas mecatrónicos</a><span class="dots"></span><span>{{p:p1}}</span></li>
+    <li class="n2"><a href="#p1-1">2.1 Fundamento teórico del principio de Pascal</a><span class="dots"></span><span>{{p:p1-1}}</span></li>
+    <li class="n2"><a href="#p1-2">2.2 Aplicaciones en sistemas hidráulicos industriales</a><span class="dots"></span><span>{{p:p1-2}}</span></li>
+    <li class="n2"><a href="#p1-3">2.3 Integración con sensores, electroválvulas, actuadores y controladores</a><span class="dots"></span><span>{{p:p1-3}}</span></li>
+    <li class="n2"><a href="#p1-4">2.4 Ejemplos de sistemas mecatrónicos</a><span class="dots"></span><span>{{p:p1-4}}</span></li>
+    <li class="n2"><a href="#p1-5">2.5 Beneficios y limitaciones frente a otras alternativas</a><span class="dots"></span><span>{{p:p1-5}}</span></li>
+    <li class="n1"><a href="#p2">3. Pregunta 2: Manómetros en U simples y diferenciales</a><span class="dots"></span><span>{{p:p2}}</span></li>
+    <li class="n2"><a href="#p2-1">3.1 Principio físico: equilibrio hidrostático</a><span class="dots"></span><span>{{p:p2-1}}</span></li>
+    <li class="n2"><a href="#p2-2">3.2 Funcionamiento y componentes</a><span class="dots"></span><span>{{p:p2-2}}</span></li>
+    <li class="n2"><a href="#p2-3">3.3 Presión manométrica vs. diferencia de presión</a><span class="dots"></span><span>{{p:p2-3}}</span></li>
+    <li class="n2"><a href="#p2-4">3.4 Relación altura – densidad – presión</a><span class="dots"></span><span>{{p:p2-4}}</span></li>
+    <li class="n2"><a href="#p2-5">3.5 Aplicaciones y ejemplos en equipos mecatrónicos</a><span class="dots"></span><span>{{p:p2-5}}</span></li>
+    <li class="n1"><a href="#p3">4. Pregunta 3: Selección de manómetros analógicos, digitales y de columna líquida</a><span class="dots"></span><span>{{p:p3}}</span></li>
+    <li class="n2"><a href="#p3-1">4.1 Principio de funcionamiento de cada instrumento</a><span class="dots"></span><span>{{p:p3-1}}</span></li>
+    <li class="n2"><a href="#p3-2">4.2 Análisis por criterio técnico</a><span class="dots"></span><span>{{p:p3-2}}</span></li>
+    <li class="n2"><a href="#p3-3">4.3 Tabla comparativa</a><span class="dots"></span><span>{{p:p3-3}}</span></li>
+    <li class="n2"><a href="#p3-4">4.4 Criterios de selección recomendados</a><span class="dots"></span><span>{{p:p3-4}}</span></li>
+    <li class="n1"><a href="#conc">5. Conclusiones</a><span class="dots"></span><span>{{p:conc}}</span></li>
+    <li class="n1"><a href="#bib">6. Bibliografía</a><span class="dots"></span><span>{{p:bib}}</span></li>
+  </ul>
+</section>
+
+<!-- ============================ INTRODUCCIÓN ============================ -->
+<section class="salto">
+<h1 id="intro">1. Introducción</h1>
+<p>La Ingeniería Mecatrónica integra mecánica, electrónica, control e informática para diseñar sistemas capaces de medir, decidir y actuar. En una gran parte de estos sistemas la energía se transmite o se controla por medio de un fluido: aceite en una prensa o en el brazo de una excavadora, aire comprimido en una línea de ensamble, agua en un circuito de enfriamiento o refrigerante en un sistema de climatización. En todos ellos la <b>presión</b> es la variable que relaciona la fuerza disponible con el área sobre la que actúa, y por eso es una de las magnitudes más importantes que un ingeniero mecatrónico debe comprender, controlar y medir.</p>
+<p>La presión se define como la fuerza normal por unidad de área, <i>p = F/A</i>, y en el Sistema Internacional se expresa en pascales (1 Pa = 1 N/m²). En la industria también son comunes el bar (1 bar = 100 kPa), el psi (1 psi ≈ 6.895 kPa), los milímetros de columna de mercurio (1 mmHg ≈ 133.3 Pa) y los milímetros de columna de agua (1 mmH₂O ≈ 9.81 Pa). Además, es importante distinguir entre <b>presión absoluta</b> (referida al vacío), <b>presión manométrica</b> (referida a la atmósfera local) y <b>presión diferencial</b> (diferencia entre dos puntos del sistema):</p>
+<div class="eq">p<sub>abs</sub> = p<sub>atm</sub> + p<sub>man</sub><span class="num">(1)</span></div>
+<p>El <b>principio de Pascal</b> explica por qué un fluido confinado puede multiplicar fuerzas y transmitirlas a distancia, lo cual es la base de toda la hidráulica de potencia. Por otro lado, la <b>medición de la presión</b> es indispensable para que un sistema mecatrónico funcione de forma segura y eficiente: los sensores de presión cierran lazos de control de fuerza, detectan sobrecargas, informan el estado de filtros, permiten estimar caudales y alimentan sistemas de mantenimiento predictivo. Medir mal significa controlar mal: un transductor mal seleccionado puede provocar un producto defectuoso, un paro de línea o un accidente.</p>
+<p>Este reporte se desarrolla a partir de tres preguntas de investigación. La primera analiza cómo se aplica el principio de Pascal en el diseño y funcionamiento de sistemas mecatrónicos. La segunda explica el funcionamiento de los manómetros en U simples y diferenciales, cuya operación se basa en el equilibrio hidrostático de una columna de líquido. La tercera compara los manómetros analógicos, digitales y de columna líquida para establecer criterios técnicos de selección. Se incluyen ecuaciones, ejemplos numéricos resueltos por el equipo y una tabla comparativa que resume los criterios de selección.</p>
+</section>
+
+<!-- ============================ PREGUNTA 1 ============================ -->
+<section class="salto">
+<h1 id="p1">2. Pregunta 1: ¿Cómo se aplica el principio de Pascal en el diseño y funcionamiento de los sistemas mecatrónicos?</h1>
+
+<h2 id="p1-1">2.1 Fundamento teórico del principio de Pascal</h2>
+<p>Blaise Pascal (1623–1662) estableció que <b>“un cambio de presión aplicado a un fluido incompresible encerrado en un recipiente se transmite sin disminución a cada punto del fluido y a las paredes del recipiente”</b>. Este enunciado se deriva de la ecuación fundamental de la hidrostática. Para un fluido en reposo, el equilibrio de fuerzas sobre un elemento diferencial produce:</p>
+<div class="eq"><span class="frac"><span>dp</span><span>dz</span></span> = −ρg &nbsp;&nbsp;⟹&nbsp;&nbsp; p<sub>2</sub> − p<sub>1</sub> = −ρg (z<sub>2</sub> − z<sub>1</sub>)<span class="num">(2)</span></div>
+<p>donde ρ es la densidad del fluido, <i>g</i> la aceleración de la gravedad y <i>z</i> la elevación. La ecuación (2) muestra que la diferencia de presión entre dos puntos depende únicamente de su diferencia de alturas. Por lo tanto, si en un punto del fluido la presión aumenta en Δp (por ejemplo, al empujar un émbolo), la diferencia entre ese punto y cualquier otro no cambia; en consecuencia, <b>todos los puntos experimentan el mismo incremento Δp</b>. Ésa es la esencia del principio de Pascal.</p>
+<p>En los sistemas hidráulicos industriales las presiones de trabajo son de 50 a 350 bar, mientras que el término ρgh para una diferencia de altura de 1 m de aceite (ρ ≈ 870 kg/m³) es apenas 0.085 bar. Por eso en el diseño se considera que <b>la presión es prácticamente uniforme en todo el fluido confinado</b>, y la fuerza en cualquier superficie es simplemente:</p>
+<div class="eq">F = p · A<span class="num">(3)</span></div>
+<h3>Multiplicación de fuerza: la prensa hidráulica</h3>
+<p>Si dos émbolos de áreas A<sub>1</sub> y A<sub>2</sub> están conectados por el mismo fluido, la presión es la misma en ambos:</p>
+<div class="eq">p = <span class="frac"><span>F<sub>1</sub></span><span>A<sub>1</sub></span></span> = <span class="frac"><span>F<sub>2</sub></span><span>A<sub>2</sub></span></span> &nbsp;&nbsp;⟹&nbsp;&nbsp; F<sub>2</sub> = F<sub>1</sub> <span class="frac"><span>A<sub>2</sub></span><span>A<sub>1</sub></span></span><span class="num">(4)</span></div>
+<p>Como el fluido es prácticamente incompresible, el volumen desplazado se conserva (A<sub>1</sub>·s<sub>1</sub> = A<sub>2</sub>·s<sub>2</sub>). Así, lo que se gana en fuerza se pierde en desplazamiento, y el trabajo se conserva (F<sub>1</sub>s<sub>1</sub> = F<sub>2</sub>s<sub>2</sub>, sin considerar pérdidas). El principio de Pascal no “crea” energía: es una <b>palanca hidráulica</b>.</p>
+
+<figure>
+<svg width="460" height="200" viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans" font-size="12">
+  <rect x="60" y="150" width="340" height="30" fill="#9cc3e6" stroke="#1f3b73" stroke-width="2"/>
+  <rect x="60" y="80" width="40" height="70" fill="#9cc3e6" stroke="#1f3b73" stroke-width="2"/>
+  <rect x="280" y="100" width="120" height="50" fill="#9cc3e6" stroke="#1f3b73" stroke-width="2"/>
+  <rect x="62" y="70" width="36" height="12" fill="#555"/>
+  <rect x="282" y="90" width="116" height="12" fill="#555"/>
+  <line x1="80" y1="20" x2="80" y2="66" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="340" y1="86" x2="340" y2="30" stroke="#c0392b" stroke-width="3" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+  <text x="90" y="35">F₁ (pequeña)</text><text x="110" y="85">A₁</text>
+  <text x="350" y="45">F₂ = F₁·A₂/A₁</text><text x="410" y="125">A₂</text>
+  <text x="170" y="170">p = constante en todo el fluido</text>
+</svg>
+<figcaption>Figura 1. Esquema de la prensa hidráulica (elaboración propia).</figcaption>
+</figure>
+
+<div class="ejemplo"><b class="t">Ejemplo 1 – Prensa hidráulica de taller.</b> Un operador aplica F<sub>1</sub> = 200 N sobre un émbolo de 2 cm de diámetro; el émbolo de salida mide 10 cm de diámetro.<br>
+A<sub>1</sub> = π(0.02)²/4 = 3.142×10⁻⁴ m² &nbsp;→&nbsp; p = 200 / 3.142×10⁻⁴ = <b>636.6 kPa ≈ 6.4 bar</b><br>
+F<sub>2</sub> = F<sub>1</sub>(A<sub>2</sub>/A<sub>1</sub>) = 200 (10/2)² = <b>5 000 N</b> (ventaja mecánica de 25).<br>
+Si el émbolo pequeño baja 10 cm, el grande sube s<sub>2</sub> = 10 cm / 25 = <b>0.4 cm</b>. El trabajo es 200 N × 0.10 m = 20 J en ambos lados.</div>
+
+<h2 id="p1-2">2.2 Aplicaciones en sistemas hidráulicos de máquinas industriales</h2>
+<p>Un circuito hidráulico típico consta de: (1) depósito, (2) bomba accionada por motor eléctrico, que entrega caudal; (3) válvula de alivio, que limita la presión máxima; (4) válvulas direccionales, de flujo y de presión; (5) actuadores (cilindros o motores hidráulicos); (6) filtros, enfriadores y acumuladores; y (7) tuberías y mangueras. Es importante aclarar que <b>la bomba genera caudal, no presión</b>: la presión aparece cuando el fluido encuentra resistencia (la carga), y gracias al principio de Pascal esa presión se transmite a todo el circuito.</p>
+<ul>
+  <li><b>Actuadores lineales (cilindros).</b> La fuerza de avance es F = p·A<sub>pistón</sub> y la de retroceso F = p·(A<sub>pistón</sub> − A<sub>vástago</sub>). La velocidad depende del caudal: v = Q/A.</li>
+  <li><b>Motores hidráulicos.</b> Convierten presión y caudal en par y velocidad: T = Δp·V<sub>g</sub>/(2π), donde V<sub>g</sub> es el desplazamiento por revolución.</li>
+  <li><b>Prensas.</b> Prensas de troquelado, estampado, inyección de plástico y forja usan cilindros de gran diámetro para generar cientos o miles de toneladas con bombas relativamente pequeñas.</li>
+  <li><b>Elevadores.</b> Elevadores de autos, plataformas de tijera, montacargas y elevadores hidráulicos de edificios bajos aprovechan la multiplicación de fuerza y la capacidad de sostener la carga cerrando una válvula.</li>
+  <li><b>Sistemas de sujeción.</b> En máquinas CNC, los chucks, prensas de banco y fixtures hidráulicos sujetan piezas con una fuerza uniforme y repetible; varios puntos de sujeción alimentados por la misma línea reciben exactamente la misma presión.</li>
+  <li><b>Equipos automatizados.</b> Robots hidráulicos de alta carga, simuladores de movimiento, mesas de ensayo, maquinaria agrícola y de construcción, frenos y dirección asistida de vehículos.</li>
+</ul>
+
+<div class="ejemplo"><b class="t">Ejemplo 2 – Dimensionamiento de un cilindro de una prensa.</b> Cilindro de diámetro interior D = 50 mm, vástago d = 28 mm, presión de trabajo p = 100 bar = 10 MPa y caudal de la bomba Q = 10 L/min.<br>
+A<sub>pistón</sub> = π(0.05)²/4 = 1.963×10⁻³ m² → F<sub>avance</sub> = 10×10⁶ × 1.963×10⁻³ = <b>19.6 kN (≈ 2 t)</b><br>
+A<sub>anular</sub> = π(0.05² − 0.028²)/4 = 1.348×10⁻³ m² → F<sub>retroceso</sub> = <b>13.5 kN</b><br>
+Q = 10 L/min = 1.667×10⁻⁴ m³/s → v<sub>avance</sub> = Q/A = <b>0.085 m/s</b>; v<sub>retroceso</sub> = <b>0.124 m/s</b><br>
+Potencia hidráulica: P = p·Q = 10×10⁶ × 1.667×10⁻⁴ = <b>1.67 kW</b>. Con eficiencia global de 85 %, el motor eléctrico debe ser de al menos ≈ 2 kW.</div>
+
+<h2 id="p1-3">2.3 Integración de componentes hidráulicos con sensores, electroválvulas, actuadores y controladores electrónicos</h2>
+<p>Lo que convierte un sistema hidráulico en un <b>sistema mecatrónico</b> es la integración con electrónica y control. La arquitectura típica es la de un lazo cerrado:</p>
+<p style="text-align:center;font-family:'Liberation Sans';font-size:10.5pt;"><b>Referencia (PLC/HMI) → Controlador → Driver/amplificador → Electroválvula → Actuador → Proceso → Sensor de presión/posición → Controlador</b></p>
+<ul>
+  <li><b>Sensores y transductores de presión.</b> Convierten la presión en una señal eléctrica (0–10 V, 4–20 mA, IO-Link, CANopen). Como la fuerza de un cilindro es F = p·A, medir la presión en ambas cámaras permite <b>estimar la fuerza sin una celda de carga</b>: F = p<sub>A</sub>A<sub>A</sub> − p<sub>B</sub>A<sub>B</sub>. Los presostatos (interruptores de presión) entregan una señal digital cuando se rebasa un umbral.</li>
+  <li><b>Electroválvulas.</b> Las válvulas direccionales on/off (por ejemplo 4/3 con centro cerrado) controlan el sentido del movimiento; las válvulas <b>proporcionales</b> y <b>servoválvulas</b> regulan caudal o presión de forma continua en función de una corriente o tensión de mando, lo cual permite controlar posición, velocidad y fuerza con precisión.</li>
+  <li><b>Actuadores con retroalimentación.</b> Cilindros con sensores de posición integrados (magnetostrictivos, LVDT o encoders lineales) permiten un control de posición en lazo cerrado de alta precisión.</li>
+  <li><b>Controladores electrónicos.</b> PLC, microcontroladores o tarjetas de control de ejes ejecutan algoritmos PID o de control fuerza/posición, gestionan secuencias y supervisan alarmas (sobrepresión, filtro tapado, temperatura alta).</li>
+  <li><b>Bombas de velocidad variable.</b> Un variador de frecuencia ajusta la velocidad del motor según la demanda medida por el sensor de presión, lo que reduce significativamente el consumo energético.</li>
+</ul>
+
+<div class="ejemplo"><b class="t">Ejemplo 3 – Señal de un transmisor de presión.</b> Un transmisor de 0–250 bar con salida 4–20 mA está conectado a una entrada analógica de 12 bits del PLC. La relación es lineal:<br>
+<span style="display:block;text-align:center;font-style:italic;">I = 4 mA + 16 mA · (p / 250 bar)</span>
+Para p = 100 bar: I = 4 + 16(0.4) = <b>10.4 mA</b>. La resolución del convertidor es 250 bar / 4096 ≈ <b>0.061 bar</b> por cuenta. Si el cilindro del Ejemplo 2 trabaja a 100 bar, el PLC puede calcular la fuerza en tiempo real como F = p·A ≈ 19.6 kN y detener la prensa si rebasa un límite programado. Una señal menor a 3.6 mA indica cable roto (ventaja del lazo 4–20 mA, “cero vivo”).</div>
+
+<h2 id="p1-4">2.4 Ejemplos de sistemas mecatrónicos en los que la transmisión de presión contribuye al movimiento, la fuerza o el control de un proceso</h2>
+<ol>
+  <li><b>Prensa servohidráulica de estampado.</b> Un PLC controla una válvula proporcional y lee un transductor de presión y un sensor de posición. El sistema controla la curva fuerza–desplazamiento de cada golpe y rechaza piezas cuando la fuerza de formado sale de tolerancia.</li>
+  <li><b>Máquina de inyección de plástico.</b> La presión de inyección y la presión de sostenimiento se controlan en lazo cerrado; la fuerza de cierre del molde (cientos de toneladas) se obtiene con cilindros de gran área.</li>
+  <li><b>Sistema de frenos ABS.</b> El pedal genera presión en el cilindro maestro que, por el principio de Pascal, llega a los cálipers de las cuatro ruedas. Una unidad electrónica con sensores de velocidad de rueda y electroválvulas modula la presión hasta 15–20 veces por segundo para evitar el bloqueo.</li>
+  <li><b>Excavadoras y maquinaria pesada.</b> Joysticks electrónicos envían señales a válvulas proporcionales; sistemas <i>load sensing</i> miden la presión de carga para que la bomba entregue sólo la presión y el caudal requeridos.</li>
+  <li><b>Robots y exoesqueletos hidráulicos.</b> Robots de alta densidad de potencia (por ejemplo, prototipos de robots cuadrúpedos y humanoides hidráulicos) usan servoválvulas compactas y sensores de presión para controlar par en cada articulación.</li>
+  <li><b>Sistemas de sujeción en centros de maquinado CNC.</b> Un presostato confirma que la pieza está sujeta antes de que el control numérico habilite el husillo (interbloqueo de seguridad).</li>
+  <li><b>Electroneumática.</b> El principio de Pascal también aplica al aire comprimido en reposo: pinzas neumáticas, ventosas de vacío y cilindros de líneas de ensamble se controlan con electroválvulas y reguladores proporcionales de presión.</li>
+</ol>
+
+<h2 id="p1-5">2.5 Beneficios y limitaciones de los sistemas hidráulicos en comparación con otras alternativas de accionamiento</h2>
+<table class="t">
+  <tr><th style="width:17%">Criterio</th><th>Hidráulico</th><th>Neumático</th><th>Eléctrico (servomotor + husillo)</th></tr>
+  <tr><td>Fuerza / densidad de potencia</td><td>Muy alta (50–350 bar); fuerzas de toneladas con actuadores compactos</td><td>Baja–media (6–10 bar)</td><td>Media; limitada por el husillo y el motor</td></tr>
+  <tr><td>Precisión de posición</td><td>Buena con servoválvulas y retroalimentación</td><td>Baja (aire compresible); bueno sólo entre topes</td><td>Muy alta</td></tr>
+  <tr><td>Velocidad</td><td>Media</td><td>Alta</td><td>Alta y programable</td></tr>
+  <tr><td>Rigidez / sostener carga</td><td>Excelente; sostiene carga sin consumo al cerrar válvulas</td><td>Baja</td><td>Buena (con freno)</td></tr>
+  <tr><td>Protección a sobrecarga</td><td>Simple (válvula de alivio)</td><td>Simple</td><td>Requiere electrónica</td></tr>
+  <tr><td>Eficiencia energética</td><td>Media–baja (pérdidas por estrangulamiento y calor)</td><td>Baja (generación de aire comprimido)</td><td>Alta (&gt; 80 %)</td></tr>
+  <tr><td>Limpieza / medio ambiente</td><td>Riesgo de fugas de aceite y contaminación</td><td>Limpio</td><td>Limpio</td></tr>
+  <tr><td>Mantenimiento</td><td>Filtros, aceite, sellos; sensible a contaminación</td><td>Bajo; requiere aire seco y lubricado</td><td>Bajo</td></tr>
+  <tr><td>Costo</td><td>Alto (unidad de potencia, válvulas)</td><td>Bajo</td><td>Medio–alto</td></tr>
+</table>
+<p><b>Beneficios principales:</b> altísima relación fuerza/peso, control suave y continuo de fuerza y velocidad, protección intrínseca contra sobrecarga, capacidad de mantener cargas estáticas, buena disipación de calor por el propio fluido y robustez en ambientes agresivos.</p>
+<p><b>Limitaciones:</b> fugas y riesgo ambiental, sensibilidad a la contaminación del aceite, variación de la viscosidad con la temperatura, ruido de bombas, menor eficiencia energética, peligro por fluidos a alta presión (inyección en la piel) y necesidad de una unidad de potencia. Por estas razones, la tendencia actual son los <b>actuadores electrohidráulicos compactos (EHA)</b>, que integran motor, bomba, depósito y cilindro en una sola unidad con control eléctrico, combinando la fuerza de la hidráulica con la eficiencia y facilidad de control de los accionamientos eléctricos.</p>
+</section>
+
+<!-- ============================ PREGUNTA 2 ============================ -->
+<section class="salto">
+<h1 id="p2">3. Pregunta 2: ¿Cómo funcionan los manómetros en U simples y diferenciales, y qué aplicaciones tienen en los sistemas mecatrónicos?</h1>
+
+<h2 id="p2-1">3.1 Principio físico: equilibrio hidrostático de una columna de líquido</h2>
+<p>Un manómetro de columna líquida mide la presión comparándola con el peso de una columna de un líquido de densidad conocida (agua, aceite rojo, alcohol o mercurio). Su fundamento es la ecuación (2), que en la práctica se usa como regla de “recorrido” del manómetro:</p>
+<ul>
+  <li>Al <b>bajar</b> una altura <i>h</i> dentro de un mismo fluido, la presión <b>aumenta</b> ρgh.</li>
+  <li>Al <b>subir</b> una altura <i>h</i>, la presión <b>disminuye</b> ρgh.</li>
+  <li>Dos puntos a la <b>misma altura</b>, dentro del <b>mismo fluido continuo y en reposo</b>, tienen la <b>misma presión</b>.</li>
+</ul>
+<p>Con estas reglas se escribe una ecuación que parte de un punto de presión conocida (o desconocida), recorre el tubo sumando y restando términos ρgh, y llega al otro extremo. Al despejar se obtiene la presión buscada.</p>
+
+<h2 id="p2-2">3.2 Funcionamiento y componentes de un manómetro en U simple y de uno diferencial</h2>
+<p><b>Componentes:</b> (1) tubo de vidrio o plástico transparente doblado en forma de U; (2) líquido manométrico inmiscible con el fluido de proceso y de mayor densidad que éste; (3) escala graduada (mm o pulgadas de columna), a menudo con cero ajustable; (4) conexiones o tomas de presión con mangueras; (5) válvulas de bloqueo y de igualación (<i>bypass</i>) en el caso diferencial; (6) base o soporte con nivel para asegurar la verticalidad.</p>
+
+<figure>
+<svg width="560" height="250" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans" font-size="11">
+  <!-- U simple -->
+  <rect x="20" y="20" width="80" height="50" fill="#d6e6f5" stroke="#1f3b73" stroke-width="2"/>
+  <text x="32" y="50">Tanque A</text>
+  <path d="M60 70 V200 Q60 225 85 225 H115 Q140 225 140 200 V40" fill="none" stroke="#1f3b73" stroke-width="12" stroke-linecap="butt"/>
+  <path d="M60 70 V200 Q60 225 85 225 H115 Q140 225 140 200 V40" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M60 70 V150" stroke="#d6e6f5" stroke-width="8"/>
+  <path d="M60 150 V200 Q60 225 85 225 H115 Q140 225 140 200 V100" fill="none" stroke="#c0392b" stroke-width="8"/>
+  <line x1="40" y1="150" x2="165" y2="150" stroke="#555" stroke-dasharray="4 3"/>
+  <line x1="150" y1="100" x2="165" y2="100" stroke="#555"/>
+  <line x1="160" y1="100" x2="160" y2="150" stroke="#555" marker-start="url(#b)" marker-end="url(#b)"/>
+  <text x="167" y="128">h₂</text>
+  <line x1="30" y1="70" x2="30" y2="150" stroke="#555" marker-start="url(#b)" marker-end="url(#b)"/>
+  <text x="12" y="115">h₁</text>
+  <text x="66" y="165">1</text><text x="145" y="165">2</text>
+  <text x="135" y="32">abierto (p_atm)</text>
+  <text x="40" y="245">(a) Manómetro en U simple</text>
+  <!-- U diferencial -->
+  <rect x="290" y="30" width="250" height="24" fill="#d6e6f5" stroke="#1f3b73" stroke-width="2"/>
+  <rect x="400" y="30" width="30" height="24" fill="#888"/>
+  <text x="300" y="46">A</text><text x="525" y="46">B</text>
+  <text x="380" y="22">filtro / orificio</text>
+  <line x1="300" y1="42" x2="530" y2="42" stroke="#1f3b73" stroke-width="1" marker-end="url(#b)"/>
+  <path d="M330 54 V200 Q330 225 355 225 H475 Q500 225 500 200 V54" fill="none" stroke="#1f3b73" stroke-width="12"/>
+  <path d="M330 54 V200 Q330 225 355 225 H475 Q500 225 500 200 V54" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M330 54 V170" stroke="#d6e6f5" stroke-width="8"/>
+  <path d="M500 54 V120" stroke="#d6e6f5" stroke-width="8"/>
+  <path d="M330 170 V200 Q330 225 355 225 H475 Q500 225 500 200 V120" fill="none" stroke="#c0392b" stroke-width="8"/>
+  <line x1="310" y1="170" x2="525" y2="170" stroke="#555" stroke-dasharray="4 3"/>
+  <line x1="510" y1="120" x2="525" y2="120" stroke="#555"/>
+  <line x1="520" y1="120" x2="520" y2="170" stroke="#555" marker-start="url(#b)" marker-end="url(#b)"/>
+  <text x="527" y="148">h</text>
+  <text x="345" y="150">fluido de proceso (ρ_f)</text>
+  <text x="350" y="208" fill="#c0392b">líquido manométrico (ρ_m)</text>
+  <text x="330" y="245">(b) Manómetro en U diferencial</text>
+  <defs><marker id="b" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#555"/></marker></defs>
+</svg>
+<figcaption>Figura 2. (a) Manómetro en U simple conectado a un tanque; (b) manómetro en U diferencial conectado a ambos lados de un filtro u orificio (elaboración propia).</figcaption>
+</figure>
+
+<h3>Manómetro en U simple</h3>
+<p>Una rama se conecta al punto de medición y la otra queda <b>abierta a la atmósfera</b>. La presión del proceso empuja el líquido manométrico hacia la rama abierta hasta que el peso de la columna desplazada equilibra la diferencia entre la presión del proceso y la atmosférica. Aplicando las reglas del recorrido (Figura 2a), desde A hasta la superficie libre:</p>
+<div class="eq">p<sub>A</sub> + ρ<sub>f</sub> g h<sub>1</sub> − ρ<sub>m</sub> g h<sub>2</sub> = p<sub>atm</sub> &nbsp;&nbsp;⟹&nbsp;&nbsp; p<sub>A,man</sub> = g(ρ<sub>m</sub>h<sub>2</sub> − ρ<sub>f</sub>h<sub>1</sub>)<span class="num">(5)</span></div>
+<p>Si el fluido de proceso es un gas (ρ<sub>f</sub> ≪ ρ<sub>m</sub>), el término ρ<sub>f</sub>gh<sub>1</sub> es despreciable y queda simplemente <b>p<sub>man</sub> = ρ<sub>m</sub> g h</b>. Si la presión del proceso es menor que la atmosférica, el líquido sube del lado del proceso y la lectura es una <b>presión de vacío</b>.</p>
+
+<h3>Manómetro en U diferencial</h3>
+<p>Cada rama se conecta a un punto distinto del sistema (A y B), por ejemplo antes y después de un filtro. La rama con mayor presión empuja el líquido manométrico hacia la otra. Si ambas tomas están a la misma altura y el fluido de proceso llena las dos ramas (Figura 2b):</p>
+<div class="eq">p<sub>A</sub> + ρ<sub>f</sub> g (y + h) − ρ<sub>m</sub> g h − ρ<sub>f</sub> g y = p<sub>B</sub> &nbsp;&nbsp;⟹&nbsp;&nbsp; Δp = p<sub>A</sub> − p<sub>B</sub> = (ρ<sub>m</sub> − ρ<sub>f</sub>) g h<span class="num">(6)</span></div>
+<p>donde <i>y</i> es una altura arbitraria que se cancela. Nótese que la lectura depende de la <b>diferencia de densidades</b> (ρ<sub>m</sub> − ρ<sub>f</sub>): cuando el fluido de proceso es un líquido, su columna “compensa” parcialmente la del líquido manométrico. Si las tomas están a diferente altura, debe añadirse el término ρ<sub>f</sub>g(z<sub>A</sub> − z<sub>B</sub>).</p>
+
+<h3>Variantes</h3>
+<ul>
+  <li><b>Manómetro de pozo o cubeta:</b> una rama es un depósito de gran área, por lo que sólo se lee una columna (lectura directa).</li>
+  <li><b>Manómetro de tubo inclinado:</b> la columna se inclina un ángulo θ; un desplazamiento L a lo largo del tubo corresponde a h = L·sen θ, lo que amplifica la lectura para presiones muy pequeñas (ductos de aire, ventilación).</li>
+  <li><b>Manómetro en U invertida:</b> usa aire o un líquido más ligero en la parte superior para medir pequeñas diferencias entre dos líquidos.</li>
+</ul>
+
+<h2 id="p2-3">3.3 Diferencias entre la medición de presión manométrica y la medición de diferencias de presión entre dos puntos</h2>
+<table class="t">
+  <tr><th style="width:20%">Aspecto</th><th>Presión manométrica (U simple)</th><th>Presión diferencial (U diferencial)</th></tr>
+  <tr><td>Referencia</td><td>Presión atmosférica local</td><td>Otro punto del propio sistema</td></tr>
+  <tr><td>Conexiones</td><td>Una toma; la otra rama abierta</td><td>Dos tomas (alta y baja presión)</td></tr>
+  <tr><td>Ecuación</td><td>p<sub>man</sub> = g(ρ<sub>m</sub>h<sub>2</sub> − ρ<sub>f</sub>h<sub>1</sub>)</td><td>Δp = (ρ<sub>m</sub> − ρ<sub>f</sub>) g h</td></tr>
+  <tr><td>Qué informa</td><td>Nivel de presión (o vacío) en un punto</td><td>Pérdida de carga, caída en un elemento, señal de caudal</td></tr>
+  <tr><td>Sensibilidad a p<sub>atm</sub></td><td>Sí; la lectura cambia con el clima y la altitud</td><td>No; ambas ramas “ven” la misma presión de línea</td></tr>
+  <tr><td>Uso típico</td><td>Presión en tanques, ductos, líneas de aire, vacío</td><td>Filtros, placas de orificio, tubos Venturi, intercambiadores, ductos</td></tr>
+</table>
+<p>Un aspecto importante del manómetro diferencial es que puede medir una diferencia pequeña (por ejemplo 15 kPa) aunque la línea esté a una presión alta (por ejemplo 5 bar), siempre que el tubo resista la presión estática. En equipos industriales de alta presión, la misma idea se implementa con transmisores diferenciales electrónicos.</p>
+
+<h2 id="p2-4">3.4 Relación entre la diferencia de alturas del líquido manométrico, su densidad y la diferencia de presión medida</h2>
+<p>De la ecuación (6) se despeja la altura que se leerá para una diferencia de presión dada:</p>
+<div class="eq">h = <span class="frac"><span>Δp</span><span>(ρ<sub>m</sub> − ρ<sub>f</sub>) g</span></span><span class="num">(7)</span></div>
+<p>Esta relación permite tres conclusiones de diseño:</p>
+<ol>
+  <li><b>La altura es directamente proporcional a Δp.</b> El instrumento es lineal por naturaleza y no necesita calibración de la escala: sólo hay que conocer ρ y <i>g</i>. Por eso el manómetro de columna se considera un <b>patrón primario</b> de presión.</li>
+  <li><b>La sensibilidad es inversamente proporcional a la densidad.</b> Para Δp grandes conviene un líquido denso (mercurio, ρ = 13 600 kg/m³) para que el tubo no sea demasiado largo; para Δp pequeños conviene agua (1 000 kg/m³) o aceite (≈ 800–900 kg/m³) para obtener una columna grande y legible.</li>
+  <li><b>Cuando ρ<sub>f</sub> se acerca a ρ<sub>m</sub>, la sensibilidad crece mucho</b> (el denominador tiende a cero). Así funcionan los micromanómetros de dos líquidos.</li>
+</ol>
+<table class="t" style="width:80%;margin:8px auto;">
+  <tr><th>Líquido manométrico</th><th>ρ (kg/m³)</th><th>Δp para h = 100 mm (fluido de proceso: aire)</th><th>h para Δp = 10 kPa</th></tr>
+  <tr><td>Mercurio</td><td>13 600</td><td>13.34 kPa</td><td>75 mm</td></tr>
+  <tr><td>Agua</td><td>1 000</td><td>0.981 kPa</td><td>1 019 mm</td></tr>
+  <tr><td>Aceite manométrico rojo</td><td>826</td><td>0.810 kPa</td><td>1 234 mm</td></tr>
+</table>
+<p class="cap">Tabla. Efecto de la densidad del líquido manométrico en la sensibilidad (cálculo del equipo, g = 9.81 m/s²).</p>
+<p>Por motivos de salud y ambientales (Convenio de Minamata sobre el mercurio), el uso de mercurio en manómetros se ha reducido drásticamente y se sustituye por fluidos sintéticos o por instrumentos electrónicos.</p>
+
+<div class="ejemplo"><b class="t">Ejemplo 4 – Manómetro en U simple en una tubería de agua.</b> Una tubería con agua se conecta a un manómetro en U con mercurio. El centro de la tubería está h<sub>1</sub> = 15 cm por encima de la interfase agua–mercurio de la rama izquierda, y el mercurio en la rama abierta sube h<sub>2</sub> = 25 cm por encima de esa interfase. Con la ecuación (5):<br>
+p<sub>A,man</sub> = 9.81 [13 600(0.25) − 1 000(0.15)] = 9.81(3 400 − 150) = <b>31.9 kPa</b> (manométrica)<br>
+p<sub>A,abs</sub> = 31.9 + 101.3 = <b>133.2 kPa</b> (al nivel del mar).</div>
+
+<div class="ejemplo"><b class="t">Ejemplo 5 – Diagnóstico de un filtro en un circuito de agua de enfriamiento.</b> Se conecta un manómetro diferencial de mercurio antes y después del filtro y se lee h = 12 cm. Con la ecuación (6):<br>
+Δp = (13 600 − 1 000)(9.81)(0.12) = <b>14.8 kPa ≈ 0.15 bar</b>.<br>
+Si el fabricante indica Δp = 5 kPa con el filtro limpio y recomienda cambiarlo a 15 kPa, la lectura indica que <b>el filtro está prácticamente saturado</b> y debe programarse su reemplazo.</div>
+
+<div class="ejemplo"><b class="t">Ejemplo 6 – Filtro de aire de un tablero de control.</b> Un manómetro de agua mide la caída en el filtro del ventilador de un gabinete eléctrico y marca h = 35 mm. Como ρ<sub>aire</sub> ≈ 1.2 kg/m³ es despreciable:<br>
+Δp = 1 000 × 9.81 × 0.035 = <b>343 Pa</b>. Con un manómetro inclinado a θ = 20°, la misma presión produciría un desplazamiento L = h/sen θ = 35/0.342 = <b>102 mm</b>, casi tres veces más fácil de leer.</div>
+
+<h2 id="p2-5">3.5 Aplicaciones en bancos de pruebas, sistemas neumáticos e hidráulicos, filtros y conductos, y diagnóstico de sistemas de flujo</h2>
+<ul>
+  <li><b>Bancos de pruebas y laboratorios:</b> medición de pérdidas de carga en tuberías y accesorios, calibración de transductores y manómetros de carátula (el manómetro de columna funciona como patrón de referencia), pruebas de ventiladores y bombas.</li>
+  <li><b>Medición de caudal:</b> en placas de orificio, toberas y tubos Venturi el caudal es proporcional a √Δp: Q = C<sub>d</sub>A<sub>2</sub>√[2Δp / (ρ(1 − β⁴))]. El manómetro diferencial convierte la lectura de alturas en un dato de flujo; en tubos de Pitot da la velocidad local, v = √(2Δp/ρ).</li>
+  <li><b>Sistemas neumáticos y HVAC:</b> verificación de presión estática en ductos, salas limpias con presión positiva, campanas de extracción, quemadores y líneas de gas de baja presión.</li>
+  <li><b>Sistemas hidráulicos:</b> por las altas presiones no se usan columnas de líquido directamente sobre la línea principal, pero el principio diferencial se aplica en indicadores de filtro tapado y en transmisores diferenciales.</li>
+  <li><b>Filtros y conductos:</b> la caída de presión es el indicador directo del grado de saturación del elemento filtrante.</li>
+  <li><b>Diagnóstico de sistemas de flujo:</b> fugas, obstrucciones, cavitación (presión de succión baja en bombas) o válvulas parcialmente cerradas se detectan comparando presiones entre puntos del sistema.</li>
+</ul>
+<h3>Ejemplos en que la medición de presión contribuye a la supervisión, mantenimiento o diagnóstico de equipos mecatrónicos</h3>
+<ol>
+  <li><b>Mantenimiento basado en condición de filtros:</b> un transmisor diferencial en el filtro de retorno de una unidad hidráulica envía Δp al PLC; cuando se alcanza el umbral, el HMI genera una orden de mantenimiento antes de que el filtro abra su <i>bypass</i>.</li>
+  <li><b>Detección de fugas internas en cilindros:</b> si al cerrar las válvulas la presión de una cámara cae con el tiempo, hay fuga en los sellos del pistón (prueba de caída de presión).</li>
+  <li><b>Supervisión de bombas:</b> la presión de succión baja indica riesgo de cavitación; la presión de descarga baja con caudal normal indica desgaste interno.</li>
+  <li><b>Salas limpias y gabinetes presurizados:</b> manómetros diferenciales verifican que el cuarto o el tablero tenga sobrepresión para impedir la entrada de polvo.</li>
+  <li><b>Sistemas de vacío en manipuladores:</b> un vacuostato confirma que la ventosa sujetó la pieza antes de que el robot la mueva.</li>
+  <li><b>Gemelos digitales e IIoT:</b> las señales de presión se envían a la nube para detectar tendencias y anticipar fallas (mantenimiento predictivo).</li>
+</ol>
+</section>
+
+<!-- ============================ PREGUNTA 3 ============================ -->
+<section class="salto">
+<h1 id="p3">4. Pregunta 3: ¿Cuáles son las ventajas, desventajas y criterios técnicos para seleccionar manómetros analógicos, digitales y de columna líquida?</h1>
+
+<h2 id="p3-1">4.1 Principio de funcionamiento y características generales de cada instrumento</h2>
+<h3>a) Manómetro analógico (mecánico, de carátula)</h3>
+<p>El más común es el de <b>tubo de Bourdon</b>: un tubo metálico de sección ovalada curvado en forma de “C”, cerrado en un extremo. Al aumentar la presión interna, la sección tiende a hacerse circular y el tubo se endereza ligeramente; ese pequeño desplazamiento se amplifica con un mecanismo de sector dentado y piñón que mueve una aguja sobre una carátula graduada. Para presiones bajas se usan <b>diafragmas</b> o <b>cápsulas</b>, y para presiones muy bajas, <b>fuelles</b>. Son instrumentos autónomos que no requieren energía eléctrica. Se fabrican en clases de exactitud de 0.1 % a 2.5 % del fondo de escala (EN 837-1) o grados 4A a D (ASME B40.100).</p>
+<h3>b) Manómetro digital (con sensor electrónico)</h3>
+<p>Un elemento sensor convierte la presión en una señal eléctrica: <b>piezorresistivo</b> (galgas de silicio en un puente de Wheatstone sobre un diafragma), <b>galgas extensométricas de película delgada</b>, <b>capacitivo</b> (la presión cambia la separación entre placas), <b>piezoeléctrico</b> (para presiones dinámicas) o <b>resonante</b>. Un circuito acondiciona, compensa por temperatura, linealiza y digitaliza la señal, que se muestra en pantalla y/o se transmite (4–20 mA, 0–10 V, HART, IO-Link, Modbus, Bluetooth). Pueden registrar máximos, mínimos y tendencias.</p>
+<h3>c) Manómetro de columna líquida</h3>
+<p>Funciona por equilibrio hidrostático como se explicó en la Pregunta 2: Δp = (ρ<sub>m</sub> − ρ<sub>f</sub>)gh. Variantes: tubo en U, de pozo, inclinado y micromanómetros. Su exactitud depende sólo de la densidad del líquido, de <i>g</i> y de la lectura de la altura, por lo que es un instrumento <b>absoluto o primario</b>.</p>
+
+<h2 id="p3-2">4.2 Análisis por criterio técnico</h2>
+<p><b>Intervalo de medición, resolución, exactitud, repetibilidad y facilidad de lectura.</b> Los manómetros analógicos cubren desde vacío hasta más de 1 000 bar con exactitud típica de 1–2.5 % FS en uso industrial (0.1–0.6 % en los de prueba); su resolución está limitada por la división mínima de la escala y su lectura sufre error de paralaje. Los digitales cubren intervalos similares con exactitud de 0.05 a 0.5 % FS y alta repetibilidad; la pantalla elimina la interpretación subjetiva. Los de columna líquida sólo cubren presiones bajas (de unos pocos Pa hasta ≈ 1–2 bar con mercurio, por la longitud del tubo), pero en ese rango son muy exactos (≈ 0.1–0.5 % de lectura) y su resolución depende de la escala (≈ 1 mm de columna, menos con tubo inclinado).</p>
+<p><b>Tiempo de respuesta y capacidad para registrar, transmitir o procesar mediciones.</b> Los digitales responden en milisegundos (piezoeléctricos en microsegundos) y pueden registrar, transmitir y procesar datos; los analógicos tienen respuesta mecánica de décimas de segundo y sólo dan indicación visual (salvo versiones con contactos eléctricos o salida de señal); las columnas líquidas son lentas por la inercia y el amortiguamiento del líquido (segundos) y no transmiten información.</p>
+<p><b>Calibración, mantenimiento e instalación.</b> Los analógicos requieren calibración periódica (típicamente anual) contra un patrón; su desgaste mecánico, golpes y fatiga producen deriva del cero. Los digitales necesitan calibración periódica, verificación de cero y alimentación (baterías o fuente de 24 VDC), además de protección contra interferencia electromagnética. Los de columna no requieren calibración de escala, pero sí: instalación vertical o con nivel, líquido limpio, corrección por temperatura de la densidad, eliminación de burbujas y protección contra derrames.</p>
+<p><b>Costos de adquisición y operación.</b> Analógicos: los más económicos (desde unos cientos de pesos los de uso general). Columnas líquidas: bajo costo para U simples de laboratorio, aunque los micromanómetros de precisión son caros. Digitales: costo inicial mayor (desde cientos hasta decenas de miles de pesos para transmisores inteligentes o calibradores), pero reducen costos de operación al permitir monitoreo automático.</p>
+<p><b>Sensibilidad a vibraciones, temperatura, pulsaciones y condiciones ambientales.</b> Los analógicos sufren con vibraciones y pulsaciones (la aguja oscila y el mecanismo se desgasta); se mitiga con <b>llenado de glicerina o silicona</b>, amortiguadores (<i>snubbers</i>) y sifones para vapor. Los digitales son robustos ante vibración (no tienen partes móviles), filtran pulsaciones por software y compensan la temperatura electrónicamente, pero los extremos de temperatura afectan a la electrónica y la pantalla. Las columnas líquidas son muy sensibles a vibraciones, inclinación y temperatura (cambia la densidad y puede evaporarse el líquido), por lo que se limitan a laboratorios y ambientes controlados.</p>
+<p><b>Compatibilidad con sistemas de adquisición de datos, monitoreo y control automático.</b> Es el criterio decisivo en mecatrónica. Sólo los instrumentos digitales/transmisores se integran directamente a PLC, SCADA, DAQ e IIoT. Los analógicos pueden incorporar contactos de alarma o un transmisor adicional; las columnas líquidas no son compatibles con la automatización.</p>
+
+<h2 class="salto" id="p3-3">4.3 Tabla comparativa: ventajas, desventajas y criterios de selección</h2>
+<table class="t">
+  <tr><th style="width:15%">Criterio</th><th style="width:28%">Analógico (Bourdon / diafragma)</th><th style="width:28%">Digital (transductor electrónico)</th><th style="width:29%">Columna líquida (U, pozo, inclinado)</th></tr>
+  <tr><td>Principio</td><td>Deformación elástica de un tubo, diafragma o fuelle amplificada mecánicamente hacia una aguja</td><td>Sensor piezorresistivo, capacitivo o piezoeléctrico + electrónica de acondicionamiento</td><td>Equilibrio hidrostático: Δp = (ρ<sub>m</sub> − ρ<sub>f</sub>)gh</td></tr>
+  <tr><td>Intervalo</td><td>Vacío a &gt; 1 000 bar</td><td>Vacío a &gt; 1 000 bar; también absoluto y diferencial</td><td>Pa hasta ≈ 1–2 bar</td></tr>
+  <tr><td>Resolución</td><td>Limitada por la escala (≈ 1/2 división)</td><td>Muy alta (según número de dígitos y ADC)</td><td>≈ 1 mm de columna; mayor con tubo inclinado</td></tr>
+  <tr><td>Exactitud</td><td>0.1–2.5 % FS</td><td>0.025–0.5 % FS</td><td>≈ 0.1–0.5 % (patrón primario)</td></tr>
+  <tr><td>Repetibilidad</td><td>Media; histéresis mecánica</td><td>Alta</td><td>Alta en condiciones controladas</td></tr>
+  <tr><td>Facilidad de lectura</td><td>Rápida, tendencia visual; error de paralaje</td><td>Lectura numérica directa, unidades seleccionables</td><td>Requiere leer meniscos; error de paralaje</td></tr>
+  <tr><td>Tiempo de respuesta</td><td>Décimas de segundo</td><td>ms (piezoeléctrico: µs)</td><td>Segundos (lento)</td></tr>
+  <tr><td>Registro / transmisión</td><td>No (salvo con contactos o transmisor)</td><td>Sí: memoria, 4–20 mA, HART, IO-Link, Modbus, inalámbrico</td><td>No</td></tr>
+  <tr><td>Calibración y mantenimiento</td><td>Calibración periódica; deriva por desgaste</td><td>Calibración periódica; requiere energía</td><td>No requiere calibración de escala; limpieza, nivelación y reposición de líquido</td></tr>
+  <tr><td>Instalación</td><td>Simple; cualquier posición indicada</td><td>Requiere cableado y alimentación</td><td>Vertical, nivelada, sin vibración</td></tr>
+  <tr><td>Costo</td><td>Bajo</td><td>Medio a alto</td><td>Bajo (U simple) a alto (micromanómetro)</td></tr>
+  <tr><td>Vibración y pulsaciones</td><td>Sensible; mejora con glicerina y amortiguador</td><td>Robusto; filtrado por software</td><td>Muy sensible</td></tr>
+  <tr><td>Temperatura y ambiente</td><td>Robusto; cambio de lectura ≈ 0.4 %/10 K</td><td>Compensado; límites de la electrónica y la pantalla</td><td>Muy sensible (densidad, evaporación); frágil</td></tr>
+  <tr><td>Compatibilidad con DAQ / control</td><td>Baja</td><td>Excelente</td><td>Nula</td></tr>
+  <tr><td><b>Ventajas</b></td><td>Barato, robusto, no necesita energía, indicación local inmediata, funciona en falla eléctrica</td><td>Exacto, rápido, integrable a PLC/SCADA, registra datos, alarmas y tendencias</td><td>Simple, lineal, sin calibración, ideal como patrón y para presiones muy bajas</td></tr>
+  <tr><td><b>Desventajas</b></td><td>Sin registro, menor exactitud, desgaste mecánico, sensible a pulsaciones</td><td>Requiere energía, mayor costo, sensible a EMI y temperaturas extremas</td><td>Rango bajo, frágil, lento, no automatizable; toxicidad del mercurio</td></tr>
+  <tr><td><b>Seleccionar cuando…</b></td><td>Se requiere indicación local, económica y confiable, sin necesidad de registro (unidades hidráulicas, compresores, reguladores)</td><td>Se requiere control automático, registro, monitoreo remoto o alta exactitud (máquinas automatizadas, IIoT, bancos de pruebas)</td><td>Se miden presiones bajas o diferenciales pequeños en laboratorio, HVAC, o se requiere un patrón de calibración</td></tr>
+</table>
+<p class="cap">Tabla. Comparación de manómetros analógicos, digitales y de columna líquida (elaboración del equipo con base en Mott & Untener, 2015; Beckwith et al., 2007; WIKA, 2022; ASME B40.100).</p>
+
+<h2 id="p3-4">4.4 Criterios de selección recomendados</h2>
+<p>Con base en el análisis, el equipo propone la siguiente secuencia para seleccionar un instrumento de presión en un proyecto mecatrónico:</p>
+<ol>
+  <li><b>Tipo de presión:</b> manométrica, absoluta, de vacío o diferencial.</li>
+  <li><b>Intervalo:</b> elegir un rango tal que la presión normal de operación quede entre el 25 % y el 75 % del fondo de escala (recomendación de ASME B40.100) y que el instrumento soporte los picos de presión.</li>
+  <li><b>Exactitud requerida:</b> la incertidumbre del instrumento debe ser al menos 4 veces menor que la tolerancia del proceso (relación 4:1). Ejemplo: si la presión de una prensa debe controlarse a 100 ± 2 bar, el instrumento debe tener incertidumbre ≤ 0.5 bar; con un rango de 0–160 bar se requiere clase ≤ 0.3 % FS, lo cual sugiere un transductor digital.</li>
+  <li><b>Dinámica:</b> si hay pulsaciones o se requiere detectar picos rápidos, elegir sensores electrónicos; si es una indicación local en ambiente con vibraciones, un analógico lleno de glicerina con amortiguador.</li>
+  <li><b>Integración:</b> si la señal entra a un lazo de control o a un sistema de monitoreo, se necesita un transmisor (4–20 mA o protocolo digital).</li>
+  <li><b>Compatibilidad con el fluido y el ambiente:</b> materiales en contacto (acero inoxidable, sellos de diafragma para fluidos corrosivos o viscosos), temperatura, grado IP, áreas clasificadas.</li>
+  <li><b>Costo total de propiedad:</b> adquisición, calibración, mantenimiento y costo de una falla.</li>
+</ol>
+<p>En la práctica, las máquinas modernas combinan instrumentos: un <b>transmisor digital</b> para el control y el registro, un <b>manómetro analógico</b> como indicación local de respaldo (que funciona aun sin energía, útil durante el mantenimiento) y, en el laboratorio de metrología, un <b>patrón de columna o de pesos muertos</b> para calibrar a los anteriores.</p>
+</section>
+
+<!-- ============================ CONCLUSIONES ============================ -->
+<section class="salto conc">
+<h1 id="conc">5. Conclusiones</h1>
+<p>El principio de Pascal, aunque es un concepto sencillo, es la base de la hidráulica de potencia: al transmitirse la presión por igual en un fluido confinado, una fuerza pequeña puede convertirse en una muy grande y llevarse a distancia por medio de tuberías y mangueras. Su integración con sensores, electroválvulas y controladores convierte a los circuitos hidráulicos en sistemas mecatrónicos capaces de controlar fuerza, posición y velocidad. La medición de presión, desde el manómetro en U hasta el transmisor inteligente, es lo que permite cerrar esos lazos, diagnosticar fallas y operar con seguridad.</p>
+
+<h3>Integrante 1 – <span class="ph">[Nombre]</span></h3>
+<p>Lo más valioso de esta investigación fue entender que la presión es la “variable puente” entre el mundo mecánico y el electrónico: como F = p·A, basta un transductor de presión para que un PLC conozca la fuerza de un cilindro sin necesidad de una celda de carga. Al resolver el ejemplo del cilindro de 50 mm comprendí cómo se dimensionan la fuerza, la velocidad y la potencia de un actuador a partir de datos tan simples como la presión y el caudal. Considero que el principio de Pascal seguirá siendo indispensable en aplicaciones de alta fuerza, aunque cada vez más acompañado de electrónica para mejorar su eficiencia.</p>
+
+<h3>Integrante 2 – <span class="ph">[Nombre]</span></h3>
+<p>El manómetro en U me pareció un instrumento sencillo pero muy didáctico: con sólo aplicar las reglas de “bajar suma, subir resta” se puede obtener la presión en cualquier punto. Me sorprendió que, por depender únicamente de la densidad y de la altura, se use como patrón primario para calibrar otros instrumentos. También aprendí a elegir el líquido manométrico: mercurio para presiones altas y agua o aceite para presiones pequeñas, y que el manómetro diferencial es muy útil para saber cuándo cambiar un filtro.</p>
+
+<h3>Integrante 3 – <span class="ph">[Nombre]</span></h3>
+<p>Al comparar los tres tipos de manómetros concluyo que no existe un instrumento “mejor” en todos los casos, sino uno adecuado para cada aplicación. En la Ingeniería Mecatrónica el criterio decisivo suele ser la compatibilidad con la adquisición de datos y el control automático, lo que favorece a los transductores digitales; sin embargo, el manómetro analógico sigue siendo importante como indicación local confiable que no depende de la energía eléctrica. Seleccionar bien el rango (operar entre 25 % y 75 % de la escala) y la exactitud (relación 4:1) evita errores y fallas costosas.</p>
+
+<h3>Integrante 4 – <span class="ph">[Nombre]</span></h3>
+<p>Esta actividad me ayudó a relacionar la teoría de hidrostática con equipos reales como prensas, frenos ABS, máquinas de inyección y sistemas de sujeción de CNC. Entendí que la hidráulica tiene ventajas claras en fuerza y robustez, pero también limitaciones en eficiencia, fugas y mantenimiento, por lo que el ingeniero debe compararla con actuadores neumáticos y eléctricos antes de decidir. La medición de presión aplicada al mantenimiento predictivo me parece un área con mucho futuro dentro de la industria 4.0.</p>
+</section>
+
+<!-- ============================ BIBLIOGRAFÍA ============================ -->
+<section class="salto biblio">
+<h1 id="bib">6. Bibliografía</h1>
+<p>ASME. (2015). <i>ASME B40.100-2013: Pressure gauges and gauge attachments</i>. American Society of Mechanical Engineers.</p>
+<p>Beckwith, T. G., Marangoni, R. D., &amp; Lienhard, J. H. (2007). <i>Mechanical measurements</i> (6.ª ed.). Pearson Prentice Hall.</p>
+<p>Bolton, W. (2017). <i>Mecatrónica: Sistemas de control electrónico en la ingeniería mecánica y eléctrica</i> (6.ª ed.). Alfaomega.</p>
+<p>Çengel, Y. A., &amp; Cimbala, J. M. (2018). <i>Mecánica de fluidos: Fundamentos y aplicaciones</i> (4.ª ed.). McGraw-Hill Education.</p>
+<p>Creus Solé, A. (2010). <i>Instrumentación industrial</i> (8.ª ed.). Alfaomega / Marcombo.</p>
+<p>Deutsches Institut für Normung. (1997). <i>EN 837-1: Pressure gauges – Part 1: Bourdon tube pressure gauges – Dimensions, metrology, requirements and testing</i>. CEN.</p>
+<p>Esposito, A. (2014). <i>Fluid power with applications</i> (7.ª ed.). Pearson.</p>
+<p>Festo Didactic. (2013). <i>Hidráulica: Nivel básico. Manual de estudio</i>. Festo Didactic GmbH &amp; Co. KG.</p>
+<p>Mott, R. L., &amp; Untener, J. A. (2015). <i>Mecánica de fluidos</i> (7.ª ed.). Pearson Educación.</p>
+<p>Parker Hannifin Corporation. (2018). <i>Industrial hydraulic technology</i> (Bulletin 0232-B1). Parker Hannifin.</p>
+<p>Programa de las Naciones Unidas para el Medio Ambiente. (2013). <i>Convenio de Minamata sobre el Mercurio</i>. PNUMA.</p>
+<p>Rexroth Bosch Group. (2003). <i>Hydraulics trainer, Volume 1: Basic principles and components of fluid technology</i>. Bosch Rexroth AG.</p>
+<p>Streeter, V. L., Wylie, E. B., &amp; Bedford, K. W. (2000). <i>Mecánica de fluidos</i> (9.ª ed.). McGraw-Hill.</p>
+<p>White, F. M. (2016). <i>Fluid mechanics</i> (8.ª ed.). McGraw-Hill Education.</p>
+<p>WIKA Alexander Wiegand SE &amp; Co. KG. (2022). <i>Handbook: Pressure and temperature measurement</i>. WIKA.</p>
+</section>
+
+</body>
+</html>

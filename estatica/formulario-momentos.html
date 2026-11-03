@@ -1,0 +1,697 @@
+<title>Formulario de Momentos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: hoja de estudio de una columna; fórmulas base primero, luego una ficha por ejercicio con sus pasos numerados. */
+:root {
+  --bg: #f6f8fb;
+  --paper: #ffffff;
+  --fg: #17202c;
+  --muted: #566274;
+  --line: #d7dee8;
+  --accent: #1f5fae;
+  --accent-soft: #e7eef8;
+  --formula-bg: #f0f3f8;
+  --tag2d: #1f5fae;
+  --tag3d: #8a3f9e;
+  --warn-bg: #fff6e0;
+  --warn-fg: #6b4a00;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --paper: #161d28; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3443;
+    --accent: #7fb0ec; --accent-soft: #1c2a3d; --formula-bg: #1b2330;
+    --tag2d: #7fb0ec; --tag3d: #d39be2; --warn-bg: #2e2612; --warn-fg: #f0d390;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --paper: #161d28; --fg: #e3e8ef; --muted: #9aa6b6; --line: #2a3443;
+  --accent: #7fb0ec; --accent-soft: #1c2a3d; --formula-bg: #1b2330;
+  --tag2d: #7fb0ec; --tag3d: #d39be2; --warn-bg: #2e2612; --warn-fg: #f0d390;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.55;
+}
+.wrap {
+  max-width: 880px; margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px;
+}
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 26px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 700; font-size: 19px; margin: 0; line-height: 1.25; text-wrap: balance; }
+h4 { font-family: var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 65ch; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  font-family: var(--f-display); font-weight: 500; font-size: 15px;
+  color: var(--accent); text-decoration: none;
+  border: 1px solid var(--line); background: var(--paper);
+  padding: 6px 12px; border-radius: 6px;
+}
+nav a:hover, nav a:focus-visible { border-color: var(--accent); outline: none; }
+section { display: grid; gap: 16px; }
+.section-head { display: grid; gap: 6px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+
+/* Fórmulas base */
+.formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.fbox { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.fbox h3 { font-size: 16px; color: var(--accent); }
+.fbox p, .fbox li { font-size: 15.5px; }
+.fbox ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+code, .f {
+  font-family: var(--f-mono); font-size: .88em;
+  background: var(--formula-bg); padding: 1px 5px; border-radius: 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.wrap > *, section > *, .ex > *, .fbox > * { min-width: 0; }
+.fblock {
+  font-family: var(--f-mono); font-size: 14.5px;
+  background: var(--formula-bg); border-radius: 6px; padding: 10px 12px;
+  overflow-x: auto; line-height: 1.7; white-space: pre;
+}
+
+/* Tabla de identificación */
+.tbl-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-display); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+
+/* Fichas de ejercicio */
+.ex { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: grid; gap: 12px; break-inside: avoid; }
+.ex-head { display: flex; gap: 12px; align-items: baseline; }
+.tag { font-family: var(--f-mono); font-size: 12.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; border: 1.5px solid currentColor; white-space: nowrap; flex: none; }
+.tag.d2 { color: var(--tag2d); }
+.tag.d3 { color: var(--tag3d); }
+.ex-head > div { display: grid; gap: 2px; min-width: 0; }
+.source { font-size: 14px; color: var(--muted); }
+.ask { font-size: 15.5px; color: var(--muted); max-width: 70ch; }
+ol.steps { margin: 0; padding-left: 24px; display: grid; gap: 7px; }
+ol.steps li { padding-left: 4px; max-width: 72ch; }
+ol.steps li::marker { font-family: var(--f-display); font-weight: 700; color: var(--accent); }
+.tip { background: var(--warn-bg); color: var(--warn-fg); font-size: 15px; padding: 8px 12px; border-radius: 6px; }
+.tip b { font-weight: 700; }
+.dup { font-size: 15px; color: var(--muted); font-style: italic; }
+
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .ex { padding: 14px 14px; }
+  ol.steps { padding-left: 20px; }
+}
+@media print {
+  body { background: #fff; font-size: 12.5px; }
+  .wrap { padding: 0; gap: 16px; max-width: none; }
+  nav { display: none; }
+  .ex, .fbox, .tbl-wrap { border-color: #bbb; }
+  .ex { padding: 10px 12px; gap: 8px; }
+  section { break-before: auto; }
+  h2 { font-size: 20px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Estática · Unidad 2 · Momentos de una fuerza</span>
+    <h1>Formulario de Momentos 2D y 3D</h1>
+    <p class="lead">Cómo resolver cada ejercicio de los catálogos de la Unidad 2, paso a paso. No trae resultados ni operaciones: trae qué hacer, en qué orden y con qué fórmula.</p>
+    <nav aria-label="Secciones">
+      <a href="#formulas">Fórmulas base</a>
+      <a href="#identificar">¿Qué tipo de ejercicio es?</a>
+      <a href="#ej2d">Ejercicios 2D</a>
+      <a href="#ej3d">Ejercicios 3D</a>
+    </nav>
+  </header>
+
+  <!-- ================= FÓRMULAS ================= -->
+  <section id="formulas">
+    <div class="section-head">
+      <span class="eyebrow">Parte 1</span>
+      <h2>Fórmulas base</h2>
+    </div>
+
+    <h4>Momentos en 2D</h4>
+    <div class="formula-grid">
+      <div class="fbox">
+        <h3>Momento escalar</h3>
+        <div class="fblock">M = F · d</div>
+        <p><b>d</b> es la distancia <b>perpendicular</b> del punto a la línea de acción de la fuerza.</p>
+        <p>Si la línea de acción pasa por el punto, el momento es 0.</p>
+      </div>
+      <div class="fbox">
+        <h3>Convención de signos</h3>
+        <ul>
+          <li>Antihorario (contra las manecillas): <b>+</b></li>
+          <li>Horario (con las manecillas): <b>−</b></li>
+          <li>Al final reporta magnitud y sentido.</li>
+        </ul>
+      </div>
+      <div class="fbox">
+        <h3>Componentes de una fuerza</h3>
+        <div class="fblock">Fx = F cos θ     Fy = F sen θ   (θ desde el eje x)</div>
+        <p>Regla rápida: el lado <b>adyacente</b> al ángulo lleva cos; el <b>opuesto</b> lleva sen.</p>
+      </div>
+      <div class="fbox">
+        <h3>Fuerza con triángulo de pendiente</h3>
+        <div class="fblock">Fx = F · (cateto x / hipotenusa)
+Fy = F · (cateto y / hipotenusa)</div>
+        <p>Ejemplo del triángulo 3-4-5: las razones son 3/5 y 4/5.</p>
+      </div>
+      <div class="fbox">
+        <h3>Teorema de Varignon (por componentes)</h3>
+        <div class="fblock">M_O = x · Fy − y · Fx</div>
+        <p><b>x, y</b> son las coordenadas del punto de aplicación medidas desde O. Respeta el signo de cada componente.</p>
+      </div>
+      <div class="fbox">
+        <h3>Momento con ángulo entre barra y fuerza</h3>
+        <div class="fblock">M = r · F · sen θ</div>
+        <p><b>r</b> es la distancia del punto a donde se aplica la fuerza a lo largo de la barra; <b>θ</b> es el ángulo entre la barra y la fuerza.</p>
+      </div>
+      <div class="fbox">
+        <h3>Resultante y su ubicación</h3>
+        <div class="fblock">M_R = Σ M      F_R = Σ F
+d_R = M_R / F_R</div>
+      </div>
+      <div class="fbox">
+        <h3>Equilibrio (reacciones e incógnitas)</h3>
+        <div class="fblock">Σ Fx = 0   Σ Fy = 0   Σ M = 0</div>
+        <p>Toma momentos en el punto donde hay más incógnitas: esas reacciones no generan momento ahí.</p>
+      </div>
+      <div class="fbox">
+        <h3>Triángulos no rectángulos</h3>
+        <div class="fblock">c² = a² + b² − 2ab cos γ
+a/sen α = b/sen β = c/sen γ</div>
+      </div>
+      <div class="fbox">
+        <h3>Peso y unidades</h3>
+        <ul>
+          <li><code>W = m · g</code>, con <code>g = 9.81 m/s²</code></li>
+          <li>El peso de una barra uniforme va en su centro (L/2).</li>
+          <li>Convierte cm o mm a m antes de multiplicar.</li>
+          <li>Unidades del momento: N·m, lb·in, lb·ft, kgf·m.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Momentos en 3D</h4>
+    <div class="formula-grid">
+      <div class="fbox">
+        <h3>Vector posición</h3>
+        <div class="fblock">r_AB = B − A = (xB−xA) i + (yB−yA) j + (zB−zA) k</div>
+        <p>Para un momento respecto a O: r va <b>de O al punto donde actúa la fuerza</b> (o a cualquier punto de su línea de acción).</p>
+      </div>
+      <div class="fbox">
+        <h3>Magnitud y vector unitario</h3>
+        <div class="fblock">|r| = √(rx² + ry² + rz²)
+u = r / |r|</div>
+      </div>
+      <div class="fbox">
+        <h3>Fuerza como vector</h3>
+        <div class="fblock">F = F · u = F · (r_dirección / |r_dirección|)</div>
+        <p>La dirección es la del cable, cadena o puntal, en el sentido en que <b>jala o empuja</b> al cuerpo.</p>
+      </div>
+      <div class="fbox">
+        <h3>Producto cruz (determinante)</h3>
+        <div class="fblock">         | i   j   k  |
+M = r×F = | rx  ry  rz |
+         | Fx  Fy  Fz |</div>
+        <div class="fblock">Mx =  ry·Fz − rz·Fy
+My = −(rx·Fz − rz·Fx)
+Mz =  rx·Fy − ry·Fx</div>
+        <p>Orden obligatorio: fila 2 = r, fila 3 = F. Si los inviertes, cambia el signo.</p>
+      </div>
+      <div class="fbox">
+        <h3>Magnitud y ángulos directores de M</h3>
+        <div class="fblock">|M| = √(Mx² + My² + Mz²)
+α = cos⁻¹(Mx/|M|)
+β = cos⁻¹(My/|M|)
+γ = cos⁻¹(Mz/|M|)</div>
+      </div>
+      <div class="fbox">
+        <h3>Momento resultante</h3>
+        <div class="fblock">M_R = Σ (r × F)</div>
+        <p>Si varias fuerzas actúan en el mismo punto, puedes sumarlas primero: <code>M_R = r × (F1 + F2)</code>.</p>
+      </div>
+      <div class="fbox">
+        <h3>Momento respecto a un eje</h3>
+        <div class="fblock">M_eje = u_eje · (r × F)</div>
+        <p>Si el eje es x, y o z, basta tomar la componente <b>Mx</b>, <b>My</b> o <b>Mz</b> del vector momento calculado desde un punto del eje.</p>
+      </div>
+      <div class="fbox">
+        <h3>Par de fuerzas</h3>
+        <div class="fblock">M = r1×F1 + r2×F2</div>
+        <p>Dos fuerzas iguales y opuestas forman un par. El momento de un par es el mismo respecto a cualquier punto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= IDENTIFICAR ================= -->
+  <section id="identificar">
+    <div class="section-head">
+      <span class="eyebrow">Parte 2</span>
+      <h2>¿Qué tipo de ejercicio es?</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Si el enunciado…</th><th>Usa</th><th>Ejercicios</th></tr></thead>
+        <tbody>
+          <tr><td>Da la fuerza y una distancia perpendicular</td><td><code>M = F·d</code></td><td>2D-2</td></tr>
+          <tr><td>Tiene una fuerza inclinada en 2D</td><td>Componentes + Varignon</td><td>2D-1, 5, 6, 8, 12, 14</td></tr>
+          <tr><td>Pide reacciones, una tensión o una fuerza para equilibrar</td><td><code>ΣM = 0</code>, después <code>ΣF = 0</code></td><td>2D-4, 9, 10, 13b, 15, 17</td></tr>
+          <tr><td>Pide la fuerza mínima</td><td>Fuerza perpendicular a la línea punto–aplicación</td><td>2D-16</td></tr>
+          <tr><td>Pide dónde se ubica la resultante</td><td>Varignon: <code>d_R = M_R/F_R</code></td><td>2D-3</td></tr>
+          <tr><td>Da ángulos y lados de un triángulo, sin coordenadas</td><td>Ley de cosenos y de senos</td><td>2D-7</td></tr>
+          <tr><td>Da coordenadas x, y, z o la fuerza en i, j, k</td><td><code>M = r × F</code></td><td>3D-1 a 3D-14</td></tr>
+          <tr><td>Pide el momento “a lo largo de un eje” o “respecto a la bisagra”</td><td><code>u · (r × F)</code></td><td>3D-6, 3D-8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 2D ================= -->
+  <section id="ej2d">
+    <div class="section-head">
+      <span class="eyebrow">Parte 3 · Catálogo Momentos 2D</span>
+      <h2>Ejercicios en 2D</h2>
+    </div>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-1</span><div><h3>Martillo sacando un clavo</h3><span class="source">Valles Moreno</span></div></div>
+      <p class="ask">Fuerza F aplicada en el mango a un ángulo; se pide su momento respecto al punto A (donde apoya la cabeza).</p>
+      <ol class="steps">
+        <li>Traza un eje <b>a lo largo del mango</b> y otro <b>perpendicular</b> al mango, en el punto donde se aplica F.</li>
+        <li>Descompón F en esos dos ejes con el ángulo dado: componente perpendicular al mango y componente paralela al mango.</li>
+        <li>Brazo de la componente perpendicular: la distancia medida <b>a lo largo del mango</b> desde la mano hasta la altura de A.</li>
+        <li>Brazo de la componente paralela: la separación <b>perpendicular</b> entre la línea del mango y el punto A.</li>
+        <li>Calcula cada momento con <code>M = F·d</code> y ponle signo según hacia dónde hace girar al martillo alrededor de A.</li>
+        <li>Suma los dos momentos e indica el sentido de giro (horario o antihorario).</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-2</span><div><h3>Llave apretando una tuerca</h3><span class="source">Valdez Navarro</span></div></div>
+      <p class="ask">Fuerza perpendicular al brazo de la llave; se pide el torque de apriete.</p>
+      <ol class="steps">
+        <li>Anota los datos: F, d y M como incógnita.</li>
+        <li>Convierte la distancia de cm a m.</li>
+        <li>Verifica que la fuerza sea perpendicular al brazo (si lo es, d es directamente la longitud del brazo).</li>
+        <li>Aplica <code>M = F·d</code>.</li>
+        <li>Asigna el signo por el sentido de giro (horario = negativo) y reporta la magnitud del torque en N·m.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-3</span><div><h3>Barra con dos fuerzas paralelas: resultante y su ubicación</h3><span class="source">Cota Olvera</span></div></div>
+      <p class="ask">Dos fuerzas verticales sobre una barra con apoyo en A; se pide momento resultante, fuerza resultante y dónde se ubica.</p>
+      <ol class="steps">
+        <li>Calcula el momento de cada fuerza respecto a A con <code>M = F·d</code> (d = distancia de A a cada fuerza).</li>
+        <li>Asigna el signo de cada uno según el giro que produce y súmalos: <code>M_R = Σ M</code>.</li>
+        <li>Suma las fuerzas como si fueran colineales: <code>F_R = Σ F</code> (con signo: arriba +, abajo −).</li>
+        <li>Aplica Varignon: <code>M_R = F_R · d_R</code>.</li>
+        <li>Despeja <code>d_R = M_R / F_R</code>.</li>
+        <li>Ubica F_R del lado de A donde produzca un momento <b>del mismo signo</b> que M_R, y dibújala a la distancia d_R.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-4</span><div><h3>Barra apoyada en sus extremos con su centro de gravedad desplazado</h3><span class="source">Tobin Martínez</span></div></div>
+      <p class="ask">Se conoce el peso de la barra y dónde está su centro de gravedad; se piden las reacciones en los apoyos A y B.</p>
+      <ol class="steps">
+        <li>Dibuja el diagrama de cuerpo libre: R<sub>A</sub> hacia arriba en A, R<sub>B</sub> hacia arriba en B y el peso W hacia abajo en el centro de gravedad.</li>
+        <li>Anota las distancias: de A al centro de gravedad y de B al centro de gravedad (longitud total menos la primera).</li>
+        <li>Plantea <code>ΣM_A = 0</code>. R<sub>A</sub> no genera momento en A. Queda el momento del peso y el de R<sub>B</sub> con sus signos.</li>
+        <li>Despeja R<sub>B</sub>.</li>
+        <li>Plantea <code>ΣM_B = 0</code> de la misma forma y despeja R<sub>A</sub>.</li>
+        <li>Comprueba con <code>ΣFy = 0</code>: R<sub>A</sub> + R<sub>B</sub> debe ser igual a W.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-5</span><div><h3>Barra acodada ABC con fuerza P perpendicular al tramo BC</h3><span class="source">Lerma Galindo</span></div></div>
+      <p class="ask">Se pide el momento de P respecto a B y respecto a A.</p>
+      <ol class="steps">
+        <li><b>Respecto a B:</b> como P es perpendicular a BC, el brazo es directamente la longitud BC. Aplica <code>M_B = P · BC</code>.</li>
+        <li>Asigna el signo según el giro alrededor de B.</li>
+        <li><b>Respecto a A:</b> descompón P en componente horizontal y vertical usando el ángulo del codo (sen 45° y cos 45°).</li>
+        <li>Calcula las coordenadas de C medidas desde A: horizontal = BC·cos 45°; vertical = AB + BC·sen 45°.</li>
+        <li>Brazo de la componente vertical = distancia horizontal de A a C. Brazo de la componente horizontal = distancia vertical de A a C.</li>
+        <li>Calcula los dos momentos, ponles signo y súmalos (Varignon) para obtener M<sub>A</sub>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-6</span><div><h3>Tubo doblado con dos fuerzas en A: momento resultante en O</h3><span class="source">Torres Enríquez · Hibbeler</span></div></div>
+      <p class="ask">F1 viene dada con un triángulo 3-4-5 y F2 con un ángulo; ambas actúan en el extremo A.</p>
+      <ol class="steps">
+        <li>Calcula las coordenadas de A desde O: x = suma de los tramos horizontales; y = altura del tubo.</li>
+        <li>Descompón F1 con su triángulo de pendiente: <code>F1x = F1·(4/5)</code>, <code>F1y = F1·(3/5)</code> (fíjate qué cateto corresponde a cada eje).</li>
+        <li>Descompón F2 con su ángulo, identificando de qué eje se mide (adyacente = cos, opuesto = sen).</li>
+        <li>Para cada componente, decide su signo por la dirección hacia la que apunta.</li>
+        <li>Calcula el momento de cada fuerza con <code>M = x·Fy − y·Fx</code>, o bien componente por componente con <code>F·d</code> y signo de giro.</li>
+        <li>Suma los momentos de F1 y F2 para obtener M<sub>RO</sub> e indica el sentido.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-7</span><div><h3>Columna doblada ABC fija en A, fuerza de 400 N en C</h3><span class="source">Moreno Cruz · Robinson Molina (aparece también en el catálogo 3D)</span></div></div>
+      <p class="ask">Se da AB, BC, el ángulo en B y el ángulo de la fuerza; se pide la magnitud y dirección del momento en A.</p>
+      <ol class="steps">
+        <li>Arma el triángulo ABC. Usa la <b>ley de cosenos</b> con AB, BC y el ángulo en B para hallar la distancia d = AC.</li>
+        <li>Usa la <b>ley de senos</b> para hallar el ángulo φ del triángulo en el vértice C (entre BC y AC).</li>
+        <li>En C los ángulos sobre la línea horizontal suman 180°. Obtén el ángulo θ entre la línea AC y la fuerza: <code>θ = 180° − (ángulo de BC) − (ángulo de F) − φ</code>.</li>
+        <li>Calcula la distancia perpendicular: <code>d⊥ = d · sen θ</code>.</li>
+        <li>Aplica <code>M_A = F · d⊥</code>.</li>
+        <li>Indica el sentido: observa si la fuerza hace girar la columna en sentido horario (negativo) o antihorario.</li>
+      </ol>
+      <p class="tip"><b>Para comprobar:</b> saca las coordenadas de C desde A (x = BC·cos 30°, y = AB + BC·sen 30°), descompón F con su ángulo y usa <code>M = x·Fy − y·Fx</code>. Debe darte lo mismo.</p>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-8</span><div><h3>Viga con tres fuerzas: momento de cada una respecto a A</h3><span class="source">Padilla Cruz · Hibbeler 4-13</span></div></div>
+      <p class="ask">F1 vertical, F2 con triángulo 3-4-5 y F3 inclinada con un ángulo, en distintos puntos de la viga.</p>
+      <ol class="steps">
+        <li>Anota la distancia horizontal de A a cada fuerza sumando los tramos de la viga.</li>
+        <li><b>F1</b> (vertical): <code>M1 = −F1·d1</code> si gira horario.</li>
+        <li><b>F2</b>: descompón con 3-4-5. La componente horizontal tiene su línea de acción sobre la viga y pasa por A, así que no da momento. Solo la vertical genera momento con su distancia horizontal.</li>
+        <li><b>F3</b>: descompón con su ángulo. La componente horizontal usa como brazo la distancia vertical (el desfase del punto respecto a la viga); la vertical usa la distancia horizontal total desde A.</li>
+        <li>Pon signo a cada momento según el giro que produce alrededor de A.</li>
+        <li>Reporta el momento de cada fuerza; si piden el total, súmalos.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-9</span><div><h3>Pizarra articulada en O: fuerza F para equilibrarla</h3><span class="source">Montiel Moreno · fisimat</span></div></div>
+      <p class="ask">Pizarra de ancho d y peso W, sostenida por una fuerza F a 37° en el extremo opuesto a la articulación.</p>
+      <ol class="steps">
+        <li>Dibuja el diagrama: W hacia abajo en el centro (a d/2 de O); F en el extremo, a distancia d de O.</li>
+        <li>Descompón F: la componente horizontal pasa por O (no da momento); solo cuenta la vertical, <code>F·sen 37°</code>.</li>
+        <li>Plantea equilibrio de momentos en O: <code>ΣM_O = 0 → −W·(d/2) + F·sen 37°·d = 0</code>.</li>
+        <li>Simplifica: la d se cancela en ambos términos.</li>
+        <li>Despeja F.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-10</span><div><h3>Brazo doblado con apoyos en A y B y dos cargas</h3><span class="source">Guzmán Hernández</span></div></div>
+      <p class="ask">Carga vertical en el tramo horizontal y carga inclinada a 60° en el tramo diagonal; se piden R<sub>A</sub>, R<sub>Bx</sub> y R<sub>By</sub>.</p>
+      <ol class="steps">
+        <li>Dibuja el diagrama: R<sub>A</sub> vertical en A (rodillo); R<sub>Bx</sub> y R<sub>By</sub> en B (articulación); las dos cargas.</li>
+        <li>Descompón la carga inclinada en Fx y Fy usando su ángulo de 60°.</li>
+        <li>Obtén la distancia horizontal de B a cada carga y a A (todas las verticales necesitan su brazo horizontal).</li>
+        <li>Plantea <code>ΣM_B = 0</code>: R<sub>Bx</sub> y R<sub>By</sub> no dan momento en B. Despeja R<sub>A</sub>.</li>
+        <li>Plantea <code>ΣFy = 0</code> y despeja R<sub>By</sub>.</li>
+        <li>Plantea <code>ΣFx = 0</code> y despeja R<sub>Bx</sub> (es igual en magnitud a Fx, en sentido contrario).</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-11</span><div><h3>Barra con peso propio y una fuerza vertical: momento resultante en O</h3><span class="source">Mendoza Franco · fisimat</span></div></div>
+      <p class="ask">Barra uniforme de peso conocido y una fuerza F hacia arriba a cierta distancia de O.</p>
+      <ol class="steps">
+        <li>Dibuja el diagrama: F hacia arriba en su punto; W hacia abajo en el centro de la barra (mitad de la longitud total).</li>
+        <li>Momento de F: <code>M_F = F·d_F</code>, positivo si gira antihorario.</li>
+        <li>Momento del peso: <code>M_W = W·(L/2)</code>, negativo porque gira horario.</li>
+        <li>Suma con signos: <code>M_R = M_F + M_W</code>.</li>
+        <li>Interpreta el signo para decir hacia dónde gira la barra.</li>
+      </ol>
+      <p class="dup">Este ejercicio aparece dos veces en el catálogo (páginas 12 y 13).</p>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-12</span><div><h3>Fuerza oblicua en la esquina de una barra en L</h3><span class="source">Valenzuela Castañeda · fisimat</span></div></div>
+      <p class="ask">F actúa con un ángulo de 37° respecto a la vertical, en el extremo de una barra con tramo horizontal y tramo vertical.</p>
+      <ol class="steps">
+        <li>Descompón F. Como el ángulo se mide desde la vertical: <code>Fx = F·sen 37°</code>, <code>Fy = F·cos 37°</code>.</li>
+        <li>Brazo de Fx: la distancia <b>vertical</b> entre O y el punto de aplicación.</li>
+        <li>Brazo de Fy: la distancia <b>horizontal</b> entre O y el punto de aplicación.</li>
+        <li>Calcula <code>Mx = Fx·d_vertical</code> y <code>My = Fy·d_horizontal</code>, y asigna a cada uno su signo de giro.</li>
+        <li>Suma algebraicamente para obtener el momento de F respecto a O.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-13</span><div><h3>Barra que gira en O con tres fuerzas inclinadas (kgf)</h3><span class="source">Lara Vázquez · UNNE problema 8</span></div></div>
+      <p class="ask">a) Momento de cada fuerza y el resultante. b) Fuerza perpendicular en el extremo derecho para equilibrar.</p>
+      <ol class="steps">
+        <li>Anota para cada fuerza: su distancia r al eje O sobre la barra y el ángulo θ que forma con la barra.</li>
+        <li>Calcula cada momento con <code>M = r·F·sen θ</code>. Una fuerza perpendicular a la barra usa sen 90° = 1.</li>
+        <li>Asigna signo: antihorario positivo, horario negativo (fíjate de qué lado de O está la fuerza y hacia dónde jala).</li>
+        <li>Suma los tres para obtener M<sub>R</sub>.</li>
+        <li><b>Inciso b:</b> la fuerza de equilibrio debe dar un momento igual a M<sub>R</sub> con signo contrario: <code>F·r_extremo = −M_R</code>.</li>
+        <li>Despeja <code>F = −M_R / r_extremo</code>. El signo indica el sentido (negativo = hacia abajo).</li>
+        <li>Comprueba que <code>F·r_extremo + M_R = 0</code>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-14</span><div><h3>Barra doblada con cuatro fuerzas: momento resultante en O</h3><span class="source">Ariza Rodríguez · Hibbeler</span></div></div>
+      <p class="ask">Dos fuerzas en el tramo recto y dos en el extremo del tramo inclinado 30°.</p>
+      <ol class="steps">
+        <li>Toma antihorario como positivo: <code>M_RO = Σ F·d</code>.</li>
+        <li>Para cada fuerza, halla la distancia perpendicular desde O hasta su línea de acción.</li>
+        <li>Si la línea de acción de una fuerza pasa por O, su momento es 0.</li>
+        <li>Para el extremo del tramo inclinado, proyecta su longitud: vertical = L·sen 30°, horizontal = L·cos 30°. Súmale el tramo recto a la horizontal.</li>
+        <li>Las fuerzas horizontales usan la distancia vertical; las verticales usan la horizontal.</li>
+        <li>Suma con signos. Reporta la magnitud y el sentido (si sale negativo, es horario).</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-15</span><div><h3>Pluma de grúa: tensión del cable y fuerza en el eje A</h3><span class="source">Vázquez Silva · OpenStax</span></div></div>
+      <p class="ask">Pluma de longitud L a 30°, cable a 10° de la pluma, masa de la pluma y de la carga conocidas.</p>
+      <ol class="steps">
+        <li>Calcula los pesos: <code>W_P = m_P·g</code> (pluma) y <code>W_C = m_C·g</code> (carga).</li>
+        <li>Diagrama de la pluma: T en B a lo largo del cable; W<sub>P</sub> en el centro (L/2); W<sub>C</sub> en B; reacciones A<sub>x</sub> y A<sub>y</sub> en A.</li>
+        <li>Momento de T en A: <code>T·L·sen(ángulo entre cable y pluma)</code>.</li>
+        <li>Momentos de los pesos: brazo horizontal = distancia sobre la pluma × cos 30° (equivale a sen 60°).</li>
+        <li>Plantea <code>ΣM_A = 0</code> con los signos de cada giro y despeja T.</li>
+        <li>Ángulo del cable con la horizontal = 30° + 10°. Con él plantea <code>ΣFx = 0</code> y despeja A<sub>x</sub>.</li>
+        <li>Plantea <code>ΣFy = 0</code> y despeja A<sub>y</sub>.</li>
+        <li>Fuerza total en A: <code>F_A = √(Ax² + Ay²)</code>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-16</span><div><h3>Palanca de cambios: fuerza mínima P</h3><span class="source">López Barajas · Beer-Johnston 3.6</span></div></div>
+      <p class="ask">Se da el momento requerido alrededor de B y las dimensiones horizontal y vertical de la palanca.</p>
+      <ol class="steps">
+        <li>La fuerza es mínima cuando el brazo es máximo, es decir, cuando P es <b>perpendicular</b> a la línea BA.</li>
+        <li>Calcula la longitud BA con Pitágoras: <code>d = √(vertical² + horizontal²)</code>.</li>
+        <li>Despeja de <code>M = P·d</code>: <code>P_min = M / d</code>.</li>
+        <li>Calcula el ángulo de la palanca: <code>θ = tan⁻¹(horizontal / vertical)</code>.</li>
+        <li>Como P es perpendicular a BA, su ángulo con la horizontal es α = θ.</li>
+        <li>Reporta la magnitud de P<sub>min</sub>, el ángulo α y el sentido que produce el giro pedido.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d2">2D-17</span><div><h3>Malacate: tensión del cable para un momento dado en D</h3><span class="source">Murillo Sánchez · Beer-Johnston</span></div></div>
+      <p class="ask">El cable va del malacate al punto C del poste CD; se conoce el momento requerido y la distancia d.</p>
+      <ol class="steps">
+        <li>Calcula el ángulo del cable: <code>θ = tan⁻¹(altura de C / (d + desfase horizontal de C))</code>.</li>
+        <li>Escribe las componentes con F como incógnita: <code>Fx = F·cos θ</code>, <code>Fy = F·sen θ</code>.</li>
+        <li>Brazo de Fx: la altura de C sobre D. Brazo de Fy: la distancia horizontal entre C y D.</li>
+        <li>Escribe el momento en D: <code>M_D = Fx·(altura) − Fy·(horizontal)</code> (revisa el sentido de cada uno).</li>
+        <li>Iguala al momento dado y despeja F.</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ================= 3D ================= -->
+  <section id="ej3d">
+    <div class="section-head">
+      <span class="eyebrow">Parte 4 · Catálogo Momentos 3D</span>
+      <h2>Ejercicios en 3D</h2>
+    </div>
+    <p class="tip"><b>Receta general para 3D:</b> 1) coordenadas de los puntos · 2) vector r desde el punto de momento hasta la fuerza · 3) fuerza como vector (magnitud × unitario) · 4) determinante <code>r × F</code> · 5) si lo piden: magnitud, ángulos directores o componente sobre un eje.</p>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-1</span><div><h3>Par formado por dos llaves sobre un tubo</h3><span class="source">Valles Moreno</span></div></div>
+      <p class="ask">Dos fuerzas iguales y opuestas en los mangos; se pide el par M como vector.</p>
+      <ol class="steps">
+        <li>Ubica los ejes del dibujo y el origen O sobre el tubo.</li>
+        <li>Escribe el vector posición de cada mango: r<sub>1</sub> y r<sub>2</sub> (convierte mm a m).</li>
+        <li>Escribe cada fuerza como vector según el eje en el que apunta: F<sub>1</sub> = (0, 0, +F), F<sub>2</sub> = (0, 0, −F) o lo que indique el dibujo.</li>
+        <li>Calcula <code>M1 = r1 × F1</code> con el determinante.</li>
+        <li>Calcula <code>M2 = r2 × F2</code> con el determinante.</li>
+        <li>Suma: <code>M = M1 + M2</code> y exprésalo en i, j, k (N·m).</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-2</span><div><h3>Llave de torsión con fuerza horizontal perpendicular al mango</h3><span class="source">García Duarte</span></div></div>
+      <p class="ask">Se pide la magnitud y los ángulos directores del momento respecto a O.</p>
+      <ol class="steps">
+        <li>Coordenadas del punto A donde se aplica la fuerza: x = L·sen 15°, y = L·cos 15°, z = altura del mango.</li>
+        <li>La fuerza es horizontal y perpendicular al mango: Fx = −F·cos 15°, Fy = F·sen 15°, Fz = 0 (revisa los signos con el dibujo).</li>
+        <li>Escribe r<sub>OA</sub> y F en i, j, k.</li>
+        <li>Calcula <code>M_O = r_OA × F</code>.</li>
+        <li>Magnitud: <code>|M| = √(Mx² + My² + Mz²)</code>.</li>
+        <li>Ángulos directores: <code>α = cos⁻¹(Mx/|M|)</code>, <code>β = cos⁻¹(My/|M|)</code>, <code>γ = cos⁻¹(Mz/|M|)</code>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-3</span><div><h3>Grúa industrial con carga en el punto C</h3><span class="source">Martínez Gurrola</span></div></div>
+      <p class="ask">Se da la posición de la carga C(x, y, z) y su masa; se pide el momento respecto a la base O.</p>
+      <ol class="steps">
+        <li>Calcula el peso: <code>W = m·g</code>.</li>
+        <li>Identifica cuál eje es el vertical en el enunciado y escribe la fuerza solo en ese eje, con signo negativo (hacia abajo).</li>
+        <li>Vector posición: <code>r = OC</code> = coordenadas de C.</li>
+        <li>Calcula <code>M = r × F</code> con el determinante.</li>
+        <li>Interpreta: la componente sobre el eje vertical sale 0, porque la fuerza es paralela a ese eje.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-4</span><div><h3>Mástil con dos cables F<sub>B</sub> y F<sub>C</sub>: momento resultante en O</h3><span class="source">Hibbeler 4-42</span></div></div>
+      <p class="ask">Ambos cables salen del punto A en lo alto del mástil.</p>
+      <ol class="steps">
+        <li>Escribe las coordenadas de O, A, B y C con el dibujo.</li>
+        <li>Vector posición del momento: <code>r_OA = A − O</code>.</li>
+        <li>Para F<sub>B</sub>: <code>r_AB = B − A</code>, su magnitud y su unitario. Luego <code>F_B = F_B · u_AB</code>.</li>
+        <li>Para F<sub>C</sub>: <code>r_AC = C − A</code>, su magnitud y su unitario. Luego <code>F_C = F_C · u_AC</code>.</li>
+        <li>Calcula <code>M_O,B = r_OA × F_B</code> y <code>M_O,C = r_OA × F_C</code>.</li>
+        <li>Suma: <code>M_R = M_O,B + M_O,C</code>. Atajo: como ambas actúan en A, también sirve <code>r_OA × (F_B + F_C)</code>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-5</span><div><h3>Columna doblada ABC con fuerza de 400 N</h3><span class="source">Robinson Molina</span></div></div>
+      <p class="dup">Es el mismo ejercicio que 2D-7 (ley de cosenos, ley de senos, d⊥ = d·sen θ, M = F·d⊥). Sigue esos pasos.</p>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-6</span><div><h3>Cadena AB sobre una puerta: momento respecto a la bisagra (eje x)</h3><span class="source">Cota Olvera · Hibbeler 4-55</span></div></div>
+      <p class="ask">La cadena va de un punto A de la pared al punto B de la puerta, que está girada 20°.</p>
+      <ol class="steps">
+        <li>Coordenadas de A con el dibujo. Coordenadas de B usando el giro de la puerta: (L·cos 20°, L·sen 20°, 0).</li>
+        <li>Vector de la cadena: la fuerza sobre la puerta en B jala <b>hacia A</b>, así que usa <code>r_BA = A − B</code>.</li>
+        <li>Magnitud y unitario de ese vector. Fuerza: <code>F = F · u_BA</code>.</li>
+        <li>Vector posición desde un punto del eje (O) hasta B: <code>r_OB</code>.</li>
+        <li>Calcula <code>M_O = r_OB × F</code>.</li>
+        <li>El momento a lo largo de la bisagra es la componente sobre el eje x: <code>M_x = i · M_O</code>. Reporta su magnitud.</li>
+      </ol>
+      <p class="tip"><b>Ojo:</b> si usas la dirección A→B en lugar de B→A, solo cambia el signo. Lo que importa es saber hacia dónde jala la cadena.</p>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-7</span><div><h3>Placa sostenida por el alambre CD: momento en A</h3><span class="source">Robinson Molina · Beer-Johnston 3.4</span></div></div>
+      <p class="ask">Se conoce la tensión del alambre y las medidas de la placa (en mm).</p>
+      <ol class="steps">
+        <li>Coordenadas de A, C y D (convierte mm a m).</li>
+        <li>Vector del punto de momento a la fuerza: <code>r_C/A = C − A</code>.</li>
+        <li>Vector del alambre: <code>CD = D − C</code> (el alambre jala a C hacia D).</li>
+        <li>Magnitud <code>|CD|</code> y fuerza <code>F = T · CD / |CD|</code>.</li>
+        <li>Calcula <code>M_A = r_C/A × F</code> con el determinante y exprésalo en i, j, k.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-8</span><div><h3>Tobera de vapor sobre los álabes de una turbina</h3><span class="source">Erenas Pino · Bedford-Fowler 4.84</span></div></div>
+      <p class="ask">La fuerza ya viene en i, j, k y se da el punto de aplicación en mm.</p>
+      <ol class="steps">
+        <li>Convierte las coordenadas del punto de mm a m: ese es r.</li>
+        <li>Escribe F tal como viene.</li>
+        <li>Arma el determinante con r en la fila 2 y F en la fila 3.</li>
+        <li>Calcula Mx, My y Mz con las fórmulas del determinante.</li>
+        <li>Si piden el momento respecto al eje de la turbina, toma solo la componente sobre ese eje.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-9</span><div><h3>Barra doblada con fuerza de 875 N en A: momento en O</h3><span class="source">Bernal Moreno · P4-50</span></div></div>
+      <p class="ask">La dirección de la fuerza viene dada por tres medidas en mm.</p>
+      <ol class="steps">
+        <li>Vector posición r<sub>OA</sub>: suma los tramos de la barra en x, y, z con su signo.</li>
+        <li>Toma las tres medidas de la dirección de la fuerza como un vector (dx, dy, dz).</li>
+        <li>Calcula su magnitud <code>√(dx² + dy² + dz²)</code>.</li>
+        <li>Fuerza: <code>F = 875 · (dx, dy, dz) / magnitud</code>.</li>
+        <li>Calcula <code>M_O = r_OA × F</code>.</li>
+        <li>Si trabajaste en mm, el resultado sale en N·mm: divide entre 1000 para N·m.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-10</span><div><h3>Dos fuerzas sobre una barra: momento resultante en O</h3><span class="source">Ariza Rodríguez · Hibbeler 4-15</span></div></div>
+      <p class="ask">F<sub>1</sub> y F<sub>2</sub> ya vienen como vectores cartesianos.</p>
+      <ol class="steps">
+        <li>Vector posición de cada punto de aplicación desde O: r<sub>A</sub> y r<sub>B</sub> (lee las medidas del dibujo con sus signos).</li>
+        <li>Calcula <code>r_A × F1</code> con el determinante.</li>
+        <li>Calcula <code>r_B × F2</code> con el determinante.</li>
+        <li>Suma componente por componente: <code>M_RO = r_A×F1 + r_B×F2</code>.</li>
+        <li>Si lo piden: magnitud y ángulos directores.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-11</span><div><h3>Puntal de madera AB que sostiene un techo: momento en C</h3><span class="source">López Barajas · Beer-Johnston 3.24</span></div></div>
+      <p class="ask">El puntal ejerce en A una fuerza dirigida a lo largo de BA.</p>
+      <ol class="steps">
+        <li>Coordenadas de A, B y C. Cuidado con los signos: lo que está hacia abajo del origen es y negativa.</li>
+        <li>Vector posición: <code>r_A/C = A − C</code>.</li>
+        <li>Vector del puntal: <code>BA = A − B</code> (empuja desde B hacia A).</li>
+        <li>Magnitud <code>|BA|</code> y fuerza <code>F = F · BA / |BA|</code>.</li>
+        <li>Calcula <code>M_C = r_A/C × F</code> con el determinante.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-12</span><div><h3>Tractor que jala un árbol con una cuerda</h3><span class="source">Luna Franco</span></div></div>
+      <p class="ask">La cuerda va de A (en el tronco) a B (el tractor); se pide el momento respecto a la base O.</p>
+      <ol class="steps">
+        <li>Coordenadas: O en la base (origen), A en el tronco, B en el tractor.</li>
+        <li>Vector de la cuerda: <code>r_AB = B − A</code>.</li>
+        <li>Magnitud y unitario: <code>λ_AB = r_AB / |r_AB|</code>.</li>
+        <li>Fuerza: <code>F = F · λ_AB</code>.</li>
+        <li>Vector posición: <code>r_OA = A − O</code>.</li>
+        <li>Calcula <code>M_O = r_OA × F</code> e interpreta cada componente como giro alrededor de ese eje.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-13</span><div><h3>Cables AB y BC sujetando un árbol: momento en O de la resultante</h3><span class="source">Murillo Sánchez K. · Beer-Johnston</span></div></div>
+      <p class="ask">Se conocen las tensiones de los dos cables, que se unen al tronco en B.</p>
+      <ol class="steps">
+        <li>Coordenadas de O, A, B y C.</li>
+        <li>Vector posición del punto de aplicación: <code>r_B</code>.</li>
+        <li>Cable AB: vector de B hacia A, <code>A − B</code>; su magnitud, su unitario y <code>F_BA = T_AB · u</code>.</li>
+        <li>Cable BC: vector de B hacia C, <code>C − B</code>; su magnitud, su unitario y <code>F_BC = T_BC · u</code>.</li>
+        <li>Suma las fuerzas: <code>F = F_BA + F_BC</code>.</li>
+        <li>Calcula <code>M_O = r_B × F</code>.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <div class="ex-head"><span class="tag d3">3D-14</span><div><h3>Ménsula ABC con fuerza de 200 N en C: momento en A</h3><span class="source">Murillo Sánchez B. · Beer-Johnston</span></div></div>
+      <p class="ask">La fuerza viene con dos ángulos (30° con la vertical y 60°) y las medidas están en mm.</p>
+      <ol class="steps">
+        <li>Coloca A en el origen. Obtén C sumando las medidas del dibujo (convierte mm a m).</li>
+        <li>Vector posición: <code>r = C − A</code>.</li>
+        <li>Descompón la fuerza con los ángulos: identifica qué componente es 0 y cuáles llevan sen y cos, y pon los signos según hacia dónde apunta.</li>
+        <li>Escribe F en i, j, k.</li>
+        <li>Calcula <code>M_A = r × F</code> con el determinante.</li>
+      </ol>
+    </article>
+  </section>
+
+  <footer>
+    Basado en los catálogos «Momentos 2D» (19 págs.) y «Momentos 3D» (17 págs.) de la Unidad 2 de Estática, 2025. Cada ficha indica el autor del ejercicio en el catálogo y su fuente.
+  </footer>
+</div>

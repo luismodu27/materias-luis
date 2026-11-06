@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtros y Convolución</title>
+<meta name="description" content="Guía visual e interactiva de la Lecture 2: convolución, padding, stride, dilation, detección de bordes y el salto a las CNN.">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f0efec; --ink:#1d1d1f; --muted:#62615c; --line:#dcdad4;
+  --accent:#6741d9; --accent-soft:#e9e3ff; --accent-ink:#4c2fb0;
+  --out:#2b8a3e; --out-soft:#d3f9d8;
+  --pos:#e8590c; --neg:#1c7ed6; --zero:#f1f0ec;
+  --pad:#b4b2aa; --pad-bg:#ebeae5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+  --cell:44px; --gap:3px; --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416; --surface:#1d1d21; --surface-2:#26262b; --ink:#ececee; --muted:#a3a2ab; --line:#36363d;
+    --accent:#9775fa; --accent-soft:#2d2250; --accent-ink:#c4b2ff;
+    --out:#51cf66; --out-soft:#173b20;
+    --pos:#ff8a3d; --neg:#4dabf7; --zero:#2a2a30;
+    --pad:#6f6e77; --pad-bg:#232328;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141416; --surface:#1d1d21; --surface-2:#26262b; --ink:#ececee; --muted:#a3a2ab; --line:#36363d;
+  --accent:#9775fa; --accent-soft:#2d2250; --accent-ink:#c4b2ff;
+  --out:#51cf66; --out-soft:#173b20;
+  --pos:#ff8a3d; --neg:#4dabf7; --zero:#2a2a30;
+  --pad:#6f6e77; --pad-bg:#232328;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{padding:40px 0 18px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:650}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:720px;margin:0}
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;align-items:center}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.toc a:hover{border-color:var(--accent)}
+nav.toc .sp{flex:1}
+nav.toc button{flex:none}
+section.mod{padding:42px 0 10px;scroll-margin-top:56px}
+.modhead{display:flex;gap:14px;align-items:baseline;margin-bottom:6px}
+.num{flex:none;width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+h2{font-size:clamp(22px,3.4vw,30px);margin:0;letter-spacing:-.01em}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.analogy{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+.analogy .ic{font-size:22px;line-height:1}
+.analogy b{color:var(--accent-ink)}
+.take{border-left:4px solid var(--out);background:var(--out-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);border-radius:10px;padding:10px 14px;display:inline-block;margin:6px 0;overflow-x:auto;max-width:100%}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* ── grids ── */
+.grid{display:grid;gap:var(--gap);position:relative;width:max-content}
+.cell{width:var(--cell);height:var(--cell);border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;position:relative;transition:background .25s,color .25s,box-shadow .25s;font-size:15px}
+.vbox .cell{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cell .w{position:absolute;right:3px;bottom:1px;font-size:10px;font-weight:600;color:var(--accent-ink);opacity:0}
+.cell.win{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.cell.win .w{opacity:1}
+.cell.k{background:var(--accent);color:#fff}
+.cell.o-empty{background:transparent;color:transparent;border:1.5px dashed var(--line)}
+.cell.o-done{background:var(--out-soft);color:var(--ink)}
+.cell.o-now{background:var(--out);color:#fff;transform:scale(1.04)}
+.cell.clickable{cursor:pointer}
+.cell.pad{background:var(--pad-bg);color:var(--pad);border:1.5px dashed var(--pad);font-weight:500}
+.cell.tap{background:var(--accent);color:#fff}
+.cell.pad.tap{background:color-mix(in srgb,var(--accent) 55%,var(--pad-bg));color:#fff;border-style:solid;border-color:var(--accent)}
+.cell.hole{background:var(--accent-soft)}
+.cell.trail::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--out);top:4px;left:4px}
+.foot{pointer-events:none;border:2.5px solid var(--accent);border-radius:9px;margin:-3px;z-index:2;transition:all .3s}
+.figrow{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:center}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.op{font-size:26px;color:var(--muted);font-weight:300}
+.scroll-x{overflow-x:auto;padding-bottom:4px;max-width:100%}
+
+/* módulo 1 */
+.calc{margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.terms{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.term{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--surface-2);border-radius:8px;padding:4px 7px}
+.term b{color:var(--accent-ink)}
+.term.z{opacity:.45}
+.sum{font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.sum strong{background:var(--out);color:#fff;border-radius:8px;padding:3px 9px;font-size:17px}
+.smallgrid{--cell:30px}
+.smallgrid .cell{font-size:12px;border-radius:5px}
+
+/* módulo 2 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.vbox{background:var(--surface-2);border-radius:12px;padding:14px;min-width:0}
+.vbox h4{margin:0 0 2px;font-size:15px}
+.vbox .sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.vrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.mini{--cell:26px;--gap:2px}
+.mini .cell{font-size:11px;border-radius:5px}
+.tiny{--cell:22px;--gap:2px}
+.tiny .cell{font-size:10px;border-radius:4px}
+.badge{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 8px;margin-top:10px}
+.why{font-size:14px;margin-top:10px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin-bottom:12px}
+.sliders label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.sliders label b{color:var(--ink);font-size:15px}
+input[type=range]{accent-color:var(--accent);width:100%}
+
+/* módulo 3 */
+.strip{display:flex;gap:3px;align-items:center;flex-wrap:nowrap}
+.strip .lab{width:150px;flex:none;font-size:13px;color:var(--muted);font-weight:600}
+.strip .cell{--cell:40px;font-size:12px}
+.chart{width:100%;max-width:780px;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px;font-family:system-ui,sans-serif}
+.kgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kcard{background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:var(--ink)}
+.kcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.kcard h4{margin:0 0 2px;font-size:14px}
+.kcard .sub{font-size:12px;color:var(--muted);margin-bottom:8px;min-height:2.6em}
+.kgrid{--cell:34px;--gap:2px}
+.kgrid .cell{font-size:12.5px;border-radius:5px}
+.lab2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+canvas.img{width:100%;max-width:340px;height:auto;border-radius:10px;display:block;background:#000;image-rendering:auto}
+canvas.px{image-rendering:pixelated}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+
+/* módulo 4 */
+.lanes{display:grid;gap:14px}
+.lane{background:var(--surface-2);border-radius:14px;padding:14px}
+.lane h4{margin:0 0 10px;font-size:15px}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;row-gap:10px}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;min-width:92px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-size:13.5px}
+.node small{color:var(--muted);font-size:11.5px}
+.node.hand{border-color:var(--pos);box-shadow:inset 0 0 0 1px var(--pos)}
+.node.learn{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.arrow{display:grid;place-items:center;color:var(--muted);padding:0 6px;font-size:18px}
+.bridge{text-align:center;font-size:14px;padding:10px;border:2px dashed var(--accent);border-radius:12px;background:var(--surface)}
+.gabors{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:440px}
+.gabors canvas{width:100%;aspect-ratio:1;border-radius:6px;image-rendering:pixelated}
+.trainrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:start}
+.hier{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.hier .step{background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:13.5px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
+
+@media (max-width:600px){
+  :root{--cell:38px}
+  .smallgrid{--cell:26px}
+  .mini{--cell:22px}
+  .tiny{--cell:19px}
+  .kgrid{--cell:30px}
+  .strip .lab{width:92px;font-size:12px}
+  .strip .cell{--cell:30px;font-size:10.5px}
+  .arrow{transform:rotate(90deg);width:100%;padding:2px 0}
+  .flow{flex-direction:column}
+  .gabors{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">Visión por Computadora · Lecture 2</div>
+  <h1>Filtros y Convolución</h1>
+  <p class="lead">Una guía para <em>ver</em> la convolución: cómo un kernel recorre la imagen, qué controlan padding, stride y dilation, por qué los bordes son derivadas y cómo todo esto se convierte en una CNN. Todo es interactivo: toca los botones.</p>
+</header>
+
+<nav class="toc" aria-label="Módulos">
+  <div class="wrap">
+    <a href="#m1">1 · Paso a paso</a>
+    <a href="#m2">2 · Padding · Stride · Dilation</a>
+    <a href="#m3">3 · Bordes y derivadas</a>
+    <a href="#m4">4 · Hacia las CNN</a>
+    <span class="sp"></span>
+    <button id="theme" type="button" title="Cambiar tema">◐ Tema</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ═══════════════════════ MÓDULO 1 ═══════════════════════ -->
+<section class="mod" id="m1">
+  <div class="modhead"><span class="num">1</span><h2>Convolución paso a paso</h2></div>
+  <div class="analogy"><span class="ic">🔦</span><div><b>Analogía:</b> el kernel es una <b>linterna con una plantilla de pesos</b>. La apoyas sobre un trozo de la imagen, multiplicas cada píxel iluminado por su peso, sumas todo y anotas <b>un solo número</b>. Luego mueves la linterna un paso y repites.</div></div>
+
+  <div class="card">
+    <div class="scroll-x">
+      <div class="figrow">
+        <figure><figcaption>Imagen I · 5×5</figcaption><div class="grid" id="m1-in"></div></figure>
+        <div class="op">⊛</div>
+        <figure><figcaption>Kernel K · 3×3</figcaption><div class="grid" id="m1-k"></div></figure>
+        <div class="op">=</div>
+        <figure><figcaption>Salida · 3×3 <span class="muted" style="font-weight:400">(toca una celda)</span></figcaption><div class="grid" id="m1-out"></div></figure>
+      </div>
+    </div>
+    <div class="calc">
+      <figure class="smallgrid"><figcaption>Parche ⊙ K (elemento a elemento)</figcaption><div class="grid" id="m1-prod"></div></figure>
+      <div style="flex:1;min-width:240px">
+        <div class="muted" style="font-size:13px;font-weight:600;margin-bottom:6px" id="m1-where"></div>
+        <div class="terms" id="m1-terms"></div>
+        <div class="sum" id="m1-sum" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="m1-prev" type="button">◀ Anterior</button>
+      <button id="m1-play" type="button" class="primary">▶ Reproducir</button>
+      <button id="m1-next" type="button">Siguiente ▶</button>
+      <button id="m1-reset" type="button">↺ Reiniciar</button>
+      <label class="muted" style="font-size:13px">Kernel:
+        <select id="m1-preset">
+          <option value="ejemplo">Ejemplo de clase</option>
+          <option value="identidad">Identidad (no cambia nada)</option>
+          <option value="caja">Desenfoque de caja (promedio)</option>
+          <option value="sobelx">Sobel X (bordes verticales)</option>
+        </select>
+      </label>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--accent)"></i>ventana del kernel (el número pequeño es el peso)</span>
+      <span><i class="sw" style="background:var(--out)"></i>celda de salida que se está calculando</span>
+    </div>
+  </div>
+
+  <div class="formula">Y[i, j] = Σ<sub>m</sub> Σ<sub>n</sub> I[i+m, j+n] · K[m, n]</div>
+  <p class="muted" style="font-size:14px">⚠️ Detalle de examen: lo que CNNs y OpenCV llaman “convolución” es en realidad <b>correlación cruzada</b> (no voltean el kernel). La convolución matemática estricta voltea K 180° antes de deslizarlo. Con kernels simétricos (caja, Gauss, Laplaciano) da igual; con Sobel cambia el signo.</p>
+  <div class="take"><b>En una frase:</b> cada píxel de salida = producto punto entre el kernel y el parche de imagen que tiene debajo. Salida de 5×5 con kernel 3×3 → (5 − 3) + 1 = 3 por lado.</div>
+</section>
+
+<!-- ═══════════════════════ MÓDULO 2 ═══════════════════════ -->
+<section class="mod" id="m2">
+  <div class="modhead"><span class="num">2</span><h2>Parámetros espaciales</h2></div>
+  <p>Tres perillas controlan <b>dónde</b> se apoya el kernel y <b>cuánto</b> ve. Una sola fórmula las une:</p>
+  <div class="formula">O = ⌊ (N + 2P − D·(K − 1) − 1) / S ⌋ + 1</div>
+  <p class="muted" style="font-size:14px">N = lado de la imagen · K = lado del kernel · P = padding · S = stride · D = dilation</p>
+
+  <h3>Padding: el “paspartú” de ceros</h3>
+  <div class="analogy"><span class="ic">🖼️</span><div><b>Analogía:</b> como el marco blanco alrededor de una foto. Al agregar un borde de ceros, el kernel puede <b>centrarse en los píxeles de la orilla</b>, así que la salida no se encoge y los bordes reciben tanta atención como el centro.</div></div>
+  <div class="compare" id="cmp-pad"></div>
+
+  <h3>Stride: el largo del paso</h3>
+  <div class="analogy"><span class="ic">👣</span><div><b>Analogía:</b> caminar revisando baldosas. Con <b>S = 1</b> pisas todas; con <b>S = 2</b> pisas una sí y una no: terminas antes, pero tu mapa de salida es <b>más pequeño</b> (≈ la mitad por lado). Es una forma barata de reducir resolución.</div></div>
+  <div class="compare" id="cmp-stride"></div>
+
+  <h3>Dilation: abrir los dedos</h3>
+  <div class="analogy"><span class="ic">🖐️</span><div><b>Analogía:</b> tu mano tiene 5 dedos sin importar si la abres o la cierras, pero abierta <b>abarca más</b>. Un kernel dilatado usa los <b>mismos 9 pesos</b> con huecos entre ellos: su campo receptivo crece de 3×3 a 5×5 sin costo extra.</div></div>
+  <div class="compare" id="cmp-dil"></div>
+
+  <h3>Laboratorio libre</h3>
+  <div class="card">
+    <div class="sliders">
+      <label>Imagen N <b id="pg-n-v">5</b><input type="range" id="pg-n" min="4" max="9" value="5"></label>
+      <label>Kernel K <b id="pg-k-v">3</b><input type="range" id="pg-k" min="1" max="5" step="2" value="3"></label>
+      <label>Padding P <b id="pg-p-v">0</b><input type="range" id="pg-p" min="0" max="3" value="0"></label>
+      <label>Stride S <b id="pg-s-v">1</b><input type="range" id="pg-s" min="1" max="3" value="1"></label>
+      <label>Dilation D <b id="pg-d-v">1</b><input type="range" id="pg-d" min="1" max="3" value="1"></label>
+    </div>
+    <div id="pg"></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--accent)"></i>píxel que multiplica un peso</span>
+    <span><i class="sw" style="background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)"></i>hueco de la dilatación (se salta)</span>
+    <span><i class="sw" style="background:var(--pad-bg);border:1px dashed var(--pad)"></i>cero de padding</span>
+    <span><i class="sw" style="background:var(--out);border-radius:50%"></i>centros ya visitados</span>
+  </div>
+  <div class="take"><b>En una frase:</b> Padding ↑ → salida más grande y bordes rescatados · Stride ↑ → salida más pequeña · Dilation ↑ → ve más lejos con los mismos pesos (y la salida se achica si no hay padding).</div>
+</section>
+
+<!-- ═══════════════════════ MÓDULO 3 ═══════════════════════ -->
+<section class="mod" id="m3">
+  <div class="modhead"><span class="num">3</span><h2>Detección de bordes = derivadas</h2></div>
+  <div class="analogy"><span class="ic">⛰️</span><div><b>Analogía:</b> imagina la intensidad como el <b>perfil de un terreno</b>. Un borde es un <b>acantilado</b>. La 1ª derivada es la <b>pendiente</b>: cero en lo plano, enorme en el acantilado (un <b>pico</b>). La 2ª derivada mide si la pendiente acelera o frena: es positiva al pie, negativa arriba y <b>cruza por cero</b> justo en el borde.</div></div>
+
+  <h3>Una fila de píxeles, tres lecturas</h3>
+  <div class="card">
+    <div class="scroll-x" id="strips"></div>
+    <p class="muted" style="font-size:13px;margin-top:10px">Diferencias finitas: f′(x) ≈ f(x+1) − f(x) → kernel <code>[−1, +1]</code> · f″(x) ≈ f(x+1) − 2f(x) + f(x−1) → kernel <code>[1, −2, 1]</code>. La versión centrada <code>[−1, 0, +1]</code> es la que llevan Sobel y Prewitt por dentro.</p>
+  </div>
+
+  <h3>Juega con el borde</h3>
+  <div class="card">
+    <div class="sliders">
+      <label>Ancho de la transición <b id="sig-w-v">1 px (abrupto)</b><input type="range" id="sig-w" min="1" max="10" value="1"></label>
+      <label>Ruido <b id="sig-n-v">0</b><input type="range" id="sig-n" min="0" max="50" value="0"></label>
+      <label style="justify-content:flex-end"><span><input type="checkbox" id="sig-s"> Suavizar con [1 2 1]/4 antes de derivar (la idea de Sobel)</span></label>
+    </div>
+    <svg class="chart" id="ch-f" viewBox="0 0 640 130" role="img" aria-label="Intensidad"></svg>
+    <svg class="chart" id="ch-d1" viewBox="0 0 640 130" role="img" aria-label="Primera derivada"></svg>
+    <svg class="chart" id="ch-d2" viewBox="0 0 640 130" role="img" aria-label="Segunda derivada"></svg>
+    <p class="why muted">Observa: con el borde abrupto el pico de f′ es alto y angosto; con transición gradual se vuelve bajo y ancho. Con ruido aparecen <b>picos falsos</b>, y f″ es aún peor (derivar dos veces amplifica el ruido dos veces). Activa el suavizado y mira cómo se limpian.</p>
+  </div>
+
+  <h3>Galería de filtros clásicos</h3>
+  <p class="muted" style="font-size:14px">Naranja = peso positivo, azul = negativo. Toca uno para aplicarlo a la imagen de abajo.</p>
+  <div class="kgal" id="kgal"></div>
+
+  <div class="card">
+    <div class="lab2">
+      <figure><figcaption>Entrada (escala de grises)</figcaption><canvas class="img" id="lab-in" width="256" height="256"></canvas></figure>
+      <figure><figcaption id="lab-cap">Salida</figcaption><canvas class="img" id="lab-out" width="256" height="256"></canvas></figure>
+    </div>
+    <div class="controls">
+      <button type="button" id="lab-sign" aria-pressed="false">Ver con signo (gris = 0)</button>
+      <label class="muted" style="font-size:13px">Usa tu propia imagen: <input type="file" id="lab-file" accept="image/*"></label>
+      <button type="button" id="lab-reset">Escena de ejemplo</button>
+    </div>
+  </div>
+
+  <div class="card scroll-x">
+    <table>
+      <thead><tr><th>Filtro</th><th>Derivada</th><th>Dirección</th><th>Ruido</th><th>Idea clave</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prewitt</b></td><td>1ª</td><td>X o Y</td><td>Medio</td><td>[1 1 1]ᵀ (promedio) × [−1 0 1] (derivada)</td></tr>
+        <tr><td><b>Sobel</b></td><td>1ª</td><td>X o Y</td><td>Mejor</td><td>[1 2 1]ᵀ (suavizado que pesa el centro) × [−1 0 1]</td></tr>
+        <tr><td><b>Magnitud |∇|</b></td><td>1ª</td><td>Todas</td><td>—</td><td>√(Gx² + Gy²); dirección θ = atan2(Gy, Gx)</td></tr>
+        <tr><td><b>Laplaciano</b></td><td>2ª</td><td>Isotrópico</td><td>Muy sensible</td><td>∂²/∂x² + ∂²/∂y²; bordes = zero-crossings</td></tr>
+        <tr><td><b>LoG</b></td><td>2ª</td><td>Isotrópico</td><td>Controlado</td><td>Gauss primero, Laplaciano después (Marr–Hildreth)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="take"><b>En una frase:</b> un borde es un cambio brusco de intensidad; la 1ª derivada lo marca con un <b>pico</b> (Sobel/Prewitt) y la 2ª con un <b>cruce por cero</b> (Laplaciano). Suavizar antes de derivar = menos falsos bordes.</div>
+</section>
+
+<!-- ═══════════════════════ MÓDULO 4 ═══════════════════════ -->
+<section class="mod" id="m4">
+  <div class="modhead"><span class="num">4</span><h2>De visión tradicional a Deep Learning</h2></div>
+  <div class="analogy"><span class="ic">🍳</span><div><b>Analogía:</b> la visión tradicional es una <b>receta escrita a mano</b>: un experto decide los números del kernel (Sobel = −1, 0, 1…). Una CNN es un <b>chef que aprende probando</b>: empieza con números al azar y los ajusta con backpropagation hasta que el resultado “sabe bien” (baja el error). La operación —deslizar y hacer producto punto— <b>es exactamente la misma</b>.</div></div>
+
+  <div class="lanes">
+    <div class="lane">
+      <h4>🧑‍🔬 Visión tradicional · <span class="muted" style="font-weight:400">filtros diseñados a mano (hand-engineered)</span></h4>
+      <div class="flow">
+        <div class="node"><b>Imagen</b><small>píxeles</small></div><div class="arrow">→</div>
+        <div class="node hand"><b>Sobel · Prewitt · Laplace</b><small>pesos fijos elegidos por humanos</small></div><div class="arrow">→</div>
+        <div class="node hand"><b>Features</b><small>bordes, HOG, SIFT</small></div><div class="arrow">→</div>
+        <div class="node"><b>Clasificador</b><small>SVM, k-NN</small></div><div class="arrow">→</div>
+        <div class="node"><b>“gato”</b><small>predicción</small></div>
+      </div>
+    </div>
+    <div class="bridge">⇅ <b>misma operación:</b> <span class="mono">salida = Σ (parche ⊙ W) + b</span> — lo único que cambia es <b>quién escribe W</b></div>
+    <div class="lane">
+      <h4>🤖 CNN · <span class="muted" style="font-weight:400">filtros aprendidos de los datos</span></h4>
+      <div class="flow">
+        <div class="node"><b>Imagen</b><small>píxeles</small></div><div class="arrow">→</div>
+        <div class="node learn"><b>Conv 1</b><small>bordes, colores<br>(≈ Sobel, Gabor)</small></div><div class="arrow">→</div>
+        <div class="node learn"><b>Conv 2</b><small>esquinas, texturas</small></div><div class="arrow">→</div>
+        <div class="node learn"><b>Conv 3+</b><small>partes: ojos, ruedas</small></div><div class="arrow">→</div>
+        <div class="node"><b>FC + Softmax</b><small>“gato” 92%</small></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin:10px 0 0">← el error de la predicción viaja hacia atrás (backprop) y ajusta todos los W a la vez.</p>
+    </div>
+  </div>
+
+  <h3>Experimento: una neurona convolucional descubre un filtro clásico</h3>
+  <div class="card">
+    <p style="margin-top:0">Empezamos con un kernel 3×3 <b>aleatorio</b>. Le mostramos parches de ejemplo y la respuesta deseada, y lo corregimos con descenso de gradiente: <span class="mono">W ← W − η · ∂L/∂W</span>. Mira cómo los números se acomodan solos.</p>
+    <div class="trainrow">
+      <figure><figcaption>Kernel aprendido W</figcaption><div class="grid kgrid" id="tr-w"></div></figure>
+      <figure><figcaption>Objetivo (hecho a mano)</figcaption><div class="grid kgrid" id="tr-t"></div></figure>
+      <figure style="min-width:200px"><figcaption>Pérdida (MSE) · <span id="tr-ep">época 0</span></figcaption><svg class="chart" id="tr-loss" viewBox="0 0 240 110"></svg></figure>
+    </div>
+    <div class="lab2" style="margin-top:14px">
+      <figure><figcaption>W aprendido aplicado a la escena</figcaption><canvas class="img" id="tr-out" width="128" height="128"></canvas></figure>
+      <figure><figcaption>Filtro objetivo aplicado a la escena</figcaption><canvas class="img" id="tr-tgt" width="128" height="128"></canvas></figure>
+    </div>
+    <div class="controls">
+      <button type="button" id="tr-go" class="primary">▶ Entrenar</button>
+      <button type="button" id="tr-reset">↺ Pesos aleatorios</button>
+      <label class="muted" style="font-size:13px">Objetivo:
+        <select id="tr-target">
+          <option value="sobelx">Sobel X</option>
+          <option value="sobely">Sobel Y</option>
+          <option value="lap4">Laplaciano</option>
+          <option value="prewittx">Prewitt X</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <h3>Así se ven los filtros que una CNN aprende en su 1ª capa</h3>
+  <div class="card">
+    <div class="gabors" id="gabors"></div>
+    <p class="muted" style="font-size:13px;margin-bottom:0">Ilustración (filtros de Gabor generados): las CNN entrenadas en ImageNet (p. ej. AlexNet) aprenden en la primera capa detectores de <b>bordes orientados</b> y patrones tipo Gabor muy parecidos a éstos, más manchas de color. Nadie se los programó: emergen porque sirven para clasificar.</p>
+  </div>
+
+  <h3>La jerarquía de features</h3>
+  <div class="hier">
+    <span class="step">píxeles</span><span class="muted">→</span>
+    <span class="step">bordes <small class="muted">(≈ Sobel)</small></span><span class="muted">→</span>
+    <span class="step">esquinas y texturas</span><span class="muted">→</span>
+    <span class="step">partes</span><span class="muted">→</span>
+    <span class="step">objetos</span>
+  </div>
+  <div class="take"><b>En una frase:</b> Sobel, Prewitt y el Laplaciano son kernels 3×3 con números fijos; una CNN usa la misma convolución pero <b>aprende</b> miles de esos kernels, apilados en capas, empezando justamente por detectores de bordes.</div>
+</section>
+</main>
+
+<footer class="wrap">Lecture 2 · Introducción a Filtros y Convolución — guía visual. Complementos: <code>README.md</code> (diagramas Mermaid + ASCII) y <code>convolucion_visual.py</code> (demo en terminal con NumPy).</footer>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const fmt = v => { if (Math.abs(v - 1/9) < 1e-9) return "1/9"; const r = Math.round(v * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(Math.abs(r) < 10 ? 1 : 0); };
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* tema */
+$("#theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("conv-theme", root.dataset.theme); } catch (e) {}
+});
+try { const t = localStorage.getItem("conv-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+/* ── kernels ── */
+const K = {
+  ejemplo: [[0,1,2],[2,2,0],[0,1,2]],
+  identidad: [[0,0,0],[0,1,0],[0,0,0]],
+  caja: [[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],
+  sobelx: [[-1,0,1],[-2,0,2],[-1,0,1]],
+  sobely: [[-1,-2,-1],[0,0,0],[1,2,1]],
+  prewittx: [[-1,0,1],[-1,0,1],[-1,0,1]],
+  prewitty: [[-1,-1,-1],[0,0,0],[1,1,1]],
+  lap4: [[0,1,0],[1,-4,1],[0,1,0]],
+  lap8: [[1,1,1],[1,-8,1],[1,1,1]],
+};
+const IMG = [[3,3,2,1,0],[0,0,1,3,1],[3,1,2,2,3],[2,0,0,2,2],[2,0,0,0,1]];
+
+function placeCell(grid, r, c, cls, txt) {
+  const d = el("div", "cell " + (cls || ""), txt);
+  d.style.gridRow = r + 1; d.style.gridColumn = c + 1;
+  grid.appendChild(d); return d;
+}
+
+/* diverging color for kernel weights */
+function divColor(v, max) {          // usa var() → se adapta solo al tema claro/oscuro
+  if (Math.abs(v) < 1e-9) return "var(--zero)";
+  const t = Math.min(1, Math.abs(v) / max);
+  return `color-mix(in srgb, ${v > 0 ? "var(--pos)" : "var(--neg)"} ${Math.round(25 + 75 * t)}%, var(--zero))`;
+}
+function kernelGrid(container, M, opts = {}) {
+  container.innerHTML = "";
+  const max = opts.max || Math.max(...M.flat().map(Math.abs)) || 1;
+  M.forEach((row, i) => row.forEach((v, j) => {
+    const c = placeCell(container, i, j, "", fmt(v));
+    c.style.background = divColor(v, max);
+    c.style.color = Math.abs(v) / max > .55 ? "#fff" : "var(--ink)";
+  }));
+}
+
+/* ═════════════ MÓDULO 1 ═════════════ */
+(() => {
+  const gIn = $("#m1-in"), gK = $("#m1-k"), gOut = $("#m1-out"), gProd = $("#m1-prod");
+  let ker = K.ejemplo, step = 0, timer = null;
+  const inCells = [], outCells = [], prodCells = [];
+  IMG.forEach((row, i) => row.forEach((v, j) => {
+    const c = placeCell(gIn, i, j, "", null);
+    c.innerHTML = `<span>${v}</span><span class="w"></span>`;
+    inCells.push(c);
+  }));
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const o = placeCell(gOut, i, j, "o-empty clickable", "");
+    o.addEventListener("click", () => { stop(); step = i * 3 + j; draw(); });
+    outCells.push(o);
+    prodCells.push(placeCell(gProd, i, j, "", ""));
+  }
+  const out = () => { const O = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += IMG[i+a][j+b] * ker[a][b]; O.push(s); } return O; };
+  function drawKernel() {
+    gK.innerHTML = "";
+    ker.forEach((row, i) => row.forEach((v, j) => placeCell(gK, i, j, "k", fmt(v))));
+  }
+  function draw() {
+    const O = out(), i = Math.floor(step / 3), j = step % 3;
+    inCells.forEach((c, idx) => {
+      const r = Math.floor(idx / 5), q = idx % 5, inWin = r >= i && r < i + 3 && q >= j && q < j + 3;
+      c.classList.toggle("win", inWin);
+      c.querySelector(".w").textContent = inWin ? "×" + fmt(ker[r - i][q - j]) : "";
+    });
+    outCells.forEach((c, idx) => {
+      c.className = "cell clickable " + (idx === step ? "o-now" : idx < step ? "o-done" : "o-empty");
+      c.textContent = idx <= step ? fmt(O[idx]) : "";
+    });
+    const terms = $("#m1-terms"); terms.innerHTML = "";
+    const prods = [];
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+      const x = IMG[i+a][j+b], w = ker[a][b], p = x * w; prods.push(p);
+      const t = el("span", "term" + (p === 0 ? " z" : ""));
+      t.innerHTML = `${x}<b>×${fmt(w)}</b>`;
+      terms.appendChild(t);
+      if (a * 3 + b < 8) terms.appendChild(el("span", "muted", "+"));
+      const pc = prodCells[a * 3 + b]; pc.textContent = fmt(p);
+      pc.style.background = p === 0 ? "" : "var(--accent-soft)";
+    }
+    $("#m1-where").textContent = `Paso ${step + 1} de 9 · ventana en filas ${i}–${i+2}, columnas ${j}–${j+2}`;
+    $("#m1-sum").innerHTML = `= ${prods.map(fmt).join(" + ")} = <strong>${fmt(O[step])}</strong>`;
+  }
+  function stop() { clearInterval(timer); timer = null; $("#m1-play").textContent = "▶ Reproducir"; }
+  $("#m1-next").onclick = () => { stop(); step = Math.min(8, step + 1); draw(); };
+  $("#m1-prev").onclick = () => { stop(); step = Math.max(0, step - 1); draw(); };
+  $("#m1-reset").onclick = () => { stop(); step = 0; draw(); };
+  $("#m1-play").onclick = () => {
+    if (timer) return stop();
+    if (step === 8) step = -1;
+    $("#m1-play").textContent = "⏸ Pausa";
+    const tick = () => { step++; draw(); if (step >= 8) stop(); };
+    tick(); timer = setInterval(tick, 1300);
+  };
+  $("#m1-preset").onchange = e => { ker = K[e.target.value]; drawKernel(); draw(); };
+  drawKernel(); draw();
+})();
+
+/* ═════════════ MÓDULO 2 ═════════════ */
+const vizzes = [];
+function outSize(n, k, p, s, d) { return Math.floor((n + 2*p - d*(k-1) - 1) / s) + 1; }
+
+function ConvViz(host, cfg) {
+  const self = { cfg, t: 0 };
+  function build() {
+    const { n, k, p, s, d } = self.cfg;
+    host.innerHTML = "";
+    const N = n + 2*p, ke = d*(k-1) + 1, o = outSize(n, k, p, s, d);
+    self.N = N; self.ke = ke; self.o = o; self.count = Math.max(0, o*o);
+    const row = el("div", "vrow");
+    const f1 = el("figure"); f1.appendChild(el("figcaption", "", `Entrada ${n}×${n}` + (p ? ` + padding ${p} → ${N}×${N}` : "")));
+    const gIn = el("div", "grid " + (N > 9 ? "tiny" : "mini")); f1.appendChild(gIn);
+    self.cells = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const isPad = i < p || j < p || i >= N - p || j >= N - p;
+      self.cells.push(placeCell(gIn, i, j, isPad ? "pad" : "", isPad ? "0" : ""));
+    }
+    self.foot = el("div", "foot"); gIn.appendChild(self.foot);
+    row.appendChild(f1);
+    const f2 = el("figure");
+    if (o > 0) {
+      f2.appendChild(el("figcaption", "", `Salida ${o}×${o}`));
+      const gOut = el("div", "grid " + (o > 9 ? "tiny" : "mini")); f2.appendChild(gOut);
+      self.outCells = [];
+      for (let i = 0; i < o; i++) for (let j = 0; j < o; j++) self.outCells.push(placeCell(gOut, i, j, "o-empty", ""));
+    } else {
+      f2.appendChild(el("figcaption", "", "Salida: ✗ el kernel no cabe"));
+      self.outCells = [];
+    }
+    row.appendChild(f2);
+    host.appendChild(row);
+    const badge = el("div", "badge");
+    badge.textContent = o > 0
+      ? `O = ⌊(${n} + 2·${p} − ${d}·(${k}−1) − 1) / ${s}⌋ + 1 = ${o}   ·   campo receptivo ${ke}×${ke}`
+      : `O = ⌊(${n} + 2·${p} − ${d}·(${k}−1) − 1) / ${s}⌋ + 1 ≤ 0 → aumenta P o reduce K/D`;
+    host.appendChild(badge);
+    if (self.cfg.coverage && o > 0) {
+      const cov = Array.from({ length: n }, () => Array(n).fill(0));
+      for (let i = 0; i < o; i++) for (let j = 0; j < o; j++)
+        for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) {
+          const r = i*s + a*d - p, c = j*s + b*d - p;
+          if (r >= 0 && r < n && c >= 0 && c < n) cov[r][c]++;
+        }
+      const mx = Math.max(...cov.flat());
+      const f3 = el("figure"); f3.style.marginTop = "12px";
+      f3.appendChild(el("figcaption", "", "¿Cuántas veces se usa cada píxel original?"));
+      const g = el("div", "grid " + (n > 7 ? "tiny" : "mini"));
+      cov.forEach((r, i) => r.forEach((v, j) => {
+        const c = placeCell(g, i, j, "", String(v));
+        c.style.background = `color-mix(in srgb, var(--out) ${Math.round(12 + 70 * v / mx)}%, var(--surface))`;
+        c.style.color = v / mx > .6 ? "#fff" : "var(--ink)";
+      }));
+      f3.appendChild(g); host.appendChild(f3);
+    }
+    self.t = 0; self.show(0);
+  }
+  self.show = t => {
+    const { k, s, d } = self.cfg, { N, ke, o, count } = self;
+    if (!count) { self.foot.style.display = "none"; return; }
+    const idx = Math.min(t, count - 1), i = Math.floor(idx / o), j = idx % o, r0 = i*s, c0 = j*s;
+    const taps = new Set();
+    for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) taps.add((r0 + a*d) * N + (c0 + b*d));
+    const trail = new Set();
+    if (self.cfg.trail) for (let q = 0; q <= idx; q++) { const ii = Math.floor(q / o), jj = q % o; trail.add((ii*s + (ke >> 1)) * N + (jj*s + (ke >> 1))); }
+    self.cells.forEach((c, x) => {
+      const r = Math.floor(x / N), q = x % N;
+      const inBox = r >= r0 && r < r0 + ke && q >= c0 && q < c0 + ke;
+      c.classList.toggle("tap", taps.has(x));
+      c.classList.toggle("hole", inBox && !taps.has(x) && d > 1);
+      c.classList.toggle("trail", trail.has(x));
+    });
+    self.foot.style.display = "";
+    self.foot.style.gridRow = `${r0 + 1} / span ${ke}`;
+    self.foot.style.gridColumn = `${c0 + 1} / span ${ke}`;
+    self.outCells.forEach((c, x) => { c.className = "cell " + (x === idx ? "o-now" : x < idx ? "o-done" : "o-empty"); });
+  };
+  self.rebuild = build;
+  build();
+  return self;
+}
+
+function comparePair(hostId, a, b, why) {
+  const host = $("#" + hostId);
+  const group = { items: [], t: 0 };
+  [a, b].forEach(cfg => {
+    const box = el("div", "vbox");
+    box.appendChild(el("h4", "", cfg.title));
+    box.appendChild(el("div", "sub", cfg.sub));
+    const inner = el("div"); box.appendChild(inner);
+    if (cfg.why) { const w = el("p", "why"); w.innerHTML = cfg.why; box.appendChild(w); }
+    host.appendChild(box);
+    group.items.push(ConvViz(inner, cfg));
+  });
+  vizzes.push(group);
+  return group;
+}
+comparePair("cmp-pad",
+  { title: "Sin padding (P = 0)", sub: "“valid”: el kernel solo cabe donde hay píxeles reales", n: 5, k: 3, p: 0, s: 1, d: 1, coverage: true,
+    why: "La salida <b>se encoge</b> a 3×3 y la esquina se usa <b>1 sola vez</b> frente a 9 del centro: la información del borde casi desaparece." },
+  { title: "Zero-padding (P = 1)", sub: "“same”: un anillo de ceros alrededor", n: 5, k: 3, p: 1, s: 1, d: 1, coverage: true,
+    why: "La salida <b>conserva 5×5</b> y la esquina sube a <b>4 usos</b>: el kernel puede centrarse sobre cada píxel original, incluidos los bordes." });
+comparePair("cmp-stride",
+  { title: "Stride 1", sub: "el kernel avanza de 1 en 1", n: 7, k: 3, p: 0, s: 1, d: 1, trail: true,
+    why: "25 paradas → salida 5×5. Las ventanas se solapan mucho." },
+  { title: "Stride 2", sub: "el kernel salta de 2 en 2", n: 7, k: 3, p: 0, s: 2, d: 1, trail: true,
+    why: "9 paradas → salida 3×3. Los puntos verdes (centros visitados) quedan separados: <b>downsampling</b>." });
+comparePair("cmp-dil",
+  { title: "Dilation 1", sub: "kernel compacto: 9 pesos sobre 3×3", n: 7, k: 3, p: 0, s: 1, d: 1,
+    why: "Campo receptivo 3×3 → salida 5×5." },
+  { title: "Dilation 2", sub: "mismos 9 pesos, con 1 hueco entre cada uno", n: 7, k: 3, p: 0, s: 1, d: 2,
+    why: "Campo receptivo <b>5×5</b> con el mismo costo. Útil en segmentación (DeepLab, WaveNet) para ver contexto amplio sin perder resolución." });
+
+/* laboratorio libre */
+(() => {
+  const ids = ["n","k","p","s","d"];
+  const read = () => Object.fromEntries(ids.map(x => [x, +$("#pg-" + x).value]));
+  const group = { items: [ConvViz($("#pg"), { ...read(), coverage: true, trail: true })], t: 0 };
+  vizzes.push(group);
+  ids.forEach(x => $("#pg-" + x).addEventListener("input", () => {
+    ids.forEach(y => $("#pg-" + y + "-v").textContent = $("#pg-" + y).value);
+    group.items[0].cfg = { ...read(), coverage: true, trail: true };
+    group.items[0].rebuild(); group.t = 0;
+  }));
+})();
+
+/* reloj compartido: cada pareja avanza junta y espera al más lento */
+let visible = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)), { rootMargin: "100px" });
+["#cmp-pad", "#cmp-stride", "#cmp-dil", "#pg"].forEach(s => io.observe($(s)));
+const groupHosts = ["#cmp-pad", "#cmp-stride", "#cmp-dil", "#pg"];
+setInterval(() => {
+  vizzes.forEach((g, gi) => {
+    if (!visible.has($(groupHosts[gi]))) return;
+    const maxC = Math.max(...g.items.map(v => v.count));
+    g.t = (g.t + 1) % (maxC + 3);           // 3 tics de pausa al final
+    g.items.forEach(v => v.show(g.t >= maxC ? v.count - 1 : g.t));
+  });
+}, reduceMotion ? 1600 : 750);
+
+/* ═════════════ MÓDULO 3 ═════════════ */
+/* tiras de píxeles: cada derivada se dibuja "entre" los píxeles que compara */
+(() => {
+  const f = [0,0,0,0,255,255,255,255];
+  const d1 = f.slice(1).map((v, i) => v - f[i]);
+  const d2 = f.slice(2).map((v, i) => v - 2*f[i+1] + f[i]);
+  const host = $("#strips");
+  const mk = (label, vals, shift, gray) => {
+    const s = el("div", "strip"); s.style.marginBottom = "8px";
+    s.appendChild(el("div", "lab", label));
+    if (shift) {                       // medio paso (f′) o un paso completo (f″)
+      const sp = el("div", "cell"); sp.style.visibility = "hidden";
+      sp.style.width = shift === .5 ? "calc((var(--cell) + 3px) / 2 - 3px)" : "var(--cell)";
+      s.appendChild(sp);
+    }
+    vals.forEach(v => {
+      const c = el("div", "cell", String(v));
+      if (gray) { c.style.background = `rgb(${v},${v},${v})`; c.style.color = v > 128 ? "#111" : "#eee"; c.style.border = "1px solid var(--line)"; }
+      else { c.style.background = divColor(v, 255); c.style.color = Math.abs(v) > 140 ? "#fff" : "var(--ink)"; }
+      s.appendChild(c);
+    });
+    return s;
+  };
+  host.appendChild(mk("Intensidad f(x)", f, 0, true));
+  host.appendChild(mk("1ª derivada f′  [−1, 1]", d1, .5));
+  host.appendChild(mk("2ª derivada f″  [1, −2, 1]", d2, 1));
+  const note = el("div", "muted"); note.style.fontSize = "13px"; note.style.marginTop = "6px";
+  note.innerHTML = "↑ El salto 0 → 255 produce <b style='color:var(--pos)'>un único pico (255)</b> en f′, y en f″ un par <b style='color:var(--pos)'>+255</b> / <b style='color:var(--neg)'>−255</b>: entre ellos hay un <b>cruce por cero</b> = posición exacta del borde.";
+  host.appendChild(note);
+})();
+
+/* gráficas 1D */
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const NOISE = (() => { const r = mulberry32(7), out = []; for (let i = 0; i < 40; i++) { const u = r() || 1e-9, v = r(); out.push(Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)); } return out; })();
+function plot(svg, vals, opts) {
+  const W = 640, H = 130, padL = 34, padR = 8, top = 18, bot = 14;
+  const n = vals.length, bw = (W - padL - padR) / n;
+  const maxAbs = opts.max || Math.max(1, ...vals.map(Math.abs));
+  const hasNeg = opts.signed;
+  const zeroY = hasNeg ? top + (H - top - bot) / 2 : H - bot;
+  const scale = hasNeg ? (H - top - bot) / 2 / maxAbs : (H - top - bot) / maxAbs;
+  let s = `<text x="${padL}" y="12" style="font-weight:600;fill:var(--ink)">${opts.title}</text>`;
+  s += `<line x1="${padL}" x2="${W - padR}" y1="${zeroY}" y2="${zeroY}" stroke="var(--line)"/>`;
+  s += `<text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end">0</text>`;
+  vals.forEach((v, i) => {
+    if (Math.abs(v) < 0.5) return;                       // cero: no dibujar barra
+    const x = padL + i * bw + bw * (opts.offset || 0), h = Math.abs(v) * scale;
+    const y = v >= 0 ? zeroY - h : zeroY;
+    const fill = opts.gray ? "var(--muted)" : v >= 0 ? "var(--pos)" : "var(--neg)";
+    s += `<rect x="${x + 1}" y="${y}" width="${Math.max(1, bw - 2)}" height="${h}" rx="2" fill="${fill}"/>`;
+  });
+  (opts.marks || []).forEach(m => {
+    const x = padL + m.i * bw + bw * (opts.offset || 0);
+    s += `<circle cx="${x}" cy="${zeroY}" r="5" fill="none" stroke="var(--out)" stroke-width="2.5"/>`;
+    s += `<text x="${x + 8}" y="${zeroY - 8}" style="fill:var(--out);font-weight:600">${m.label}</text>`;
+  });
+  if (opts.peak != null) {
+    const x = padL + opts.peak * bw + bw * (opts.offset || 0) + bw / 2;
+    s += `<text x="${x}" y="${top + 2}" text-anchor="middle" style="fill:var(--pos);font-weight:600">pico = borde ▾</text>`;
+  }
+  s += `<text x="${padL - 6}" y="${(hasNeg ? zeroY - maxAbs * scale : top) + 8}" text-anchor="end">${Math.round(maxAbs)}</text>`;
+  svg.innerHTML = s;
+}
+function drawSignals() {
+  const w = +$("#sig-w").value, noise = +$("#sig-n").value, smooth = $("#sig-s").checked;
+  $("#sig-w-v").textContent = w === 1 ? "1 px (abrupto)" : w + " px (gradual)";
+  $("#sig-n-v").textContent = noise;
+  const L = 32, e = 16;
+  let f = Array.from({ length: L }, (_, x) => 255 * Math.max(0, Math.min(1, (x - e + 1) / w)) + noise * NOISE[x]);
+  f = f.map(v => Math.max(0, Math.min(255, v)));
+  let g = f;
+  if (smooth) g = f.map((_, i) => (f[Math.max(0, i-1)] + 2*f[i] + f[Math.min(L-1, i+1)]) / 4);
+  const d1 = g.slice(1).map((v, i) => v - g[i]);
+  const d2 = g.slice(2).map((v, i) => v - 2*g[i+1] + g[i]);
+  let pk = 0; d1.forEach((v, i) => { if (Math.abs(v) > Math.abs(d1[pk])) pk = i; });
+  // zero-crossing: entre el lóbulo + y el lóbulo − de f″ cerca del borde (d2[i] ↔ píxel i+1)
+  let iMax = -1, iMin = -1;
+  for (let i = Math.max(0, e - 4); i <= Math.min(d2.length - 1, e + w + 2); i++) {
+    if (iMax < 0 || d2[i] > d2[iMax]) iMax = i;
+    if (iMin < 0 || d2[i] < d2[iMin]) iMin = i;
+  }
+  const marks = d2[iMax] > 0 && d2[iMin] < 0 && iMax < iMin ? [{ i: (iMax + iMin) / 2 + .5, label: "zero-crossing" }] : [];
+  plot($("#ch-f"), f, { title: "f(x) · intensidad" + (smooth ? " (se deriva la versión suavizada)" : ""), gray: true, max: 255 });
+  plot($("#ch-d1"), d1, { title: "f′(x) · 1ª derivada → pico en el borde", signed: true, offset: .5, peak: pk });
+  plot($("#ch-d2"), d2, { title: "f″(x) · 2ª derivada → cruce por cero", signed: true, offset: 1, marks });
+}
+["sig-w", "sig-n", "sig-s"].forEach(id => $("#" + id).addEventListener("input", drawSignals));
+drawSignals();
+
+/* galería + laboratorio de imagen */
+const GALLERY = [
+  { id: "sobelx", name: "Sobel X", sub: "1ª derivada horizontal → bordes verticales" },
+  { id: "sobely", name: "Sobel Y", sub: "1ª derivada vertical → bordes horizontales" },
+  { id: "prewittx", name: "Prewitt X", sub: "como Sobel X, sin dar más peso al centro" },
+  { id: "prewitty", name: "Prewitt Y", sub: "como Sobel Y, promedio plano" },
+  { id: "lap4", name: "Laplaciano (4)", sub: "2ª derivada, todas las direcciones" },
+  { id: "lap8", name: "Laplaciano (8)", sub: "incluye diagonales" },
+  { id: "mag", name: "Magnitud Sobel", sub: "√(Gx² + Gy²): bordes en cualquier dirección", combo: true },
+  { id: "log", name: "Zero-crossings LoG", sub: "Gauss → Laplaciano → cambios de signo", combo: true },
+];
+let labFilter = "sobelx", labSigned = false, labGray = null, labW = 256, labH = 256;
+(() => {
+  const gal = $("#kgal");
+  GALLERY.forEach(f => {
+    const b = el("button", "kcard"); b.type = "button"; b.setAttribute("aria-pressed", f.id === labFilter);
+    b.appendChild(el("h4", "", f.name)); b.appendChild(el("div", "sub", f.sub));
+    const g = el("div", "grid kgrid");
+    if (f.combo) {
+      const t = el("div", "muted"); t.style.fontSize = "12px";
+      t.innerHTML = f.id === "mag" ? "combina<br>Sobel X + Sobel Y" : "Gauss σ≈1.4,<br>luego Laplaciano";
+      b.appendChild(t);
+    } else { kernelGrid(g, K[f.id]); b.appendChild(g); }
+    b.addEventListener("click", () => {
+      labFilter = f.id;
+      gal.querySelectorAll(".kcard").forEach(x => x.setAttribute("aria-pressed", x === b));
+      runLab();
+    });
+    gal.appendChild(b);
+  });
+})();
+
+function drawScene(ctx, W, H) {
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1a1a1a"); g.addColorStop(1, "#5a5a5a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#f2f2f2"; ctx.fillRect(W*.1, H*.12, W*.32, H*.42);
+  ctx.fillStyle = "#9a9a9a"; ctx.beginPath(); ctx.arc(W*.7, H*.32, W*.17, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#d0d0d0"; ctx.beginPath(); ctx.moveTo(W*.18, H*.9); ctx.lineTo(W*.42, H*.62); ctx.lineTo(W*.56, H*.9); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = W*.025; ctx.beginPath(); ctx.moveTo(W*.62, H*.88); ctx.lineTo(W*.92, H*.6); ctx.stroke();
+  ctx.fillStyle = "#e0e0e0"; ctx.font = `bold ${Math.round(W*.13)}px system-ui,sans-serif`; ctx.fillText("CV", W*.66, H*.82 - W*.02);
+}
+function toGray(ctx, W, H) {
+  const d = ctx.getImageData(0, 0, W, H).data, g = new Float32Array(W*H);
+  for (let i = 0; i < W*H; i++) g[i] = .299*d[4*i] + .587*d[4*i+1] + .114*d[4*i+2];
+  return g;
+}
+function conv(g, W, H, M) {
+  const k = M.length, r = k >> 1, out = new Float32Array(W*H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let s = 0;
+    for (let a = 0; a < k; a++) { const yy = Math.min(H-1, Math.max(0, y + a - r));
+      for (let b = 0; b < k; b++) { const xx = Math.min(W-1, Math.max(0, x + b - r)); s += g[yy*W + xx] * M[a][b]; } }
+    out[y*W + x] = s;
+  }
+  return out;
+}
+function gaussK(sigma) { const r = Math.ceil(3*sigma), M = []; let t = 0;
+  for (let i = -r; i <= r; i++) { const row = []; for (let j = -r; j <= r; j++) { const v = Math.exp(-(i*i + j*j) / (2*sigma*sigma)); row.push(v); t += v; } M.push(row); }
+  return M.map(row => row.map(v => v / t)); }
+function paint(canvas, vals, W, H, mode) {
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d"), im = ctx.createImageData(W, H);
+  let mx = 1e-9; for (const v of vals) mx = Math.max(mx, Math.abs(v));
+  for (let i = 0; i < W*H; i++) {
+    let v = vals[i];
+    v = mode === "signed" ? 128 + 127 * v / mx : mode === "raw" ? v : 255 * Math.min(1, Math.abs(v) / mx * 1.4);
+    im.data[4*i] = im.data[4*i+1] = im.data[4*i+2] = v; im.data[4*i+3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+function runLab() {
+  if (!labGray) return;
+  const W = labW, H = labH, g = labGray, name = GALLERY.find(f => f.id === labFilter).name;
+  let out, mode = labSigned ? "signed" : "abs";
+  if (labFilter === "mag") {
+    const gx = conv(g, W, H, K.sobelx), gy = conv(g, W, H, K.sobely);
+    out = gx.map((v, i) => Math.hypot(v, gy[i])); mode = "abs";
+  } else if (labFilter === "log") {
+    const l = conv(conv(g, W, H, gaussK(1.4)), W, H, K.lap4);
+    let mx = 0; for (const v of l) mx = Math.max(mx, Math.abs(v));
+    out = new Float32Array(W*H);
+    for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) {
+      const i = y*W + x, a = l[i], b = l[i+1], c = l[i+W];
+      if ((a * b < 0 && Math.abs(a - b) > .08*mx) || (a * c < 0 && Math.abs(a - c) > .08*mx)) out[i] = 255;
+    }
+    mode = "raw";
+  } else out = conv(g, W, H, K[labFilter]);
+  paint($("#lab-out"), out, W, H, mode);
+  $("#lab-cap").textContent = `Salida · ${name}` + (mode === "signed" ? " (claro = +, oscuro = −)" : mode === "abs" ? " (|respuesta|)" : "");
+}
+function loadScene() {
+  const c = $("#lab-in"); c.width = 256; c.height = 256; labW = 256; labH = 256;
+  const ctx = c.getContext("2d"); drawScene(ctx, 256, 256);
+  labGray = toGray(ctx, 256, 256);
+  paint(c, labGray, 256, 256, "raw");
+  runLab();
+}
+$("#lab-sign").addEventListener("click", e => { labSigned = !labSigned; e.target.setAttribute("aria-pressed", labSigned); runLab(); });
+$("#lab-reset").addEventListener("click", loadScene);
+$("#lab-file").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const s = 320 / Math.max(img.width, img.height), W = Math.max(8, Math.round(img.width * s)), H = Math.max(8, Math.round(img.height * s));
+    const c = $("#lab-in"); c.width = W; c.height = H; labW = W; labH = H;
+    const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, W, H);
+    labGray = toGray(ctx, W, H); paint(c, labGray, W, H, "raw"); runLab();
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(file);
+});
+loadScene();
+
+/* ═════════════ MÓDULO 4 ═════════════ */
+(() => {
+  /* Gabor */
+  const host = $("#gabors");
+  [0, 45, 90, 135].forEach(th => [4, 7].forEach(lambda => {
+    const n = 11, c = document.createElement("canvas"); c.width = n; c.height = n;
+    const ctx = c.getContext("2d"), im = ctx.createImageData(n, n), t = th * Math.PI / 180;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const X = x - 5, Y = y - 5, xr = X*Math.cos(t) + Y*Math.sin(t), yr = -X*Math.sin(t) + Y*Math.cos(t);
+      const v = Math.exp(-(xr*xr + .6*yr*yr) / (2*2.6*2.6)) * Math.cos(2*Math.PI*xr/lambda);
+      const p = 4 * (y*n + x), g = 128 + 125*v;
+      im.data[p] = im.data[p+1] = im.data[p+2] = g; im.data[p+3] = 255;
+    }
+    ctx.putImageData(im, 0, 0); c.title = `θ = ${th}°, λ = ${lambda}`; host.appendChild(c);
+  }));
+
+  /* entrenamiento */
+  const rnd = mulberry32(42);
+  const gauss = () => { const u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v); };
+  const S = 20, tex = Array.from({ length: S*S }, () => rnd());   // textura aleatoria = ejemplos variados
+  const patches = [];
+  for (let y = 0; y <= S - 3; y++) for (let x = 0; x <= S - 3; x++) {
+    const p = []; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) p.push(tex[(y+a)*S + x + b]); patches.push(p);
+  }
+  let target = K.sobelx, W = [], losses = [], epoch = 0, raf = null;
+  const sceneC = document.createElement("canvas"); sceneC.width = sceneC.height = 128;
+  const sctx = sceneC.getContext("2d"); drawScene(sctx, 128, 128);
+  const scene = toGray(sctx, 128, 128);
+  const reset = () => { W = Array.from({ length: 9 }, () => .5 * gauss()); losses = []; epoch = 0; draw(); };
+  const tvec = () => target.flat();
+  function lossAndGrad() {
+    const t = tvec(), g = Array(9).fill(0); let L = 0;
+    for (const p of patches) {
+      let pred = 0, y = 0; for (let k = 0; k < 9; k++) { pred += p[k] * W[k]; y += p[k] * t[k]; }
+      const e = pred - y; L += e*e; for (let k = 0; k < 9; k++) g[k] += 2 * e * p[k];
+    }
+    return [L / patches.length, g.map(v => v / patches.length)];
+  }
+  function draw() {
+    const Wm = [W.slice(0,3), W.slice(3,6), W.slice(6,9)];
+    const mx = Math.max(...target.flat().map(Math.abs));
+    kernelGrid($("#tr-w"), Wm, { max: mx });
+    kernelGrid($("#tr-t"), target);
+    $("#tr-ep").textContent = `época ${epoch}` + (losses.length ? ` · ${losses[losses.length-1].toFixed(4)}` : "");
+    const svg = $("#tr-loss"), mxL = Math.max(1e-6, ...losses, 0.001);
+    const pts = losses.map((l, i) => `${10 + i * 220 / 300},${98 - 86 * Math.sqrt(l / mxL)}`).join(" ");
+    svg.innerHTML = `<line x1="10" y1="98" x2="232" y2="98" stroke="var(--line)"/><line x1="10" y1="8" x2="10" y2="98" stroke="var(--line)"/>` +
+      (pts ? `<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>` : "") +
+      `<text x="14" y="16">alta</text><text x="200" y="92">300</text>`;
+    paint($("#tr-out"), conv(scene, 128, 128, Wm), 128, 128, "signed");
+    paint($("#tr-tgt"), conv(scene, 128, 128, target), 128, 128, "signed");
+  }
+  function train() {
+    for (let it = 0; it < 2 && epoch < 300; it++) {
+      const [L, g] = lossAndGrad(); losses.push(L);
+      for (let k = 0; k < 9; k++) W[k] -= 0.3 * g[k];
+      epoch++;
+    }
+    draw();
+    if (epoch < 300) raf = requestAnimationFrame(train); else { raf = null; $("#tr-go").textContent = "▶ Entrenar"; }
+  }
+  $("#tr-go").addEventListener("click", () => {
+    if (raf) { cancelAnimationFrame(raf); raf = null; $("#tr-go").textContent = "▶ Entrenar"; return; }
+    if (epoch >= 300) reset();
+    $("#tr-go").textContent = "⏸ Pausa"; raf = requestAnimationFrame(train);
+  });
+  $("#tr-reset").addEventListener("click", () => { if (raf) cancelAnimationFrame(raf); raf = null; $("#tr-go").textContent = "▶ Entrenar"; reset(); });
+  $("#tr-target").addEventListener("change", e => { target = K[e.target.value]; if (raf) cancelAnimationFrame(raf); raf = null; $("#tr-go").textContent = "▶ Entrenar"; reset(); });
+  reset();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejemplos de Fuerza en Vida Cotidiana</title>
+<style>
+  @page { size: A4; margin: 1.1cm 1.3cm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
+    color: #111;
+    font-size: 9.1pt;
+    line-height: 1.42;
+  }
+  header {
+    position: relative;
+    border-bottom: 1.6px solid #111;
+    padding-bottom: 0.5em;
+    margin-bottom: 0.8em;
+    min-height: 2.1em;
+  }
+  .nombre { position: absolute; left: 0; top: 0.15em; }
+  .grupo { position: absolute; right: 0; top: 0.15em; }
+  .nombre, .grupo { font-size: 0.94em; line-height: 1.25; white-space: nowrap; }
+  h1 {
+    font-size: 1.3em;
+    margin: 0;
+    text-align: center;
+    letter-spacing: .2px;
+    white-space: nowrap;
+  }
+  .ejemplo {
+    display: grid;
+    grid-template-columns: 6.0cm 1fr;
+    gap: 0 0.6cm;
+    padding: 1.0em 0 0.95em;
+    border-bottom: 0.7px solid #bbb;
+  }
+  .fig { text-align: center; }
+  .fig h2 { font-size: 1.1em; margin: 0 0 0.45em; text-align: left; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .fig figcaption { font-size: 0.86em; color: #444; margin-top: 0.35em; font-style: italic; }
+  .desc h3 { font-size: 1.1em; margin: 0 0 0.4em; }
+  .desc h3 .ref { font-size: 0.8em; font-weight: normal; color: #444; }
+  .desc p { margin: 0; text-align: justify; }
+  .desc p + p { margin-top: 0.4em; }
+  .lbl { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: 700; }
+  .datos {
+    margin-top: 0.5em;
+    font-size: 0.86em;
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    background: #f2f2f2;
+    border-left: 2.5px solid #555;
+    padding: 0.3em 0.6em;
+  }
+  .biblio {
+    margin-top: 0.75em;
+    padding-top: 0.5em;
+    border-top: 1.4px solid #111;
+    font-size: 0.86em;
+  }
+  .biblio h4 { font-size: 1.05em; margin: 0 0 0.35em; }
+  .biblio ol { margin: 0; padding-left: 1.5em; }
+  .biblio li { margin-bottom: 0.2em; }
+  .biblio .url { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 0.92em; word-break: break-all; }
+  .biblio .nota { margin-top: 0.35em; color: #333; font-style: italic; }
+  /* colores de vectores */
+  .cF { fill: #c0392b; stroke: #c0392b; }
+  .cW { fill: #1f4e9c; stroke: #1f4e9c; }
+  .cN { fill: #1e7a46; stroke: #1e7a46; }
+  .cf { fill: #b35c00; stroke: #b35c00; }
+  .cT { fill: #6b2d8f; stroke: #6b2d8f; }
+  .obj { fill: none; stroke: #333; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .obj2 { fill: none; stroke: #555; stroke-width: 1.6; stroke-linecap: round; }
+  .suelo { stroke: #333; stroke-width: 2.4; }
+  .hatch { stroke: #777; stroke-width: 1.3; }
+  .vec { stroke-width: 3; fill: none; }
+  .guide { stroke: #888; stroke-width: 1.1; stroke-dasharray: 4 3; fill: none; }
+  .arc { fill: none; stroke: #555; stroke-width: 1.3; }
+  text { font-family: "DejaVu Sans", Arial, sans-serif; }
+  .tag { font-size: 15px; font-weight: 700; }
+  .tag2 { font-size: 12.5px; font-weight: 700; fill: #333; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nombre">Luis Carlos Moreno Durán</div>
+  <h1>Ejemplos de Fuerza en Vida Cotidiana</h1>
+  <div class="grupo">Grupo: B36 , Aula: T3F</div>
+</header>
+
+<!-- ============ EJEMPLO 1: CORTACESPED ============ -->
+<section class="ejemplo">
+  <figure class="fig">
+    <h2>Ejemplo 1.</h2>
+    <svg viewBox="0 0 340 212" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="aF" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c0392b"/></marker>
+        <marker id="aW" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1f4e9c"/></marker>
+        <marker id="aN" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1e7a46"/></marker>
+        <marker id="af" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b35c00"/></marker>
+      </defs>
+      <line class="suelo" x1="8" y1="180" x2="332" y2="180"/>
+      <g class="hatch">
+        <line x1="14" y1="180" x2="6" y2="190"/><line x1="32" y1="180" x2="24" y2="190"/>
+        <line x1="50" y1="180" x2="42" y2="190"/><line x1="68" y1="180" x2="60" y2="190"/>
+        <line x1="86" y1="180" x2="78" y2="190"/><line x1="104" y1="180" x2="96" y2="190"/>
+        <line x1="122" y1="180" x2="114" y2="190"/>
+        <line x1="308" y1="180" x2="300" y2="190"/><line x1="326" y1="180" x2="318" y2="190"/>
+      </g>
+      <!-- jardinero -->
+      <g class="obj">
+        <circle cx="52" cy="70" r="11"/>
+        <line x1="52" y1="81" x2="52" y2="122"/>
+        <line x1="52" y1="122" x2="36" y2="180"/>
+        <line x1="52" y1="122" x2="72" y2="180"/>
+        <line x1="52" y1="89" x2="102" y2="77"/>
+      </g>
+      <!-- cortacesped -->
+      <g class="obj">
+        <line x1="106" y1="76" x2="200" y2="140" stroke-width="2.6"/>
+        <line x1="96" y1="70" x2="120" y2="82"/>
+        <path d="M196,132 L306,132 L306,158 L196,158 Z"/>
+        <path d="M228,112 L272,112 L272,132 L228,132 Z"/>
+        <circle cx="218" cy="168" r="12"/>
+        <circle cx="288" cy="168" r="12"/>
+      </g>
+      <g class="obj2"><line x1="240" y1="112" x2="240" y2="102"/><line x1="240" y1="102" x2="252" y2="102"/></g>
+      <!-- fuerza aplicada a 35 grados -->
+      <line class="guide" x1="106" y1="76" x2="196" y2="76"/>
+      <path class="arc" d="M148,76 A42,42 0 0,1 140,97"/>
+      <text class="tag2" x="152" y="94">35°</text>
+      <line class="vec cF" x1="106" y1="76" x2="176" y2="125" marker-end="url(#aF)"/>
+      <text class="tag cF" x="182" y="120">F</text>
+      <!-- peso -->
+      <line class="vec cW" x1="250" y1="140" x2="250" y2="177" marker-end="url(#aW)"/>
+      <text class="tag cW" x="256" y="170">w</text>
+      <!-- normal -->
+      <line class="vec cN" x1="288" y1="180" x2="288" y2="146" marker-end="url(#aN)"/>
+      <text class="tag cN" x="298" y="168">N</text>
+      <!-- friccion -->
+      <line class="obj2" x1="218" y1="180" x2="218" y2="198"/>
+      <line class="vec cf" x1="216" y1="198" x2="168" y2="198" marker-end="url(#af)"/>
+      <text class="tag cf" x="224" y="203">f</text>
+    </svg>
+    <figcaption>Empujar un cortacésped (Ejemplo 7.1)</figcaption>
+  </figure>
+  <div class="desc">
+    <h3>Descripción del ejemplo: <span class="ref">empujar un cortacésped [1]</span></h3>
+    <p>Un jardinero empuja un cortacésped <b>25.0 m</b> sobre terreno llano con una fuerza constante de
+    <span class="lbl">F = 75.0 N</span> dirigida <b>35°</b> por debajo de la horizontal. Al estar inclinada, la fuerza se
+    descompone en <span class="lbl">Fx = 75.0 N × cos 35° = 61.4 N</span>, que es la que hace avanzar la máquina, y
+    <span class="lbl">Fy = 75.0 N × sen 35° = 43.0 N</span>, dirigida hacia abajo, que se suma al peso <b>w</b> y aumenta
+    la fuerza normal <b>N</b> que el suelo ejerce sobre las ruedas.</p>
+    <p>El trabajo que realiza esa fuerza sobre el cortacésped es
+    <span class="lbl">W = F·d·cos θ = (75.0 N)(25.0 m) cos 35° = 1.54 × 10³ J</span>. Como el cortacésped avanza con
+    velocidad constante, la fricción del pasto equilibra a la componente horizontal: <span class="lbl">f = 61.4 N</span>.</p>
+    <div class="datos">Datos: F = 75.0 N · θ = 35° · d = 25.0 m · Fx = 61.4 N · Fy = 43.0 N · W = 1.54 × 10³ J</div>
+  </div>
+</section>
+
+<!-- ============ EJEMPLO 2: SEMAFORO ============ -->
+<section class="ejemplo">
+  <figure class="fig">
+    <h2>Ejemplo 2.</h2>
+    <svg viewBox="0 0 340 212" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="bT" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#6b2d8f"/></marker>
+        <marker id="bW" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1f4e9c"/></marker>
+      </defs>
+      <line class="suelo" x1="14" y1="30" x2="326" y2="30"/>
+      <g class="hatch">
+        <line x1="22" y1="30" x2="14" y2="20"/><line x1="44" y1="30" x2="36" y2="20"/>
+        <line x1="66" y1="30" x2="58" y2="20"/><line x1="88" y1="30" x2="80" y2="20"/>
+        <line x1="110" y1="30" x2="102" y2="20"/><line x1="132" y1="30" x2="124" y2="20"/>
+        <line x1="154" y1="30" x2="146" y2="20"/><line x1="176" y1="30" x2="168" y2="20"/>
+        <line x1="198" y1="30" x2="190" y2="20"/><line x1="220" y1="30" x2="212" y2="20"/>
+        <line x1="242" y1="30" x2="234" y2="20"/><line x1="264" y1="30" x2="256" y2="20"/>
+        <line x1="286" y1="30" x2="278" y2="20"/><line x1="308" y1="30" x2="300" y2="20"/>
+        <line x1="326" y1="30" x2="318" y2="20"/>
+      </g>
+      <circle cx="38" cy="30" r="4.5" fill="#333"/>
+      <circle cx="246" cy="30" r="4.5" fill="#333"/>
+      <!-- cables -->
+      <g class="obj2" stroke-width="2">
+        <line x1="38" y1="30" x2="170" y2="106"/>
+        <line x1="246" y1="30" x2="170" y2="106"/>
+        <line x1="170" y1="106" x2="170" y2="120"/>
+      </g>
+      <!-- semaforo -->
+      <rect x="152" y="120" width="36" height="66" rx="7" fill="#f4f4f4" stroke="#333" stroke-width="2.2"/>
+      <circle cx="170" cy="134" r="7" fill="#c0392b"/>
+      <circle cx="170" cy="153" r="7" fill="#d4a017"/>
+      <circle cx="170" cy="172" r="7" fill="#1e7a46"/>
+      <!-- angulos -->
+      <line class="guide" x1="96" y1="106" x2="244" y2="106"/>
+      <path class="arc" d="M126,106 A44,44 0 0,1 132,84"/>
+      <path class="arc" d="M214,106 A44,44 0 0,0 201,75"/>
+      <text class="tag2" x="112" y="99">30°</text>
+      <text class="tag2" x="216" y="99">45°</text>
+      <!-- tensiones -->
+      <line class="vec cT" x1="170" y1="106" x2="96" y2="63" marker-end="url(#bT)"/>
+      <line class="vec cT" x1="170" y1="106" x2="228" y2="48" marker-end="url(#bT)"/>
+      <text class="tag cT" x="86" y="56" text-anchor="end">T₁</text>
+      <text class="tag cT" x="234" y="48">T₂</text>
+      <!-- peso -->
+      <line class="vec cW" x1="170" y1="190" x2="170" y2="208" marker-end="url(#bW)"/>
+      <text class="tag cW" x="178" y="205">w</text>
+    </svg>
+    <figcaption>Semáforo colgado de dos cables (Ejemplo 6.1)</figcaption>
+  </figure>
+  <div class="desc">
+    <h3>Descripción del ejemplo: <span class="ref">semáforo colgado de dos cables [2]</span></h3>
+    <p>Un semáforo de <b>15.0 kg</b> cuelga en reposo de dos cables que forman <b>30°</b> y <b>45°</b> con la horizontal.
+    Su peso es <span class="lbl">w = mg = (15.0 kg)(9.80 m/s²) = 147 N</span>. Como no se mueve, está en equilibrio y la
+    suma de fuerzas es cero en los dos ejes.</p>
+    <p>Eje horizontal: <span class="lbl">T₁ cos 30° = T₂ cos 45°</span>, de donde <span class="lbl">T₂ = 1.225 T₁</span>.
+    Eje vertical: <span class="lbl">T₁ sen 30° + T₂ sen 45° = 147 N</span>. Al sustituir queda
+    <span class="lbl">1.366 T₁ = 147 N</span>, por lo que <span class="lbl">T₁ = 108 N</span> y
+    <span class="lbl">T₂ = 132 N</span>. El cable más inclinado (45°) soporta la mayor tensión, y ambas tensiones serían
+    iguales solo si los dos ángulos fueran iguales.</p>
+    <div class="datos">Datos: m = 15.0 kg · w = 147 N · θ₁ = 30° · θ₂ = 45° · T₁ = 108 N · T₂ = 132 N</div>
+  </div>
+</section>
+
+<!-- ============ EJEMPLO 3: ESCALERA ============ -->
+<section class="ejemplo">
+  <figure class="fig">
+    <h2>Ejemplo 3.</h2>
+    <svg viewBox="0 0 250 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="cN" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1e7a46"/></marker>
+        <marker id="cW" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1f4e9c"/></marker>
+        <marker id="cf" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b35c00"/></marker>
+        <marker id="cP" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1e7a46"/></marker>
+      </defs>
+      <!-- pared -->
+      <line class="suelo" x1="205" y1="5" x2="205" y2="195"/>
+      <g class="hatch">
+        <line x1="205" y1="14" x2="215" y2="6"/><line x1="205" y1="34" x2="215" y2="26"/>
+        <line x1="205" y1="54" x2="215" y2="46"/><line x1="205" y1="74" x2="215" y2="66"/>
+        <line x1="205" y1="94" x2="215" y2="86"/><line x1="205" y1="114" x2="215" y2="106"/>
+        <line x1="205" y1="134" x2="215" y2="126"/><line x1="205" y1="154" x2="215" y2="146"/>
+        <line x1="205" y1="174" x2="215" y2="166"/><line x1="205" y1="194" x2="215" y2="186"/>
+      </g>
+      <!-- piso -->
+      <line class="suelo" x1="16" y1="195" x2="205" y2="195"/>
+      <g class="hatch">
+        <line x1="24" y1="195" x2="16" y2="205"/><line x1="42" y1="195" x2="34" y2="205"/>
+        <line x1="60" y1="195" x2="52" y2="205"/>
+        <line x1="136" y1="195" x2="128" y2="205"/><line x1="154" y1="195" x2="146" y2="205"/>
+        <line x1="172" y1="195" x2="164" y2="205"/><line x1="190" y1="195" x2="182" y2="205"/>
+      </g>
+      <!-- escalera a 53 grados -->
+      <line class="obj" x1="66" y1="195" x2="205" y2="10" stroke-width="3.4"/>
+      <g class="obj2">
+        <line x1="80" y1="173" x2="91" y2="165"/>
+        <line x1="99" y1="147" x2="110" y2="139"/>
+        <line x1="119" y1="121" x2="130" y2="113"/>
+        <line x1="138" y1="95" x2="149" y2="87"/>
+        <line x1="158" y1="69" x2="169" y2="61"/>
+        <line x1="177" y1="43" x2="188" y2="35"/>
+      </g>
+      <!-- reaccion de la pared -->
+      <line class="vec cN" x1="205" y1="14" x2="156" y2="14" marker-end="url(#cN)"/>
+      <text class="tag cN" x="150" y="19" text-anchor="end">F</text>
+      <!-- peso de la escalera en el centro -->
+      <circle cx="135" cy="102" r="3" fill="#1f4e9c"/>
+      <line class="vec cW" x1="135" y1="102" x2="135" y2="150" marker-end="url(#cW)"/>
+      <text class="tag cW" x="141" y="140">w</text>
+      <!-- normal del piso -->
+      <line class="vec cN" x1="66" y1="195" x2="66" y2="146" marker-end="url(#cN)"/>
+      <text class="tag cN" x="60" y="158" text-anchor="end">N</text>
+      <!-- friccion -->
+      <line class="obj2" x1="66" y1="195" x2="66" y2="206"/>
+      <line class="vec cf" x1="68" y1="206" x2="112" y2="206" marker-end="url(#cf)"/>
+      <text class="tag cf" x="118" y="211">f</text>
+      <!-- angulo -->
+      <path class="arc" d="M100,195 A34,34 0 0,0 86,168"/>
+      <text class="tag2" x="96" y="187">β = 53°</text>
+    </svg>
+    <figcaption>Escalera apoyada en una pared (Ejemplo 12.5)</figcaption>
+  </figure>
+  <div class="desc">
+    <h3>Descripción del ejemplo: <span class="ref">escalera apoyada en la pared [3]</span></h3>
+    <p>Una escalera uniforme de <b>L = 5.0 m</b> y peso <span class="lbl">w = 400.0 N</span> se apoya en una pared
+    vertical resbaladiza (sin fricción, por lo que su reacción <b>F</b> es horizontal) formando un ángulo
+    <b>β = 53°</b> con el piso. Sobre ella actúan cuatro fuerzas: su peso, la reacción de la pared, la normal del piso y
+    la fricción del piso.</p>
+    <p>Momentos respecto a la base: <span class="lbl">L·F·sen β = (L/2)·w·cos β</span>, de donde
+    <span class="lbl">F = 150.7 N</span>. En el eje vertical <span class="lbl">N = w = 400.0 N</span> y en el horizontal
+    <span class="lbl">f = F = 150.7 N</span>, así que la reacción total del suelo mide
+    <span class="lbl">√(400.0² + 150.7²) = 427.4 N</span>. El coeficiente de fricción estática necesario para que no
+    resbale es <span class="lbl">μs = f / N = 150.7 N / 400.0 N = 0.377</span>.</p>
+    <div class="datos">Datos: L = 5.0 m · w = 400.0 N · β = 53° · F = 150.7 N · N = 400.0 N · f = 150.7 N · μs = 0.377</div>
+  </div>
+</section>
+
+<section class="biblio">
+  <h4>Bibliografía</h4>
+  <ol>
+    <li>Moebs, W., Ling, S. J. y Sanny, J. (2021). Ejemplo 7.1, sección 7.1 «Trabajo». En <i>Física universitaria volumen 1</i>. OpenStax, Rice University. <span class="url">https://openstax.org/books/física-universitaria-volumen-1/pages/7-1-trabajo</span></li>
+    <li>Moebs, W., Ling, S. J. y Sanny, J. (2021). Ejemplo 6.1 «Diferentes tensiones en diferentes ángulos», sección 6.1 «Resolución de problemas con las leyes de Newton». En <i>Física universitaria volumen 1</i>. OpenStax, Rice University. <span class="url">https://openstax.org/books/física-universitaria-volumen-1/pages/6-1-resolucion-de-problemas-con-las-leyes-de-newton</span></li>
+    <li>Moebs, W., Ling, S. J. y Sanny, J. (2021). Ejemplo 12.5, sección 12.2 «Ejemplos de equilibrio estático». En <i>Física universitaria volumen 1</i>. OpenStax, Rice University. <span class="url">https://openstax.org/books/física-universitaria-volumen-1/pages/12-2-ejemplos-de-equilibrio-estatico</span></li>
+  </ol>
+  <div class="nota">Fuentes consultadas el 26 de agosto de 2026. Obra publicada bajo licencia Creative Commons Attribution 4.0 (CC BY 4.0). Valor de la gravedad usado por la fuente: g = 9.80 m/s²; 1 N = 1 kg·m/s². Las ilustraciones son de elaboración propia a partir de los datos de cada ejemplo.</div>
+</section>
+
+</body>
+</html>

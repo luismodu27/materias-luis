@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulador interactivo de Análisis de Fluidos: propiedades, hidrostática, Bernoulli, Moody, tuberías, bombas, flujo externo y semejanza.">
+<title>Simulador de Análisis de Fluidos</title>
+</head>
+<body>
+<style>
+:root{
+  --paper:#EEF1F0; --panel:#F8FAF9; --ink:#101A1E; --ink-2:#3B4A50; --ink-3:#68787E;
+  --rule:#CBD5D6; --rule-2:#DFE6E5; --grid:rgba(16,26,30,.055);
+  --teal:#0E6B70; --amber:#B25A00; --vermil:#B33A22; --azure:#1B5580;
+  --teal-bg:rgba(14,107,112,.10); --amber-bg:rgba(178,90,0,.10); --vermil-bg:rgba(179,58,34,.10);
+  --shadow:0 1px 0 rgba(16,26,30,.05), 0 1px 3px rgba(16,26,30,.06);
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0C1316; --panel:#131D21; --ink:#E4EAE9; --ink-2:#A9B8BB; --ink-3:#78898D;
+    --rule:#28373C; --rule-2:#1E2C31; --grid:rgba(228,234,233,.045);
+    --teal:#4FBFB6; --amber:#E39A45; --vermil:#E8735A; --azure:#6FAAD6;
+    --teal-bg:rgba(79,191,182,.13); --amber-bg:rgba(227,154,69,.13); --vermil-bg:rgba(232,115,90,.13);
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#EEF1F0; --panel:#F8FAF9; --ink:#101A1E; --ink-2:#3B4A50; --ink-3:#68787E;
+  --rule:#CBD5D6; --rule-2:#DFE6E5; --grid:rgba(16,26,30,.055);
+  --teal:#0E6B70; --amber:#B25A00; --vermil:#B33A22; --azure:#1B5580;
+  --teal-bg:rgba(14,107,112,.10); --amber-bg:rgba(178,90,0,.10); --vermil-bg:rgba(179,58,34,.10);
+  --shadow:0 1px 0 rgba(16,26,30,.05), 0 1px 3px rgba(16,26,30,.06);
+}
+:root[data-theme="dark"]{
+  --paper:#0C1316; --panel:#131D21; --ink:#E4EAE9; --ink-2:#A9B8BB; --ink-3:#78898D;
+  --rule:#28373C; --rule-2:#1E2C31; --grid:rgba(228,234,233,.045);
+  --teal:#4FBFB6; --amber:#E39A45; --vermil:#E8735A; --azure:#6FAAD6;
+  --teal-bg:rgba(79,191,182,.13); --amber-bg:rgba(227,154,69,.13); --vermil-bg:rgba(232,115,90,.13);
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px 72px}
+
+/* ---------- header ---------- */
+header{padding:38px 0 22px; border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 10px;
+}
+h1{
+  font-family:var(--mono); font-weight:600; font-size:clamp(24px,4.2vw,36px);
+  letter-spacing:-.01em; margin:0 0 8px; text-wrap:balance;
+}
+.lede{margin:0; max-width:62ch; color:var(--ink-2); font-size:15px}
+.meta{
+  display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--ink-3);
+}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky; top:0; z-index:20; margin:0 -20px 26px; padding:10px 20px;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--rule);
+  overflow-x:auto; scrollbar-width:thin;
+}
+.tabs{display:flex; gap:4px; min-width:max-content}
+.tab{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:7px 12px; border:1px solid transparent; border-radius:2px; background:none;
+  color:var(--ink-3); cursor:pointer; white-space:nowrap; transition:color .12s, background .12s;
+}
+.tab:hover{color:var(--ink); background:var(--rule-2)}
+.tab[aria-selected="true"]{
+  color:var(--paper); background:var(--ink); border-color:var(--ink);
+}
+.tab:focus-visible{outline:2px solid var(--vermil); outline-offset:2px}
+
+/* ---------- panels ---------- */
+.panel[hidden]{display:none}
+.panel-head{margin:0 0 20px}
+.panel-head h2{
+  font-family:var(--mono); font-size:18px; font-weight:600; letter-spacing:.01em; margin:0 0 6px;
+}
+.panel-head p{margin:0; color:var(--ink-2); max-width:66ch; font-size:14.5px}
+
+.cols{display:grid; gap:18px; grid-template-columns:1fr}
+@media(min-width:900px){ .cols{grid-template-columns:minmax(300px,1fr) minmax(0,1.25fr)} }
+.cols.wide{grid-template-columns:1fr}
+@media(min-width:900px){ .cols.even{grid-template-columns:1fr 1fr} }
+
+.card{
+  background:var(--panel); border:1px solid var(--rule); border-radius:3px;
+  padding:18px; box-shadow:var(--shadow);
+}
+.card + .card{margin-top:18px}
+.card h3{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 14px; padding-bottom:9px; border-bottom:1px solid var(--rule-2);
+}
+
+/* ---------- inputs ---------- */
+.field{display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; margin-bottom:11px}
+.field label{font-size:13.5px; color:var(--ink-2)}
+.field label b{color:var(--ink); font-weight:600; font-family:var(--mono)}
+.field .u{font-family:var(--mono); font-size:11px; color:var(--ink-3); margin-left:4px}
+input[type=number], input[type=text], select{
+  font-family:var(--mono); font-size:13.5px; color:var(--ink);
+  background:var(--paper); border:1px solid var(--rule); border-radius:2px;
+  padding:6px 8px; width:132px; text-align:right;
+}
+select{text-align:left; width:auto; min-width:132px; max-width:190px}
+input:focus, select:focus{outline:2px solid var(--azure); outline-offset:-1px; border-color:var(--azure)}
+input[type=range]{width:100%; accent-color:var(--azure)}
+.range-row{margin-bottom:13px}
+.range-row .rl{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:3px}
+.range-row .rl span:first-child{font-size:13.5px; color:var(--ink-2)}
+.range-row .rl span:last-child{font-family:var(--mono); font-size:13px; font-variant-numeric:tabular-nums}
+
+.seg{display:flex; flex-wrap:wrap; gap:3px; margin-bottom:14px}
+.seg button{
+  font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+  padding:6px 10px; border:1px solid var(--rule); background:var(--paper); color:var(--ink-3);
+  border-radius:2px; cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--vermil); outline-offset:2px}
+
+/* ---------- readout ---------- */
+.hero-out{
+  display:flex; flex-wrap:wrap; gap:26px 40px; align-items:flex-end;
+  padding:16px 18px; margin-bottom:16px;
+  background:var(--panel); border:1px solid var(--rule); border-left:3px solid var(--azure);
+  border-radius:3px; box-shadow:var(--shadow);
+}
+.big{min-width:0}
+.big .k{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:3px;
+}
+.big .v{
+  font-family:var(--mono); font-size:clamp(22px,3.6vw,30px); font-weight:600;
+  font-variant-numeric:tabular-nums; letter-spacing:-.015em; line-height:1.1;
+}
+.big .v small{font-size:.5em; font-weight:400; color:var(--ink-3); margin-left:5px; letter-spacing:.04em}
+
+.chip{
+  display:inline-block; font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; padding:4px 9px; border-radius:2px; border:1px solid currentColor;
+}
+.chip.lam{color:var(--teal); background:var(--teal-bg)}
+.chip.tra{color:var(--amber); background:var(--amber-bg)}
+.chip.tur{color:var(--vermil); background:var(--vermil-bg)}
+.chip.ok{color:var(--teal); background:var(--teal-bg)}
+.chip.bad{color:var(--vermil); background:var(--vermil-bg)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:13.5px}
+th,td{padding:6px 10px; text-align:right; border-bottom:1px solid var(--rule-2); white-space:nowrap}
+th:first-child, td:first-child{text-align:left}
+thead th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); border-bottom:1px solid var(--rule);
+}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+
+.kv{display:grid; grid-template-columns:1fr auto; gap:3px 14px; font-size:13.5px}
+.kv dt{color:var(--ink-2); border-bottom:1px dotted var(--rule); padding-bottom:4px}
+.kv dd{margin:0; font-family:var(--mono); font-variant-numeric:tabular-nums; border-bottom:1px dotted var(--rule); padding-bottom:4px; text-align:right}
+
+.note{
+  font-size:13px; color:var(--ink-2); margin:14px 0 0; padding:10px 12px;
+  border-left:2px solid var(--rule); background:var(--rule-2); border-radius:0 2px 2px 0;
+}
+.note b{color:var(--ink)}
+.warn{border-left-color:var(--vermil); background:var(--vermil-bg)}
+.good{border-left-color:var(--teal); background:var(--teal-bg)}
+
+canvas{width:100%; height:auto; display:block; border-radius:2px}
+.chart-cap{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); margin-top:9px;
+}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:9px; font-family:var(--mono); font-size:11px; color:var(--ink-3)}
+.legend i{display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:6px}
+
+footer{
+  margin-top:44px; padding-top:18px; border-top:1px solid var(--rule);
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--ink-3);
+}
+.steps{font-family:var(--mono); font-size:12.5px; line-height:1.75; color:var(--ink-2); margin:0; white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Ingeniería Mecatrónica · 5° semestre</p>
+  <h1>Simulador de Análisis de Fluidos</h1>
+  <p class="lede">Diez instrumentos de cálculo para la materia completa: propiedades, hidrostática, Bernoulli, régimen de flujo, diagrama de Moody resuelto por Newton–Raphson, pérdidas en tuberías, punto de operación de bombas, NPSH, flujo externo y semejanza.</p>
+  <div class="meta">
+    <span>SI · g = 9.81 m/s²</span>
+    <span>Colebrook–White</span>
+    <span>Funciona sin conexión</span>
+  </div>
+</header>
+
+<nav><div class="tabs" role="tablist" id="tabs"></div></nav>
+
+<!-- ============ 1 · UNIDADES ============ -->
+<section class="panel" id="p-unidades" role="tabpanel">
+  <div class="panel-head">
+    <h2>Conversor de unidades</h2>
+    <p>Escribe una cantidad en la unidad que tengas y lee todas las equivalentes. Las de uso común en la industria mexicana están marcadas.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="card">
+        <h3>Entrada</h3>
+        <div class="seg" id="uni-seg"></div>
+        <div class="field">
+          <label>Valor</label>
+          <input type="number" id="uni-val" value="1" step="any">
+        </div>
+        <div class="field">
+          <label>Unidad</label>
+          <select id="uni-unit"></select>
+        </div>
+        <p class="note">La temperatura no es una conversión por factor (tiene desplazamiento de origen), por eso va en su propia categoría con fórmulas completas.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Equivalencias</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>Unidad</th><th>Valor</th><th>Uso típico</th></tr></thead><tbody id="uni-out"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · PROPIEDADES ============ -->
+<section class="panel" id="p-propiedades" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Propiedades del fluido</h2>
+    <p>Agua y aire interpolados de tablas estándar. Observa cómo <b>μ del agua BAJA</b> con la temperatura mientras que la <b>del aire SUBE</b> — es pregunta de examen garantizada.</p>
+  </div>
+  <div class="hero-out" id="prop-hero"></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Condiciones</h3>
+      <div class="seg" id="prop-seg"></div>
+      <div class="range-row">
+        <div class="rl"><span>Temperatura</span><span id="prop-tl">20 °C</span></div>
+        <input type="range" id="prop-t" min="0" max="100" step="1" value="20">
+      </div>
+      <div class="field" id="prop-prow">
+        <label>Presión absoluta <span class="u">kPa</span></label>
+        <input type="number" id="prop-p" value="101.325" step="any">
+      </div>
+      <p class="note" id="prop-note"></p>
+    </div>
+    <div class="card">
+      <h3>Valores calculados</h3>
+      <dl class="kv" id="prop-kv"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · HIDROSTÁTICA ============ -->
+<section class="panel" id="p-hidrostatica" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Hidrostática y fuerza sobre compuertas</h2>
+    <p>Presión a profundidad, y la fuerza resultante con su centro de presión sobre una superficie plana sumergida e inclinada.</p>
+  </div>
+  <div class="cols even">
+    <div class="card">
+      <h3>Presión a profundidad</h3>
+      <div class="field"><label>Densidad relativa <b>SG</b></label><input type="number" id="hs-sg" value="1" step="any"></div>
+      <div class="field"><label>Profundidad <b>h</b> <span class="u">m</span></label><input type="number" id="hs-h" value="5" step="any"></div>
+      <div class="field"><label>Presión en la superficie <b>P₀</b> <span class="u">kPa man</span></label><input type="number" id="hs-p0" value="0" step="any"></div>
+      <div class="field"><label>Presión atmosférica <span class="u">kPa</span></label><input type="number" id="hs-patm" value="101.325" step="any"></div>
+      <dl class="kv" id="hs-kv" style="margin-top:14px"></dl>
+    </div>
+    <div class="card">
+      <h3>Compuerta plana sumergida</h3>
+      <div class="seg" id="cg-seg"></div>
+      <div id="cg-rect">
+        <div class="field"><label>Ancho <b>b</b> <span class="u">m</span></label><input type="number" id="cg-b" value="2" step="any"></div>
+        <div class="field"><label>Alto <b>a</b> <span class="u">m</span></label><input type="number" id="cg-a" value="3" step="any"></div>
+      </div>
+      <div id="cg-circ" hidden>
+        <div class="field"><label>Diámetro <b>D</b> <span class="u">m</span></label><input type="number" id="cg-d" value="1.2" step="any"></div>
+      </div>
+      <div class="field"><label>Profundidad del centroide <b>h<sub>C</sub></b> <span class="u">m</span></label><input type="number" id="cg-hc" value="2.5" step="any"></div>
+      <div class="range-row">
+        <div class="rl"><span>Inclinación de la pared <b>θ</b></span><span id="cg-tl">90°</span></div>
+        <input type="range" id="cg-th" min="5" max="90" step="1" value="90">
+      </div>
+      <div class="field"><label>Densidad relativa <b>SG</b></label><input type="number" id="cg-sg" value="1" step="any"></div>
+      <dl class="kv" id="cg-kv" style="margin-top:14px"></dl>
+      <p class="note" id="cg-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · BERNOULLI ============ -->
+<section class="panel" id="p-bernoulli" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Bernoulli aplicado</h2>
+    <p>Los tres casos clásicos. Recuerda las restricciones: permanente, incompresible, sin fricción, sin máquinas, sin calor, misma línea de corriente.</p>
+  </div>
+  <div class="cols even">
+    <div>
+      <div class="card">
+        <h3>Torricelli — descarga por orificio</h3>
+        <div class="field"><label>Carga <b>h</b> <span class="u">m</span></label><input type="number" id="tq-h" value="3" step="any"></div>
+        <div class="field"><label>Diámetro del orificio <span class="u">mm</span></label><input type="number" id="tq-d" value="50" step="any"></div>
+        <div class="field"><label>Coef. de descarga <b>C<sub>d</sub></b></label><input type="number" id="tq-cd" value="0.61" step="any"></div>
+        <dl class="kv" id="tq-kv" style="margin-top:14px"></dl>
+      </div>
+      <div class="card">
+        <h3>Pitot — velocidad puntual</h3>
+        <div class="field"><label>Presión diferencial <b>ΔP</b> <span class="u">Pa</span></label><input type="number" id="pt-dp" value="196" step="any"></div>
+        <div class="field"><label>Densidad del fluido <span class="u">kg/m³</span></label><input type="number" id="pt-rho" value="1.204" step="any"></div>
+        <dl class="kv" id="pt-kv" style="margin-top:14px"></dl>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Venturi / placa de orificio</h3>
+      <div class="field"><label>Diámetro de tubería <b>D₁</b> <span class="u">mm</span></label><input type="number" id="vt-d1" value="100" step="any"></div>
+      <div class="field"><label>Diámetro de garganta <b>D₂</b> <span class="u">mm</span></label><input type="number" id="vt-d2" value="50" step="any"></div>
+      <div class="field"><label>Densidad del fluido <span class="u">kg/m³</span></label><input type="number" id="vt-rho" value="998" step="any"></div>
+      <div class="field"><label>Coef. de descarga <b>C<sub>d</sub></b></label><input type="number" id="vt-cd" value="0.98" step="any"></div>
+      <div class="seg" id="vt-seg"></div>
+      <div class="field" id="vt-rowdp"><label>Caída de presión <b>ΔP</b> <span class="u">kPa</span></label><input type="number" id="vt-dp" value="30.8" step="any"></div>
+      <div id="vt-rowman" hidden>
+        <div class="field"><label>Lectura del manómetro <b>h</b> <span class="u">cm</span></label><input type="number" id="vt-h" value="25" step="any"></div>
+        <div class="field"><label>Densidad del líquido manométrico <span class="u">kg/m³</span></label><input type="number" id="vt-rhom" value="13560" step="any"></div>
+      </div>
+      <dl class="kv" id="vt-kv" style="margin-top:14px"></dl>
+      <p class="note">Un venturi recupera casi toda la presión (pérdida permanente 10–20 % de ΔP); una placa de orificio pierde 60–80 %, pero cuesta una fracción.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · REYNOLDS ============ -->
+<section class="panel" id="p-reynolds" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Número de Reynolds y régimen</h2>
+    <p>La longitud característica importa: <b>Re = 5000</b> en un tubo es turbulento, pero sobre una placa plana es laminarísimo.</p>
+  </div>
+  <div class="hero-out" id="re-hero"></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Datos</h3>
+      <div class="seg" id="re-seg"></div>
+      <div class="field"><label>Diámetro interior <b>D</b> <span class="u">mm</span></label><input type="number" id="re-d" value="50" step="any"></div>
+      <div class="seg" id="re-mode"></div>
+      <div class="field" id="re-rowq"><label>Caudal <b>Q</b> <span class="u">L/s</span></label><input type="number" id="re-q" value="4" step="any"></div>
+      <div class="field" id="re-rowv" hidden><label>Velocidad <b>V</b> <span class="u">m/s</span></label><input type="number" id="re-v" value="2" step="any"></div>
+      <div class="field"><label>Viscosidad cinemática <b>ν</b> <span class="u">×10⁻⁶ m²/s</span></label><input type="number" id="re-nu" value="1.004" step="any"></div>
+      <div class="field"><label>Densidad <b>ρ</b> <span class="u">kg/m³</span></label><input type="number" id="re-rho" value="998" step="any"></div>
+    </div>
+    <div class="card">
+      <h3>Resultados</h3>
+      <dl class="kv" id="re-kv"></dl>
+      <p class="note" id="re-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · MOODY ============ -->
+<section class="panel" id="p-moody" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Diagrama de Moody interactivo</h2>
+    <p>La ecuación de Colebrook es implícita; aquí se resuelve por Newton–Raphson en cada movimiento del deslizador. Mueve <b>Re</b> y observa cómo la curva se aplana al entrar en la zona completamente rugosa: ahí <b>f ya no depende de Re</b>.</p>
+  </div>
+  <div class="hero-out" id="mo-hero"></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Controles</h3>
+      <div class="range-row">
+        <div class="rl"><span>Número de Reynolds</span><span id="mo-rel">1.00 × 10⁵</span></div>
+        <input type="range" id="mo-re" min="2.778" max="8" step="0.01" value="5">
+      </div>
+      <div class="range-row">
+        <div class="rl"><span>Rugosidad relativa <b>ε/D</b></span><span id="mo-eol">9.00 × 10⁻⁴</span></div>
+        <input type="range" id="mo-eo" min="-6" max="-1.3" step="0.01" value="-3.046">
+      </div>
+      <div class="field"><label>o bien: material</label><select id="mo-mat"></select></div>
+      <div class="field"><label>Diámetro <b>D</b> <span class="u">mm</span></label><input type="number" id="mo-d" value="50" step="any"></div>
+      <dl class="kv" id="mo-kv" style="margin-top:14px"></dl>
+      <p class="note" id="mo-note"></p>
+    </div>
+    <div class="card">
+      <h3>f  vs  Re</h3>
+      <canvas id="mo-cv" width="820" height="520"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--teal)"></i>Laminar f = 64/Re</span>
+        <span><i style="background:var(--amber)"></i>Transición</span>
+        <span><i style="background:var(--vermil)"></i>Tu curva ε/D</span>
+        <span><i style="background:var(--ink-3)"></i>Otras ε/D</span>
+      </div>
+      <p class="chart-cap">Escala log–log · Colebrook–White</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · TUBERÍAS ============ -->
+<section class="panel" id="p-tuberias" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Pérdidas en tuberías</h2>
+    <p>Los tres tipos de problema del curso. Los tipos 2 y 3 se resuelven iterando porque <b>f depende de la incógnita</b>.</p>
+  </div>
+  <div class="hero-out" id="tu-hero"></div>
+  <div class="cols">
+    <div class="card">
+      <h3>Sistema</h3>
+      <div class="seg" id="tu-seg"></div>
+      <div class="field"><label>Longitud <b>L</b> <span class="u">m</span></label><input type="number" id="tu-l" value="120" step="any"></div>
+      <div class="field" id="tu-rowd"><label>Diámetro interior <b>D</b> <span class="u">mm</span></label><input type="number" id="tu-d" value="100" step="any"></div>
+      <div class="field" id="tu-rowq"><label>Caudal <b>Q</b> <span class="u">L/s</span></label><input type="number" id="tu-q" value="25" step="any"></div>
+      <div class="field" id="tu-rowh" hidden><label>Pérdida disponible <b>h<sub>L</sub></b> <span class="u">m</span></label><input type="number" id="tu-h" value="14" step="any"></div>
+      <div class="field"><label>Rugosidad <b>ε</b> <span class="u">mm</span></label><input type="number" id="tu-eps" value="0.045" step="any"></div>
+      <div class="field"><label>Suma de coeficientes <b>ΣK<sub>L</sub></b></label><input type="number" id="tu-k" value="5.3" step="any"></div>
+      <div class="field"><label>Viscosidad cinemática <span class="u">×10⁻⁶ m²/s</span></label><input type="number" id="tu-nu" value="1.004" step="any"></div>
+      <div class="field"><label>Densidad <span class="u">kg/m³</span></label><input type="number" id="tu-rho" value="998" step="any"></div>
+      <div class="field"><label>Desnivel a vencer <b>Δz</b> <span class="u">m</span></label><input type="number" id="tu-dz" value="18" step="any"></div>
+      <div class="field"><label>η bomba × η motor</label><input type="number" id="tu-eta" value="0.63" step="any"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Resultados</h3>
+        <dl class="kv" id="tu-kv"></dl>
+        <p class="note" id="tu-note"></p>
+      </div>
+      <div class="card">
+        <h3>Procedimiento</h3>
+        <p class="steps" id="tu-steps"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · BOMBAS ============ -->
+<section class="panel" id="p-bombas" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Punto de operación y NPSH</h2>
+    <p>El punto de operación no lo eliges tú: lo fija la intersección de la curva de la bomba con la del sistema. Baja la velocidad con el deslizador y compara el consumo contra estrangular una válvula.</p>
+  </div>
+  <div class="hero-out" id="bo-hero"></div>
+  <div class="cols">
+    <div>
+      <div class="card">
+        <h3>Curva de la bomba · H = H₀·s² − b·Q²</h3>
+        <div class="field"><label>Carga de cierre <b>H₀</b> <span class="u">m</span></label><input type="number" id="bo-h0" value="45" step="any"></div>
+        <div class="field"><label>Coeficiente <b>b</b> <span class="u">m/(m³/s)²</span></label><input type="number" id="bo-b" value="3500" step="any"></div>
+        <div class="range-row">
+          <div class="rl"><span>Velocidad (VFD) <b>s = N₂/N₁</b></span><span id="bo-sl">100 %</span></div>
+          <input type="range" id="bo-s" min="0.5" max="1" step="0.01" value="1">
+        </div>
+        <div class="field"><label>Eficiencia <b>η</b></label><input type="number" id="bo-eta" value="0.75" step="any"></div>
+      </div>
+      <div class="card">
+        <h3>Curva del sistema · H = H<sub>est</sub> + K·Q²</h3>
+        <div class="field"><label>Carga estática <b>H<sub>est</sub></b> <span class="u">m</span></label><input type="number" id="bo-hest" value="20" step="any"></div>
+        <div class="field"><label>Constante <b>K</b> <span class="u">m/(m³/s)²</span></label><input type="number" id="bo-k" value="1200" step="any"></div>
+      </div>
+      <div class="card">
+        <h3>NPSH disponible</h3>
+        <div class="field"><label>Presión atmosférica <span class="u">kPa</span></label><input type="number" id="bo-patm" value="101.325" step="any"></div>
+        <div class="field"><label>Altura del nivel <b>z<sub>s</sub></b> <span class="u">m (+ arriba)</span></label><input type="number" id="bo-zs" value="-3" step="any"></div>
+        <div class="field"><label>Pérdidas en succión <span class="u">m</span></label><input type="number" id="bo-hls" value="1.2" step="any"></div>
+        <div class="field"><label>Temperatura del líquido <span class="u">°C</span></label><input type="number" id="bo-t" value="25" step="any"></div>
+        <div class="field"><label>NPSH requerido <span class="u">m</span></label><input type="number" id="bo-npshr" value="3.5" step="any"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>H  vs  Q</h3>
+        <canvas id="bo-cv" width="820" height="480"></canvas>
+        <div class="legend">
+          <span><i style="background:var(--azure)"></i>Bomba (100 %)</span>
+          <span><i style="background:var(--vermil)"></i>Bomba (s actual)</span>
+          <span><i style="background:var(--teal)"></i>Sistema</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Resultados</h3>
+        <dl class="kv" id="bo-kv"></dl>
+        <p class="note" id="bo-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · FLUJO EXTERNO ============ -->
+<section class="panel" id="p-externo" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Flujo externo</h2>
+    <p>Arrastre, velocidad terminal y capa límite. Recuerda: la <b>fuerza</b> crece con V², pero la <b>potencia</b> con V³.</p>
+  </div>
+  <div class="cols even">
+    <div>
+      <div class="card">
+        <h3>Arrastre de un cuerpo</h3>
+        <div class="field"><label>Coeficiente <b>C<sub>D</sub></b></label><input type="number" id="ex-cd" value="0.32" step="any"></div>
+        <div class="field"><label>Área frontal <b>A</b> <span class="u">m²</span></label><input type="number" id="ex-a" value="2.1" step="any"></div>
+        <div class="field"><label>Densidad <span class="u">kg/m³</span></label><input type="number" id="ex-rho" value="1.184" step="any"></div>
+        <div class="field"><label>Velocidad <span class="u">km/h</span></label><input type="number" id="ex-v" value="100" step="any"></div>
+        <dl class="kv" id="ex-kv" style="margin-top:14px"></dl>
+      </div>
+      <div class="card">
+        <h3>Velocidad terminal de una esfera</h3>
+        <div class="field"><label>Diámetro <span class="u">mm</span></label><input type="number" id="vt2-d" value="5" step="any"></div>
+        <div class="field"><label>Densidad de la esfera <span class="u">kg/m³</span></label><input type="number" id="vt2-rs" value="7850" step="any"></div>
+        <div class="field"><label>Densidad del fluido <span class="u">kg/m³</span></label><input type="number" id="vt2-rf" value="1260" step="any"></div>
+        <div class="field"><label>Viscosidad <b>μ</b> <span class="u">Pa·s</span></label><input type="number" id="vt2-mu" value="1.49" step="any"></div>
+        <dl class="kv" id="vt2-kv" style="margin-top:14px"></dl>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Capa límite sobre placa plana</h3>
+      <div class="field"><label>Velocidad de corriente libre <b>V<sub>∞</sub></b> <span class="u">m/s</span></label><input type="number" id="bl-v" value="2" step="any"></div>
+      <div class="field"><label>Longitud de la placa <b>L</b> <span class="u">m</span></label><input type="number" id="bl-l" value="1.5" step="any"></div>
+      <div class="field"><label>Ancho <b>b</b> <span class="u">m</span></label><input type="number" id="bl-b" value="0.8" step="any"></div>
+      <div class="field"><label>Viscosidad cinemática <span class="u">×10⁻⁶ m²/s</span></label><input type="number" id="bl-nu" value="1.004" step="any"></div>
+      <div class="field"><label>Densidad <span class="u">kg/m³</span></label><input type="number" id="bl-rho" value="998" step="any"></div>
+      <div class="field"><label>Caras mojadas</label><select id="bl-faces"><option value="2">2 (ambas)</option><option value="1">1</option></select></div>
+      <dl class="kv" id="bl-kv" style="margin-top:14px"></dl>
+      <p class="note" id="bl-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · ADIMENSIONALES ============ -->
+<section class="panel" id="p-adimensionales" role="tabpanel" hidden>
+  <div class="panel-head">
+    <h2>Números adimensionales y semejanza</h2>
+    <p>Cada número es un cociente de fuerzas. El que domine decide qué criterio de semejanza usar en un modelo a escala.</p>
+  </div>
+  <div class="cols even">
+    <div>
+      <div class="card">
+        <h3>Grupos adimensionales</h3>
+        <div class="field"><label>Velocidad <b>V</b> <span class="u">m/s</span></label><input type="number" id="ad-v" value="2" step="any"></div>
+        <div class="field"><label>Longitud característica <b>L</b> <span class="u">m</span></label><input type="number" id="ad-l" value="0.05" step="any"></div>
+        <div class="field"><label>Densidad <span class="u">kg/m³</span></label><input type="number" id="ad-rho" value="998" step="any"></div>
+        <div class="field"><label>Viscosidad <b>μ</b> <span class="u">Pa·s</span></label><input type="number" id="ad-mu" value="0.001002" step="any"></div>
+        <div class="field"><label>Tensión superficial <b>σ</b> <span class="u">N/m</span></label><input type="number" id="ad-sig" value="0.0728" step="any"></div>
+        <div class="field"><label>Velocidad del sonido <b>c</b> <span class="u">m/s</span></label><input type="number" id="ad-c" value="1484" step="any"></div>
+        <dl class="kv" id="ad-kv" style="margin-top:14px"></dl>
+      </div>
+      <div class="card">
+        <h3>Leyes de afinidad</h3>
+        <div class="field"><label>Q₁ <span class="u">m³/h</span></label><input type="number" id="af-q" value="120" step="any"></div>
+        <div class="field"><label>H₁ <span class="u">m</span></label><input type="number" id="af-h" value="35" step="any"></div>
+        <div class="field"><label>Ẇ₁ <span class="u">kW</span></label><input type="number" id="af-w" value="14.6" step="any"></div>
+        <div class="field"><label>N₁ <span class="u">rpm</span></label><input type="number" id="af-n1" value="1750" step="any"></div>
+        <div class="field"><label>N₂ <span class="u">rpm</span></label><input type="number" id="af-n2" value="1450" step="any"></div>
+        <dl class="kv" id="af-kv" style="margin-top:14px"></dl>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Modelo ↔ prototipo</h3>
+      <div class="seg" id="sm-seg"></div>
+      <div class="field"><label>Escala <b>L<sub>m</sub>/L<sub>p</sub></b> = 1 :</label><input type="number" id="sm-esc" value="25" step="any"></div>
+      <div class="field"><label>Velocidad del prototipo <span class="u">m/s</span></label><input type="number" id="sm-vp" value="5" step="any"></div>
+      <div class="field"><label>ν del modelo <span class="u">×10⁻⁶ m²/s</span></label><input type="number" id="sm-num" value="1.004" step="any"></div>
+      <div class="field"><label>ν del prototipo <span class="u">×10⁻⁶ m²/s</span></label><input type="number" id="sm-nup" value="1.004" step="any"></div>
+      <div class="field"><label>ρ del modelo <span class="u">kg/m³</span></label><input type="number" id="sm-rm" value="998" step="any"></div>
+      <div class="field"><label>ρ del prototipo <span class="u">kg/m³</span></label><input type="number" id="sm-rp" value="998" step="any"></div>
+      <div class="field"><label>Fuerza medida en el modelo <span class="u">N</span></label><input type="number" id="sm-fm" value="90" step="any"></div>
+      <dl class="kv" id="sm-kv" style="margin-top:14px"></dl>
+      <p class="note" id="sm-note"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Simulador de apoyo para <b>Análisis de Fluidos</b> · Ing. Mecatrónica, 5° semestre.
+  Verifica los valores contra la bibliografía oficial de tu curso antes de un examen.
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var G=9.81, PATM=101325;
+
+/* ---------- formato ---------- */
+var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻','+':''};
+function sup(s){return String(s).split('').map(function(c){return SUP[c]||c}).join('')}
+function fmt(x,sig){
+  sig=sig||4;
+  if(x===null||x===undefined||!isFinite(x))return'—';
+  var a=Math.abs(x);
+  if(a===0)return'0';
+  if(a>=1e6||a<1e-3){
+    var e=x.toExponential(Math.max(0,sig-1)).split('e');
+    return e[0]+' × 10'+sup(parseInt(e[1],10));
+  }
+  var d=Math.max(0,sig-1-Math.floor(Math.log10(a)));
+  return Number(x.toFixed(Math.min(d,8))).toLocaleString('es-MX',{maximumFractionDigits:Math.min(d,8)});
+}
+function $(id){return document.getElementById(id)}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+
+function kv(el,rows){
+  el.innerHTML=rows.map(function(r){
+    return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>';
+  }).join('');
+}
+function hero(el,items){
+  el.innerHTML=items.map(function(i){
+    if(i.chip)return '<div class="big"><span class="k">'+i.k+'</span><span class="chip '+i.chip+'">'+i.v+'</span></div>';
+    return '<div class="big"><span class="k">'+i.k+'</span><span class="v">'+i.v+(i.u?'<small>'+i.u+'</small>':'')+'</span></div>';
+  }).join('');
+}
+function seg(el,opts,cur,cb){
+  el.innerHTML=opts.map(function(o,i){
+    return '<button type="button" data-v="'+o.v+'" aria-pressed="'+(o.v===cur?'true':'false')+'">'+o.t+'</button>';
+  }).join('');
+  el.onclick=function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    [].forEach.call(el.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+    cb(b.dataset.v);
+  };
+}
+function segVal(el){var b=el.querySelector('[aria-pressed="true"]');return b?b.dataset.v:null}
+
+/* ---------- física ---------- */
+function colebrook(Re,eod){
+  if(Re<=0)return NaN;
+  if(Re<2300)return 64/Re;
+  var x=1/Math.sqrt(0.02); // x = 1/sqrt(f)
+  for(var i=0;i<60;i++){
+    var A=eod/3.7+2.51*x/Re;
+    var F=x+2*Math.log10(A);
+    var dF=1+2*(2.51/Re)/(A*Math.LN10);
+    var xn=x-F/dF;
+    if(!isFinite(xn)||xn<=0)break;
+    if(Math.abs(xn-x)<1e-12){x=xn;break}
+    x=xn;
+  }
+  return 1/(x*x);
+}
+function regimen(Re){
+  if(Re<2300)return{t:'Laminar',c:'lam'};
+  if(Re<4000)return{t:'Transición',c:'tra'};
+  return{t:'Turbulento',c:'tur'};
+}
+
+/* tablas de propiedades: T, rho, mu(Pa·s), sigma(N/m), Pv(Pa) */
+var WATER=[
+ [0,999.8,1.792e-3,0.0756,611],[5,1000.0,1.519e-3,0.0749,872],[10,999.7,1.307e-3,0.0742,1228],
+ [15,999.1,1.138e-3,0.0735,1706],[20,998.0,1.002e-3,0.0728,2339],[25,997.0,0.891e-3,0.0720,3169],
+ [30,996.0,0.798e-3,0.0712,4246],[35,994.0,0.720e-3,0.0704,5628],[40,992.1,0.653e-3,0.0696,7384],
+ [45,990.1,0.596e-3,0.0688,9593],[50,988.1,0.547e-3,0.0679,12350],[60,983.3,0.467e-3,0.0662,19940],
+ [70,977.5,0.404e-3,0.0644,31190],[80,971.8,0.355e-3,0.0626,47390],[90,965.3,0.315e-3,0.0608,70140],
+ [100,957.9,0.282e-3,0.0589,101325]];
+function interp(tab,T,col){
+  if(T<=tab[0][0])return tab[0][col];
+  if(T>=tab[tab.length-1][0])return tab[tab.length-1][col];
+  for(var i=0;i<tab.length-1;i++){
+    if(T>=tab[i][0]&&T<=tab[i+1][0]){
+      var f=(T-tab[i][0])/(tab[i+1][0]-tab[i][0]);
+      return tab[i][col]+f*(tab[i+1][col]-tab[i][col]);
+    }
+  }
+  return NaN;
+}
+function water(T){
+  var rho=interp(WATER,T,1),mu=interp(WATER,T,2);
+  return{rho:rho,mu:mu,nu:mu/rho,sigma:interp(WATER,T,3),pv:interp(WATER,T,4),c:Math.sqrt(2.2e9/rho)};
+}
+function air(T,Pabs){
+  var Tk=T+273.15;
+  var mu=1.458e-6*Math.pow(Tk,1.5)/(Tk+110.4);
+  var rho=Pabs/(287*Tk);
+  return{rho:rho,mu:mu,nu:mu/rho,sigma:NaN,pv:NaN,c:Math.sqrt(1.4*287*Tk)};
+}
+
+/* ================= 1 · UNIDADES ================= */
+var UNI={
+ presion:{t:'Presión',base:'Pa',u:[
+  ['Pa',1,''],['kPa',1e3,'SI de trabajo'],['MPa',1e6,'Alta presión'],['bar',1e5,'Industria'],
+  ['atm',101325,''],['psi',6894.757,'Sistema inglés'],['kgf/cm²',98066.5,'Talleres MX'],
+  ['mmHg (torr)',133.322,'Vacío'],['m.c.a.',9806.65,'Bombeo'],['inH₂O',249.089,'HVAC']]},
+ caudal:{t:'Caudal',base:'m³/s',u:[
+  ['m³/s',1,''],['L/s',1e-3,'Uso común'],['L/min',1/60000,'Hidráulica'],['m³/h',1/3600,'Bombas'],
+  ['gpm (US)',6.30902e-5,'Catálogos'],['CFM (ft³/min)',4.71947e-4,'Neumática'],['ft³/s',0.0283168,'']]},
+ velocidad:{t:'Velocidad',base:'m/s',u:[
+  ['m/s',1,''],['km/h',1/3.6,''],['ft/s',0.3048,''],['mi/h',0.44704,''],['nudo',0.514444,'Náutica']]},
+ mu:{t:'Viscosidad dinámica',base:'Pa·s',u:[
+  ['Pa·s',1,''],['cP (centipoise)',1e-3,'Agua ≈ 1'],['poise',0.1,''],['lbf·s/ft²',47.8803,'']]},
+ nu:{t:'Viscosidad cinemática',base:'m²/s',u:[
+  ['m²/s',1,''],['cSt (centistoke)',1e-6,'Agua ≈ 1'],['stoke',1e-4,''],['mm²/s',1e-6,'ISO VG'],['ft²/s',0.092903,'']]},
+ potencia:{t:'Potencia',base:'W',u:[
+  ['W',1,''],['kW',1e3,''],['HP',745.6999,'Motores'],['CV',735.4988,''],['BTU/h',0.293071,'HVAC'],['TR (ton refrig.)',3516.85,'']]},
+ fuerza:{t:'Fuerza',base:'N',u:[['N',1,''],['kN',1e3,''],['kgf',9.80665,'Talleres MX'],['lbf',4.44822,'']]},
+ longitud:{t:'Longitud',base:'m',u:[['m',1,''],['mm',1e-3,''],['cm',1e-2,''],['in',0.0254,'Tubería'],['ft',0.3048,'']]},
+ temp:{t:'Temperatura',base:'K',special:true}
+};
+(function(){
+  var keys=Object.keys(UNI);
+  seg($('uni-seg'),keys.map(function(k){return{v:k,t:UNI[k].t}}),'presion',function(){buildUni();uniCalc()});
+  function buildUni(){
+    var k=segVal($('uni-seg')),d=UNI[k],s=$('uni-unit');
+    if(d.special){s.innerHTML=['°C','K','°F','R'].map(function(u){return'<option>'+u+'</option>'}).join('')}
+    else{s.innerHTML=d.u.map(function(u){return'<option>'+u[0]+'</option>'}).join('')}
+  }
+  function uniCalc(){
+    var k=segVal($('uni-seg')),d=UNI[k],v=num('uni-val'),from=$('uni-unit').value,out=$('uni-out'),rows;
+    if(d.special){
+      var K;
+      if(from==='°C')K=v+273.15; else if(from==='K')K=v; else if(from==='°F')K=(v-32)/1.8+273.15; else K=v/1.8;
+      rows=[['°C',K-273.15,''],['K',K,'Absoluta — usar en gas ideal'],['°F',(K-273.15)*1.8+32,''],['R',K*1.8,'Absoluta inglesa']];
+      out.innerHTML=rows.map(function(r){return'<tr><td>'+r[0]+'</td><td class="num">'+fmt(r[1],6)+'</td><td>'+r[2]+'</td></tr>'}).join('');
+      return;
+    }
+    var f=null;
+    d.u.forEach(function(u){if(u[0]===from)f=u[1]});
+    var si=v*f;
+    out.innerHTML=d.u.map(function(u){
+      var hl=u[0]===from?' style="background:var(--rule-2)"':'';
+      return'<tr'+hl+'><td>'+u[0]+'</td><td class="num">'+fmt(si/u[1],6)+'</td><td>'+u[2]+'</td></tr>';
+    }).join('');
+  }
+  buildUni();
+  $('uni-val').addEventListener('input',uniCalc);
+  $('uni-unit').addEventListener('change',uniCalc);
+  uniCalc();
+})();
+
+/* ================= 2 · PROPIEDADES ================= */
+function propCalc(){
+  var f=segVal($('prop-seg')),T=num('prop-t'),P=num('prop-p')*1000;
+  $('prop-tl').textContent=T+' °C';
+  $('prop-prow').hidden=(f!=='aire');
+  var p=(f==='agua')?water(T):air(T,P);
+  var gam=p.rho*G;
+  hero($('prop-hero'),[
+    {k:'Densidad ρ',v:fmt(p.rho,5),u:'kg/m³'},
+    {k:'Viscosidad μ',v:fmt(p.mu,4),u:'Pa·s'},
+    {k:'Viscosidad ν',v:fmt(p.nu,4),u:'m²/s'}
+  ]);
+  var rows=[
+    ['Peso específico  γ = ρg',fmt(gam,5)+' N/m³'],
+    ['Densidad relativa  SG',fmt(p.rho/1000,4)],
+    ['Volumen específico  v = 1/ρ',fmt(1/p.rho,4)+' m³/kg'],
+    ['Viscosidad dinámica  μ',fmt(p.mu*1000,4)+' cP'],
+    ['Viscosidad cinemática  ν',fmt(p.nu*1e6,4)+' cSt'],
+    ['Velocidad del sonido  c',fmt(p.c,5)+' m/s']
+  ];
+  if(f==='agua'){
+    rows.push(['Tensión superficial  σ',fmt(p.sigma,4)+' N/m']);
+    rows.push(['Presión de vapor  P<sub>v</sub>',fmt(p.pv/1000,4)+' kPa']);
+    rows.push(['Carga de vapor  P<sub>v</sub>/γ',fmt(p.pv/gam,4)+' m']);
+    rows.push(['Altura barométrica  P<sub>atm</sub>/γ',fmt(PATM/gam,4)+' m']);
+    $('prop-note').innerHTML='La viscosidad del agua <b>baja</b> al calentarse (las fuerzas de cohesión se debilitan). A '+T+' °C el agua hierve si la presión absoluta cae a <b>'+fmt(p.pv/1000,3)+' kPa</b> — ese es el umbral de cavitación.';
+  }else{
+    rows.push(['Constante del gas  R',287+' J/(kg·K)']);
+    rows.push(['Ma = 0.3 equivale a',fmt(0.3*p.c,4)+' m/s = '+fmt(0.3*p.c*3.6,4)+' km/h']);
+    $('prop-note').innerHTML='La viscosidad del aire <b>sube</b> al calentarse (más intercambio molecular entre capas) — al revés que en los líquidos. Y aunque μ del aire es 55 veces menor que la del agua, su <b>ν es unas 15 veces mayor</b>, porque es 830 veces menos denso.';
+  }
+  kv($('prop-kv'),rows);
+}
+seg($('prop-seg'),[{v:'agua',t:'Agua'},{v:'aire',t:'Aire'}],'agua',propCalc);
+['prop-t','prop-p'].forEach(function(i){$(i).addEventListener('input',propCalc)});
+propCalc();
+
+/* ================= 3 · HIDROSTÁTICA ================= */
+function hsCalc(){
+  var sg=num('hs-sg'),h=num('hs-h'),p0=num('hs-p0')*1000,pa=num('hs-patm')*1000;
+  var rho=sg*1000,gam=rho*G,Pman=p0+gam*h,Pabs=Pman+pa;
+  kv($('hs-kv'),[
+    ['Peso específico  γ',fmt(gam,5)+' N/m³'],
+    ['Presión manométrica',fmt(Pman/1000,5)+' kPa'],
+    ['Presión absoluta',fmt(Pabs/1000,5)+' kPa'],
+    ['En bar (man.)',fmt(Pman/1e5,4)+' bar'],
+    ['En psi (man.)',fmt(Pman/6894.757,4)+' psi'],
+    ['Columna de este fluido',fmt(Pman/gam,4)+' m'],
+    ['Columna de agua equivalente',fmt(Pman/9806.65,4)+' m.c.a.'],
+    ['Columna de mercurio equiv.',fmt(Pman/(13560*G),4)+' m Hg']
+  ]);
+}
+['hs-sg','hs-h','hs-p0','hs-patm'].forEach(function(i){$(i).addEventListener('input',hsCalc)});
+hsCalc();
+
+function cgCalc(){
+  var shape=segVal($('cg-seg')),th=num('cg-th'),hc=num('cg-hc'),sg=num('cg-sg');
+  $('cg-tl').textContent=th+'°';
+  $('cg-rect').hidden=(shape!=='rect');
+  $('cg-circ').hidden=(shape==='rect');
+  var A,I,dim;
+  if(shape==='rect'){var b=num('cg-b'),a=num('cg-a');A=b*a;I=b*a*a*a/12;dim=b+' × '+a+' m'}
+  else{var D=num('cg-d');A=Math.PI*D*D/4;I=Math.PI*Math.pow(D/2,4)/4;dim='Ø '+D+' m'}
+  var rho=sg*1000,gam=rho*G,s=Math.sin(th*Math.PI/180);
+  var yc=hc/s, F=gam*hc*A, ycp=yc+I/(yc*A), hcp=ycp*s;
+  kv($('cg-kv'),[
+    ['Área  A',fmt(A,5)+' m²'],
+    ['Momento de inercia  I<sub>xx,C</sub>',fmt(I,5)+' m⁴'],
+    ['Distancia sobre el plano  y<sub>C</sub>',fmt(yc,5)+' m'],
+    ['<b>Fuerza resultante  F<sub>R</sub> = γh<sub>C</sub>A</b>','<b>'+fmt(F/1000,5)+' kN</b>'],
+    ['Equivalente en masa',fmt(F/G/1000,4)+' toneladas'],
+    ['Centro de presión  y<sub>CP</sub>',fmt(ycp,5)+' m'],
+    ['Profundidad del CP  h<sub>CP</sub>',fmt(hcp,5)+' m'],
+    ['Corrección  y<sub>CP</sub> − y<sub>C</sub>',fmt(ycp-yc,3)+' m']
+  ]);
+  $('cg-note').innerHTML='La compuerta ('+dim+') recibe <b>'+fmt(F/1000,4)+' kN</b>. El centro de presión queda <b>'+fmt((ycp-yc)*100,3)+' cm</b> por debajo del centroide, medidos sobre el plano — y <b>siempre</b> queda por debajo. Entre más profunda la compuerta, más pequeña es esa corrección, porque la presión se vuelve casi uniforme sobre la placa.';
+}
+seg($('cg-seg'),[{v:'rect',t:'Rectangular'},{v:'circ',t:'Circular'}],'rect',cgCalc);
+['cg-b','cg-a','cg-d','cg-hc','cg-th','cg-sg'].forEach(function(i){$(i).addEventListener('input',cgCalc)});
+cgCalc();
+
+/* ================= 4 · BERNOULLI ================= */
+function tqCalc(){
+  var h=num('tq-h'),d=num('tq-d')/1000,cd=num('tq-cd');
+  var V=Math.sqrt(2*G*h),A=Math.PI*d*d/4,Q=cd*A*V;
+  kv($('tq-kv'),[
+    ['Velocidad ideal  V = √(2gh)',fmt(V,5)+' m/s'],
+    ['Área del orificio',fmt(A,4)+' m²'],
+    ['<b>Caudal real  Q = C<sub>d</sub>A√(2gh)</b>','<b>'+fmt(Q*1000,5)+' L/s</b>'],
+    ['En m³/h',fmt(Q*3600,4)+' m³/h'],
+    ['Velocidad real del chorro',fmt(cd*V,4)+' m/s']
+  ]);
+}
+['tq-h','tq-d','tq-cd'].forEach(function(i){$(i).addEventListener('input',tqCalc)});
+tqCalc();
+
+function ptCalc(){
+  var dp=num('pt-dp'),rho=num('pt-rho');
+  var V=Math.sqrt(2*Math.abs(dp)/rho);
+  kv($('pt-kv'),[
+    ['<b>Velocidad  V = √(2ΔP/ρ)</b>','<b>'+fmt(V,5)+' m/s</b>'],
+    ['En km/h',fmt(V*3.6,4)+' km/h'],
+    ['ΔP equivalente en mm de agua',fmt(dp/9.80665,4)+' mm H₂O'],
+    ['Presión dinámica ½ρV²',fmt(0.5*rho*V*V,4)+' Pa']
+  ]);
+}
+['pt-dp','pt-rho'].forEach(function(i){$(i).addEventListener('input',ptCalc)});
+ptCalc();
+
+function vtCalc(){
+  var mode=segVal($('vt-seg'));
+  $('vt-rowdp').hidden=(mode!=='dp'); $('vt-rowman').hidden=(mode==='dp');
+  var d1=num('vt-d1')/1000,d2=num('vt-d2')/1000,rho=num('vt-rho'),cd=num('vt-cd'),dp;
+  if(mode==='dp')dp=num('vt-dp')*1000;
+  else dp=(num('vt-rhom')-rho)*G*(num('vt-h')/100);
+  var beta=d2/d1,A1=Math.PI*d1*d1/4,A2=Math.PI*d2*d2/4;
+  var Q=cd*A2*Math.sqrt(2*Math.abs(dp)/(rho*(1-Math.pow(beta,4))));
+  kv($('vt-kv'),[
+    ['Relación de diámetros  β',fmt(beta,4)],
+    ['Caída de presión  ΔP',fmt(dp/1000,5)+' kPa'],
+    ['<b>Caudal  Q</b>','<b>'+fmt(Q*1000,5)+' L/s</b>'],
+    ['En m³/h',fmt(Q*3600,4)+' m³/h'],
+    ['Velocidad en la tubería  V₁',fmt(Q/A1,4)+' m/s'],
+    ['Velocidad en la garganta  V₂',fmt(Q/A2,4)+' m/s'],
+    ['Relación V₂/V₁ = (D₁/D₂)²',fmt(Math.pow(1/beta,2),4)]
+  ]);
+}
+seg($('vt-seg'),[{v:'dp',t:'Dar ΔP'},{v:'man',t:'Dar manómetro'}],'dp',vtCalc);
+['vt-d1','vt-d2','vt-rho','vt-cd','vt-dp','vt-h','vt-rhom'].forEach(function(i){$(i).addEventListener('input',vtCalc)});
+vtCalc();
+
+/* ================= 5 · REYNOLDS ================= */
+function reCalc(){
+  var geo=segVal($('re-seg')),mode=segVal($('re-mode'));
+  $('re-rowq').hidden=(mode!=='q'); $('re-rowv').hidden=(mode==='q');
+  var D=num('re-d')/1000,nu=num('re-nu')*1e-6,rho=num('re-rho'),V,Q,A=Math.PI*D*D/4;
+  if(mode==='q'){Q=num('re-q')/1000;V=Q/A}else{V=num('re-v');Q=V*A}
+  var L=(geo==='tubo')?D:num('re-d')/1000;
+  var Re=V*L/nu, r=regimen(Re), crit=(geo==='tubo')?2300:5e5;
+  hero($('re-hero'),[
+    {k:'Reynolds',v:fmt(Re,4)},
+    {k:'Régimen',chip:(geo==='tubo')?r.c:(Re<5e5?'lam':'tur'),v:(geo==='tubo')?r.t:(Re<5e5?'Laminar':'Turbulento')},
+    {k:'Velocidad',v:fmt(V,4),u:'m/s'}
+  ]);
+  var rows=[
+    ['Área de la sección',fmt(A,4)+' m²'],
+    ['Velocidad media  V',fmt(V,5)+' m/s'],
+    ['Caudal  Q',fmt(Q*1000,5)+' L/s'],
+    ['Flujo másico  ṁ = ρQ',fmt(rho*Q,5)+' kg/s'],
+    ['Viscosidad dinámica  μ = ρν',fmt(rho*nu,4)+' Pa·s'],
+    ['Reynolds  Re = VD/ν',fmt(Re,5)],
+    ['Criterio de transición',fmt(crit,3)]
+  ];
+  if(geo==='tubo'){
+    var Le=(Re<2300)?0.05*Re*D:1.359*Math.pow(Re,0.25)*D;
+    rows.push(['Longitud de entrada  L<sub>e</sub>',fmt(Le,4)+' m  ('+fmt(Le/D,3)+' D)']);
+    rows.push(['Factor de fricción (tubo liso)',fmt(colebrook(Re,0),4)]);
+    rows.push(['α (energía cinética)',Re<2300?'2.0':'≈ 1.05']);
+    rows.push(['V<sub>max</sub>/V<sub>prom</sub>',Re<2300?'2.0':'≈ 1.2']);
+    $('re-note').innerHTML='Con '+fmt(Re,4)+' el flujo es <b>'+r.t.toLowerCase()+'</b>. Para que fuera laminar harían falta '+
+      'V &lt; '+fmt(2300*nu/D,3)+' m/s (Q &lt; '+fmt(2300*nu/D*A*1000,3)+' L/s). Necesitas '+fmt(Le/D,2)+' diámetros de tubo recto '+
+      'antes de instalar cualquier medidor de flujo.';
+  }else{
+    var xcr=5e5*nu/V;
+    rows.push(['Transición en  x<sub>cr</sub>',fmt(xcr,4)+' m']);
+    rows.push(['δ laminar en x = L',fmt(4.91*L/Math.sqrt(Re),4)+' m']);
+    rows.push(['δ turbulenta en x = L',fmt(0.38*L/Math.pow(Re,0.2),4)+' m']);
+    $('re-note').innerHTML='En flujo <b>externo</b> la longitud característica es la distancia desde el borde de ataque, y la transición ocurre en <b>Re<sub>x</sub> ≈ 5 × 10⁵</b>, no en 2300. Usar 2300 aquí es un error clásico de examen.';
+  }
+  kv($('re-kv'),rows);
+}
+seg($('re-seg'),[{v:'tubo',t:'Tubería (D)'},{v:'placa',t:'Placa plana (x)'}],'tubo',reCalc);
+seg($('re-mode'),[{v:'q',t:'Dar Q'},{v:'v',t:'Dar V'}],'q',reCalc);
+['re-d','re-q','re-v','re-nu','re-rho'].forEach(function(i){$(i).addEventListener('input',reCalc)});
+reCalc();
+
+/* ================= 6 · MOODY ================= */
+var MATS=[['Personalizado',null],['PVC / vidrio / cobre (liso)',0.0015],['Acero inoxidable',0.002],
+ ['Acero comercial',0.045],['Acero galvanizado',0.15],['Hierro fundido asfaltado',0.12],
+ ['Hierro fundido nuevo',0.26],['Concreto liso',0.3],['Concreto rugoso',3.0]];
+$('mo-mat').innerHTML=MATS.map(function(m,i){return'<option value="'+i+'">'+m[0]+'</option>'}).join('');
+$('mo-mat').value='3';
+
+function moCalc(fromMat){
+  var Re=Math.pow(10,num('mo-re'));
+  var eod;
+  if(fromMat){
+    var m=MATS[parseInt($('mo-mat').value,10)];
+    if(m[1]!==null){eod=m[1]/num('mo-d'); $('mo-eo').value=Math.log10(Math.max(1e-6,eod))}
+  }
+  eod=Math.pow(10,num('mo-eo'));
+  $('mo-rel').textContent=fmt(Re,3);
+  $('mo-eol').textContent=fmt(eod,3);
+  var f=colebrook(Re,eod), r=regimen(Re);
+  var frough=Math.pow(-2*Math.log10(eod/3.7),-2);
+  var ReFull=eod>0?3500/eod:Infinity;
+  var zona;
+  if(Re<2300)zona='Laminar — f = 64/Re, la rugosidad NO importa';
+  else if(Re<4000)zona='Zona crítica — comportamiento impredecible, evítala en diseño';
+  else if(Re>ReFull)zona='Turbulencia completamente rugosa — f solo depende de ε/D';
+  else zona='Turbulenta de transición — f depende de Re y de ε/D';
+  hero($('mo-hero'),[
+    {k:'Factor de fricción f',v:fmt(f,4)},
+    {k:'Régimen',chip:r.c,v:r.t},
+    {k:'ε/D',v:fmt(eod,3)}
+  ]);
+  var haal=Math.pow(-1.8*Math.log10(Math.pow(eod/3.7,1.11)+6.9/Re),-2);
+  var sj=0.25/Math.pow(Math.log10(eod/3.7+5.74/Math.pow(Re,0.9)),2);
+  kv($('mo-kv'),[
+    ['<b>Colebrook (Newton–Raphson)</b>','<b>'+fmt(f,5)+'</b>'],
+    ['Haaland (explícita)',fmt(haal,5)+'  ('+fmt((haal/f-1)*100,2)+' %)'],
+    ['Swamee–Jain (explícita)',Re>=4000?fmt(sj,5)+'  ('+fmt((sj/f-1)*100,2)+' %)':'—'],
+    ['f en zona rugosa (límite)',fmt(frough,5)],
+    ['Re para zona rugosa',eod>0?'> '+fmt(ReFull,3):'—'],
+    ['Rugosidad absoluta  ε',fmt(eod*num('mo-d'),4)+' mm']
+  ]);
+  $('mo-note').innerHTML='<b>'+zona+'.</b>'+
+    (Re>=4000&&Re<=ReFull?' Si subieras el caudal hasta Re > '+fmt(ReFull,3)+', f se congelaría en '+fmt(frough,4)+' y la pérdida sería exactamente proporcional a V².':'')+
+    (Re<2300?' Cambiar de material no serviría de nada aquí.':'');
+  drawMoody(Re,eod,f);
+}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function niceTicks(max,n){
+  var raw=max/n, mag=Math.pow(10,Math.floor(Math.log10(raw))), norm=raw/mag, step;
+  if(norm<=1)step=1; else if(norm<=2)step=2; else if(norm<=2.5)step=2.5; else if(norm<=5)step=5; else step=10;
+  step*=mag;
+  var t=[]; for(var v=0; v<=max+1e-9; v+=step) t.push(Math.round(v/step)*step);
+  return t;
+}
+function prep(cv){
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var w=cv.clientWidth||820, h=Math.round(w*(cv.getAttribute('height')/cv.getAttribute('width')));
+  cv.width=w*dpr; cv.height=h*dpr; cv.style.height=h+'px';
+  var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0);
+  return{x:x,w:w,h:h};
+}
+function drawMoody(Re0,eod0,f0){
+  var cv=$('mo-cv'); if(cv.offsetParent===null&&cv.clientWidth===0)return;
+  var p=prep(cv),x=p.x,W=p.w,H=p.h;
+  var L=54,R=64,T=14,B=38, pw=W-L-R, ph=H-T-B;
+  var x0=Math.log10(600),x1=8, y0=Math.log10(0.008),y1=Math.log10(0.11);
+  function X(re){return L+(Math.log10(re)-x0)/(x1-x0)*pw}
+  function Y(f){return T+(y1-Math.log10(f))/(y1-y0)*ph}
+  x.clearRect(0,0,W,H);
+  x.fillStyle=css('--panel'); x.fillRect(0,0,W,H);
+  /* rejilla */
+  x.strokeStyle=css('--rule-2'); x.lineWidth=1;
+  for(var d=2;d<=8;d++){for(var m=1;m<10;m++){var re=m*Math.pow(10,d); if(re<600||re>1e8)continue;
+    x.beginPath();x.moveTo(X(re),T);x.lineTo(X(re),T+ph);x.stroke();}}
+  [0.008,0.01,0.02,0.03,0.04,0.05,0.06,0.08,0.1].forEach(function(f){
+    x.beginPath();x.moveTo(L,Y(f));x.lineTo(L+pw,Y(f));x.stroke();});
+  /* banda de transición */
+  x.fillStyle=css('--amber-bg'); x.fillRect(X(2300),T,X(4000)-X(2300),ph);
+  /* curvas ε/D */
+  var eods=[0,1e-6,5e-6,2e-5,1e-4,2e-4,4e-4,8e-4,1.5e-3,3e-3,6e-3,0.012,0.025,0.05];
+  x.lineWidth=1; x.strokeStyle=css('--ink-3'); x.globalAlpha=.55;
+  eods.forEach(function(e){
+    x.beginPath();
+    for(var i=0;i<=200;i++){
+      var re=Math.pow(10,Math.log10(4000)+(8-Math.log10(4000))*i/200);
+      var f=colebrook(re,e);
+      if(i===0)x.moveTo(X(re),Y(f)); else x.lineTo(X(re),Y(f));
+    }
+    x.stroke();
+    var fe=colebrook(1e8,e);
+    if(e>0){x.globalAlpha=.85;x.fillStyle=css('--ink-3');x.font='10px '+css('--mono');x.textAlign='left';
+      x.fillText(fmt(e,2),L+pw+5,Y(fe)+3);x.globalAlpha=.55;}
+  });
+  x.globalAlpha=1;
+  /* laminar */
+  x.strokeStyle=css('--teal'); x.lineWidth=2;
+  x.beginPath();
+  for(var i=0;i<=60;i++){var re=600+(2300-600)*i/60; if(i===0)x.moveTo(X(re),Y(64/re));else x.lineTo(X(re),Y(64/re));}
+  x.stroke();
+  /* curva del usuario */
+  x.strokeStyle=css('--vermil'); x.lineWidth=2.4;
+  x.beginPath();
+  for(var i=0;i<=240;i++){
+    var re=Math.pow(10,Math.log10(4000)+(8-Math.log10(4000))*i/240);
+    var f=colebrook(re,eod0);
+    if(i===0)x.moveTo(X(re),Y(f)); else x.lineTo(X(re),Y(f));
+  }
+  x.stroke();
+  /* marcador */
+  var mx=X(Math.max(600,Math.min(1e8,Re0))),my=Y(Math.max(0.008,Math.min(0.11,f0)));
+  x.strokeStyle=css('--vermil'); x.lineWidth=1; x.setLineDash([3,3]);
+  x.beginPath();x.moveTo(L,my);x.lineTo(mx,my);x.moveTo(mx,T+ph);x.lineTo(mx,my);x.stroke();
+  x.setLineDash([]);
+  x.fillStyle=css('--vermil'); x.beginPath();x.arc(mx,my,5,0,7);x.fill();
+  x.strokeStyle=css('--panel');x.lineWidth=2;x.beginPath();x.arc(mx,my,5,0,7);x.stroke();
+  /* ejes */
+  x.strokeStyle=css('--rule');x.lineWidth=1;x.strokeRect(L,T,pw,ph);
+  x.fillStyle=css('--ink-3');x.font='10.5px '+css('--mono');x.textAlign='center';
+  for(var d=3;d<=8;d++){x.fillText('10'+sup(d),X(Math.pow(10,d)),T+ph+16);}
+  x.fillText('Re',L+pw/2,T+ph+33);
+  x.textAlign='right';
+  [0.01,0.02,0.03,0.05,0.08,0.1].forEach(function(f){x.fillText(String(f),L-6,Y(f)+3);});
+  x.save();x.translate(13,T+ph/2);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText('f',0,0);x.restore();
+}
+['mo-re','mo-eo'].forEach(function(i){$(i).addEventListener('input',function(){$('mo-mat').value='0';moCalc(false)})});
+$('mo-mat').addEventListener('change',function(){moCalc(true)});
+$('mo-d').addEventListener('input',function(){moCalc(true)});
+moCalc(true);
+
+/* ================= 7 · TUBERÍAS ================= */
+function tuCalc(){
+  var mode=segVal($('tu-seg'));
+  $('tu-rowd').hidden=(mode==='D'); $('tu-rowq').hidden=(mode==='Q'); $('tu-rowh').hidden=(mode==='hL');
+  var L=num('tu-l'),eps=num('tu-eps')/1000,K=num('tu-k'),nu=num('tu-nu')*1e-6,rho=num('tu-rho');
+  var dz=num('tu-dz'),eta=num('tu-eta');
+  var D,Q,hL,V,Re,f,steps=[];
+  if(mode==='hL'){ /* Tipo 1: dados Q y D → hL */
+    D=num('tu-d')/1000; Q=num('tu-q')/1000;
+    V=Q/(Math.PI*D*D/4); Re=V*D/nu; f=colebrook(Re,eps/D);
+    hL=(f*L/D+K)*V*V/(2*G);
+    steps=['TIPO 1 — directo','1  A = πD²/4 = '+fmt(Math.PI*D*D/4,4)+' m²',
+      '2  V = Q/A = '+fmt(V,4)+' m/s','3  Re = VD/ν = '+fmt(Re,4),
+      '4  ε/D = '+fmt(eps/D,3)+'  →  f = '+fmt(f,4)+'  (Colebrook)',
+      '5  hL = [f·L/D + ΣK]·V²/2g = '+fmt(hL,4)+' m'];
+  } else if(mode==='Q'){ /* Tipo 2: dados hL y D → Q */
+    D=num('tu-d')/1000; hL=num('tu-h');
+    f=0.02; var it=[];
+    for(var i=0;i<40;i++){
+      V=Math.sqrt(2*G*hL/(f*L/D+K)); Re=V*D/nu;
+      var fn=colebrook(Re,eps/D);
+      if(i<3)it.push('   iter '+(i+1)+':  f = '+fmt(f,4)+'  →  V = '+fmt(V,4)+' m/s,  Re = '+fmt(Re,4)+'  →  f = '+fmt(fn,4));
+      if(Math.abs(fn-f)<1e-10){f=fn;break} f=fn;
+    }
+    V=Math.sqrt(2*G*hL/(f*L/D+K)); Re=V*D/nu; Q=V*Math.PI*D*D/4;
+    steps=['TIPO 2 — iterativo (f depende de V, que es la incógnita)','1  Suponer f = 0.02'].concat(it,
+      ['   … converge en f = '+fmt(f,5),'2  V = √(2g·hL/[f·L/D+ΣK]) = '+fmt(V,4)+' m/s','3  Q = VA = '+fmt(Q*1000,4)+' L/s']);
+  } else { /* Tipo 3: dados Q y hL → D */
+    Q=num('tu-q')/1000; hL=num('tu-h');
+    D=0.66*Math.pow(Math.pow(eps,1.25)*Math.pow(L*Q*Q/(G*hL),4.75)+nu*Math.pow(Q,9.4)*Math.pow(L/(G*hL),5.2),0.04);
+    for(var j=0;j<60;j++){
+      V=Q/(Math.PI*D*D/4); Re=V*D/nu; f=colebrook(Re,eps/D);
+      var hcalc=(f*L/D+K)*V*V/(2*G);
+      D=D*Math.pow(hcalc/hL,0.2);
+    }
+    V=Q/(Math.PI*D*D/4); Re=V*D/nu; f=colebrook(Re,eps/D); hL=(f*L/D+K)*V*V/(2*G);
+    steps=['TIPO 3 — iterativo / Swamee–Jain','1  Estimar D con la fórmula explícita de Swamee–Jain',
+      '2  Verificar hL y ajustar D hasta cerrar','   D = '+fmt(D*1000,4)+' mm  →  V = '+fmt(V,4)+' m/s,  Re = '+fmt(Re,4)+',  f = '+fmt(f,4),
+      '3  ⚠ Redondear al DIÁMETRO COMERCIAL inmediato superior','   y volver a verificar hL con ese diámetro real.'];
+  }
+  var hmaj=f*L/D*V*V/(2*G), hmin=K*V*V/(2*G);
+  var dP=rho*G*hL, hb=dz+hL, Pw=rho*G*Q*hb, Pe=Pw/Math.max(1e-9,eta);
+  var r=regimen(Re);
+  hero($('tu-hero'),[
+    {k:'Pérdida h<sub>L</sub>',v:fmt(hL,4),u:'m'},
+    {k:'Caudal',v:fmt(Q*1000,4),u:'L/s'},
+    {k:'Diámetro',v:fmt(D*1000,4),u:'mm'},
+    {k:'Régimen',chip:r.c,v:r.t}
+  ]);
+  kv($('tu-kv'),[
+    ['Velocidad  V',fmt(V,5)+' m/s'],
+    ['Reynolds  Re',fmt(Re,5)],
+    ['Rugosidad relativa  ε/D',fmt(eps/D,3)],
+    ['Factor de fricción  f',fmt(f,5)],
+    ['Pérdidas mayores (fricción)',fmt(hmaj,4)+' m  ('+fmt(100*hmaj/hL,3)+' %)'],
+    ['Pérdidas menores (accesorios)',fmt(hmin,4)+' m  ('+fmt(100*hmin/hL,3)+' %)'],
+    ['<b>Pérdida total  h<sub>L</sub></b>','<b>'+fmt(hL,5)+' m</b>'],
+    ['Caída de presión  ΔP',fmt(dP/1000,5)+' kPa  ('+fmt(dP/6894.757,3)+' psi)'],
+    ['Longitud equivalente de ΣK',fmt(K*D/f,4)+' m de tubo recto'],
+    ['Carga de la bomba  h<sub>b</sub> = Δz + h<sub>L</sub>',fmt(hb,5)+' m'],
+    ['Potencia hidráulica',fmt(Pw/1000,4)+' kW'],
+    ['<b>Potencia eléctrica  (η = '+fmt(eta,3)+')</b>','<b>'+fmt(Pe/1000,4)+' kW = '+fmt(Pe/745.7,3)+' HP</b>'],
+    ['Costo anual (12 h/día, $3/kWh)','$'+fmt(Pe/1000*12*365*3,5)+' MXN']
+  ]);
+  var vok=(V>=0.5&&V<=3.5);
+  $('tu-note').className='note '+(vok?'good':'warn');
+  $('tu-note').innerHTML=vok
+    ? '<b>Velocidad de '+fmt(V,3)+' m/s: dentro del rango recomendado</b> (1–3 m/s para agua). Buen punto de partida de diseño.'
+    : (V>3.5?'<b>⚠ Velocidad de '+fmt(V,3)+' m/s: demasiado alta.</b> Arriba de 3 m/s aparecen ruido, erosión y riesgo de golpe de ariete. Sube el diámetro.'
+            :'<b>⚠ Velocidad de '+fmt(V,3)+' m/s: muy baja.</b> La tubería está sobredimensionada (cara) y puede sedimentar. Baja el diámetro.');
+  $('tu-steps').textContent=steps.join('\n');
+}
+seg($('tu-seg'),[{v:'hL',t:'Tipo 1 · hallar hL'},{v:'Q',t:'Tipo 2 · hallar Q'},{v:'D',t:'Tipo 3 · hallar D'}],'hL',tuCalc);
+['tu-l','tu-d','tu-q','tu-h','tu-eps','tu-k','tu-nu','tu-rho','tu-dz','tu-eta'].forEach(function(i){$(i).addEventListener('input',tuCalc)});
+tuCalc();
+
+/* ================= 8 · BOMBAS ================= */
+function boCalc(){
+  var H0=num('bo-h0'),b=num('bo-b'),s=num('bo-s'),eta=num('bo-eta');
+  var Hest=num('bo-hest'),K=num('bo-k');
+  $('bo-sl').textContent=Math.round(s*100)+' %';
+  var num_=H0*s*s-Hest, Q=num_>0?Math.sqrt(num_/(b+K)):0;
+  var H=Hest+K*Q*Q, rho=998, Pw=rho*G*Q*H, Pe=Pw/Math.max(1e-9,eta);
+  /* referencia a 100 % */
+  var Q1=Math.sqrt(Math.max(0,H0-Hest)/(b+K)), H1=Hest+K*Q1*Q1, Pe1=rho*G*Q1*H1/Math.max(1e-9,eta);
+  /* estrangulando para el mismo Q */
+  var Hthr=Math.max(0,H0-b*Q*Q), Pthr=rho*G*Q*Hthr/Math.max(1e-9,eta);
+  /* NPSH */
+  var T=num('bo-t'),w=water(T),gam=w.rho*G;
+  var npsha=num('bo-patm')*1000/gam+num('bo-zs')-num('bo-hls')-w.pv/gam;
+  var npshr=num('bo-npshr')*s*s, marg=npsha-npshr;
+  hero($('bo-hero'),[
+    {k:'Caudal de operación',v:fmt(Q*1000,4),u:'L/s'},
+    {k:'Carga',v:fmt(H,4),u:'m'},
+    {k:'Potencia al eje',v:fmt(Pe/1000,4),u:'kW'},
+    {k:'NPSH',chip:marg>0.5?'ok':'bad',v:marg>0.5?'Sin cavitación':'¡Cavita!'}
+  ]);
+  kv($('bo-kv'),[
+    ['Punto de operación  Q',fmt(Q*1000,5)+' L/s  ('+fmt(Q*3600,4)+' m³/h)'],
+    ['Punto de operación  H',fmt(H,5)+' m'],
+    ['Potencia hidráulica',fmt(Pw/1000,4)+' kW'],
+    ['Potencia al eje  (η = '+fmt(eta,3)+')',fmt(Pe/1000,4)+' kW = '+fmt(Pe/745.7,3)+' HP'],
+    ['— — —','— — —'],
+    ['A 100 % de velocidad',fmt(Q1*1000,4)+' L/s @ '+fmt(H1,4)+' m,  '+fmt(Pe1/1000,3)+' kW'],
+    ['Mismo Q pero ESTRANGULANDO',fmt(Hthr,4)+' m,  '+fmt(Pthr/1000,3)+' kW'],
+    ['<b>Ahorro del VFD vs estrangular</b>','<b>'+fmt((Pthr-Pe)/1000,3)+' kW  ('+fmt(100*(Pthr-Pe)/Math.max(1e-9,Pthr),3)+' %)</b>'],
+    ['— — —','— — —'],
+    ['P<sub>atm</sub>/γ',fmt(num('bo-patm')*1000/gam,4)+' m'],
+    ['P<sub>v</sub>/γ  a '+T+' °C',fmt(w.pv/gam,4)+' m'],
+    ['<b>NPSH disponible</b>','<b>'+fmt(npsha,4)+' m</b>'],
+    ['NPSH requerido (corregido por s²)',fmt(npshr,4)+' m'],
+    ['Margen',fmt(marg,3)+' m']
+  ]);
+  $('bo-note').className='note '+(marg>0.5?'good':'warn');
+  $('bo-note').innerHTML=(marg>0.5
+    ? '<b>NPSH disponible ('+fmt(npsha,3)+' m) &gt; requerido ('+fmt(npshr,3)+' m).</b> Margen de '+fmt(marg,3)+' m. '
+    : '<b>⚠ NPSH insuficiente: la bomba CAVITARÁ.</b> Necesitas '+fmt(npshr+0.5-npsha,3)+' m más. ')+
+    'Para ganar NPSH: baja la bomba (sube z<sub>s</sub>), acorta y engrosa la succión, enfría el líquido o reduce el caudal. '+
+    'Recuerda que en CDMX P<sub>atm</sub> = 77.5 kPa, no 101.3 — cambia el resultado por completo.';
+  drawPump(H0,b,s,Hest,K,Q,H,Q1,H1);
+}
+function drawPump(H0,b,s,Hest,K,Qop,Hop,Q1,H1){
+  var cv=$('bo-cv'); if(cv.clientWidth===0)return;
+  var p=prep(cv),x=p.x,W=p.w,Hh=p.h;
+  var L=64,R=18,T=14,B=40, pw=W-L-R, ph=Hh-T-B;
+  var Qmax=Math.max(0.01,Math.sqrt(H0/b)*1.05), Hmax=Math.max(H0,Hest)*1.08;
+  function X(q){return L+q/Qmax*pw}
+  function Y(h){return T+ph-h/Hmax*ph}
+  x.clearRect(0,0,W,Hh); x.fillStyle=css('--panel'); x.fillRect(0,0,W,Hh);
+  x.strokeStyle=css('--rule-2'); x.lineWidth=1;
+  niceTicks(Hmax,5).forEach(function(h){ if(h>Hmax)return;
+    x.beginPath();x.moveTo(L,Y(h));x.lineTo(L+pw,Y(h));x.stroke(); });
+  niceTicks(Qmax*1000,5).forEach(function(q){ if(q/1000>Qmax)return;
+    x.beginPath();x.moveTo(X(q/1000),T);x.lineTo(X(q/1000),T+ph);x.stroke(); });
+  function curve(fn,color,wid,dash){
+    x.strokeStyle=color;x.lineWidth=wid;x.setLineDash(dash||[]);x.beginPath();
+    for(var i=0;i<=160;i++){var q=Qmax*i/160,h=fn(q); if(h<0){break}
+      if(i===0)x.moveTo(X(q),Y(h)); else x.lineTo(X(q),Y(h));}
+    x.stroke();x.setLineDash([]);
+  }
+  curve(function(q){return H0-b*q*q},css('--azure'),1.6,[5,4]);
+  curve(function(q){return H0*s*s-b*q*q},css('--vermil'),2.4);
+  curve(function(q){return Hest+K*q*q},css('--teal'),2.2);
+  /* marcador */
+  x.strokeStyle=css('--ink-3');x.lineWidth=1;x.setLineDash([3,3]);
+  x.beginPath();x.moveTo(L,Y(Hop));x.lineTo(X(Qop),Y(Hop));x.moveTo(X(Qop),T+ph);x.lineTo(X(Qop),Y(Hop));x.stroke();
+  x.setLineDash([]);
+  x.fillStyle=css('--ink');x.beginPath();x.arc(X(Qop),Y(Hop),5.5,0,7);x.fill();
+  x.strokeStyle=css('--panel');x.lineWidth=2;x.beginPath();x.arc(X(Qop),Y(Hop),5.5,0,7);x.stroke();
+  if(s<0.999){x.fillStyle=css('--azure');x.globalAlpha=.5;x.beginPath();x.arc(X(Q1),Y(H1),4,0,7);x.fill();x.globalAlpha=1;}
+  /* ejes */
+  x.strokeStyle=css('--rule');x.lineWidth=1;x.strokeRect(L,T,pw,ph);
+  x.fillStyle=css('--ink-3');x.font='10.5px '+css('--mono');x.textAlign='center';
+  niceTicks(Qmax*1000,5).forEach(function(q){ if(q/1000>Qmax)return;
+    x.fillText(String(+q.toFixed(3)),X(q/1000),T+ph+16); });
+  x.fillText('Q  [L/s]',L+pw/2,T+ph+34);
+  x.textAlign='right';
+  niceTicks(Hmax,5).forEach(function(h){ if(h>Hmax)return;
+    x.fillText(String(+h.toFixed(2)),L-8,Y(h)+3); });
+  x.save();x.translate(15,T+ph/2);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText('H  [m]',0,0);x.restore();
+}
+['bo-h0','bo-b','bo-s','bo-eta','bo-hest','bo-k','bo-patm','bo-zs','bo-hls','bo-t','bo-npshr']
+  .forEach(function(i){$(i).addEventListener('input',boCalc)});
+boCalc();
+
+/* ================= 9 · FLUJO EXTERNO ================= */
+function exCalc(){
+  var cd=num('ex-cd'),A=num('ex-a'),rho=num('ex-rho'),V=num('ex-v')/3.6;
+  var q=0.5*rho*V*V, F=cd*q*A, P=F*V;
+  kv($('ex-kv'),[
+    ['Presión dinámica  q = ½ρV²',fmt(q,4)+' Pa'],
+    ['<b>Arrastre  F<sub>D</sub> = C<sub>D</sub>qA</b>','<b>'+fmt(F,5)+' N</b>'],
+    ['Equivalente en masa',fmt(F/G,4)+' kgf'],
+    ['<b>Potencia  Ẇ = F<sub>D</sub>V</b>','<b>'+fmt(P/1000,4)+' kW = '+fmt(P/745.7,3)+' HP</b>'],
+    ['A +20 % de velocidad, la potencia sube','×'+fmt(Math.pow(1.2,3),3)+'  → '+fmt(P*1.728/1000,4)+' kW'],
+    ['A +40 % de velocidad',' ×'+fmt(Math.pow(1.4,3),3)+'  → '+fmt(P*Math.pow(1.4,3)/1000,4)+' kW']
+  ]);
+}
+['ex-cd','ex-a','ex-rho','ex-v'].forEach(function(i){$(i).addEventListener('input',exCalc)});
+exCalc();
+
+function vt2Calc(){
+  var D=num('vt2-d')/1000,rs=num('vt2-rs'),rf=num('vt2-rf'),mu=num('vt2-mu');
+  var Vst=G*D*D*(rs-rf)/(18*mu), Rest=rf*Vst*D/mu;
+  /* general: iterar con CD(Re) */
+  var V=Vst,Re,Cd;
+  for(var i=0;i<200;i++){
+    Re=rf*V*D/mu;
+    if(Re<1)Cd=24/Re; else if(Re<1000)Cd=24/Re*(1+0.15*Math.pow(Re,0.687)); else if(Re<2e5)Cd=0.44; else Cd=0.2;
+    var Vn=Math.sqrt(Math.abs(4*G*D*(rs-rf)/(3*Cd*rf)));
+    V=V+0.3*(Vn-V);
+  }
+  Re=rf*V*D/mu;
+  kv($('vt2-kv'),[
+    ['V<sub>t</sub> por ley de Stokes',fmt(Vst,5)+' m/s'],
+    ['Re con esa velocidad',fmt(Rest,4)],
+    ['¿Stokes válido? (Re &lt; 1)',Rest<1?'✓ sí':'✗ no — usa el valor general'],
+    ['<b>V<sub>t</sub> general (iterado)</b>','<b>'+fmt(V,5)+' m/s</b>'],
+    ['Re final',fmt(Re,4)],
+    ['C<sub>D</sub> usado',fmt(Cd,4)],
+    ['Tiempo para caer 1 m',fmt(1/V,4)+' s']
+  ]);
+}
+['vt2-d','vt2-rs','vt2-rf','vt2-mu'].forEach(function(i){$(i).addEventListener('input',vt2Calc)});
+vt2Calc();
+
+function blCalc(){
+  var V=num('bl-v'),L=num('bl-l'),b=num('bl-b'),nu=num('bl-nu')*1e-6,rho=num('bl-rho');
+  var faces=parseFloat($('bl-faces').value);
+  var ReL=V*L/nu, xcr=5e5*nu/V;
+  var dlam=4.91*L/Math.sqrt(ReL), dtur=0.38*L/Math.pow(ReL,0.2);
+  var CDlam=1.328/Math.sqrt(ReL), CDtur=0.074/Math.pow(ReL,0.2), CDmix=CDtur-1742/ReL;
+  var CD=(ReL<5e5)?CDlam:CDmix, A=faces*L*b, F=CD*0.5*rho*V*V*A;
+  kv($('bl-kv'),[
+    ['Reynolds en el borde de salida  Re<sub>L</sub>',fmt(ReL,5)],
+    ['Transición en  x<sub>cr</sub>',fmt(xcr,4)+' m  ('+fmt(100*Math.min(1,xcr/L),3)+' % de la placa)'],
+    ['δ si fuera laminar en toda la placa',fmt(dlam*1000,4)+' mm'],
+    ['δ turbulenta en x = L',fmt(dtur*1000,4)+' mm'],
+    ['C<sub>D</sub> laminar (Blasius)',fmt(CDlam,4)],
+    ['C<sub>D</sub> turbulento',fmt(CDtur,4)],
+    ['C<sub>D</sub> con transición',fmt(CDmix,4)],
+    ['<b>C<sub>D</sub> aplicable</b>','<b>'+fmt(CD,4)+'</b>'],
+    ['Área mojada',fmt(A,4)+' m²'],
+    ['<b>Arrastre de fricción  F<sub>D</sub></b>','<b>'+fmt(F,5)+' N</b>'],
+    ['Esfuerzo cortante promedio',fmt(F/A,4)+' Pa']
+  ]);
+  $('bl-note').innerHTML=(ReL<5e5
+    ?'La capa límite es <b>laminar en toda la placa</b> (Re<sub>L</sub> &lt; 5 × 10⁵).'
+    :'La capa se vuelve <b>turbulenta a partir de '+fmt(xcr,3)+' m</b>. La capa turbulenta es unas '+fmt(dtur/dlam,2)+' veces más gruesa, pero se despega mucho más tarde: por eso los hoyuelos de la pelota de golf REDUCEN el arrastre total en cuerpos romos.');
+}
+['bl-v','bl-l','bl-b','bl-nu','bl-rho','bl-faces'].forEach(function(i){$(i).addEventListener('input',blCalc)});
+$('bl-faces').addEventListener('change',blCalc);
+blCalc();
+
+/* ================= 10 · ADIMENSIONALES ================= */
+function adCalc(){
+  var V=num('ad-v'),L=num('ad-l'),rho=num('ad-rho'),mu=num('ad-mu'),sig=num('ad-sig'),c=num('ad-c');
+  var Re=rho*V*L/mu, Fr=V/Math.sqrt(G*L), We=rho*V*V*L/sig, Ma=V/c, q=0.5*rho*V*V;
+  kv($('ad-kv'),[
+    ['Reynolds  Re = ρVL/μ',fmt(Re,5)+'  <span style="color:var(--ink-3)">inercia/viscosa</span>'],
+    ['Froude  Fr = V/√(gL)',fmt(Fr,4)+'  <span style="color:var(--ink-3)">'+(Fr<1?'subcrítico':'supercrítico')+'</span>'],
+    ['Weber  We = ρV²L/σ',fmt(We,4)+'  <span style="color:var(--ink-3)">inercia/tensión sup.</span>'],
+    ['Mach  Ma = V/c',fmt(Ma,4)+'  <span style="color:var(--ink-3)">'+(Ma<0.3?'incompresible':'compresible')+'</span>'],
+    ['Presión dinámica  ½ρV²',fmt(q,4)+' Pa'],
+    ['Viscosidad cinemática  ν',fmt(mu/rho,4)+' m²/s']
+  ]);
+}
+['ad-v','ad-l','ad-rho','ad-mu','ad-sig','ad-c'].forEach(function(i){$(i).addEventListener('input',adCalc)});
+adCalc();
+
+function afCalc(){
+  var Q=num('af-q'),H=num('af-h'),W=num('af-w'),n1=num('af-n1'),n2=num('af-n2');
+  var s=n2/Math.max(1e-9,n1);
+  kv($('af-kv'),[
+    ['Relación de velocidad  s = N₂/N₁',fmt(s,4)],
+    ['Q₂ = Q₁·s',fmt(Q*s,5)+' m³/h  ('+fmt(100*(s-1),3)+' %)'],
+    ['H₂ = H₁·s²',fmt(H*s*s,5)+' m  ('+fmt(100*(s*s-1),3)+' %)'],
+    ['<b>Ẇ₂ = Ẇ₁·s³</b>','<b>'+fmt(W*s*s*s,5)+' kW  ('+fmt(100*(s*s*s-1),3)+' %)</b>'],
+    ['NPSH<sub>r,2</sub> = NPSH<sub>r,1</sub>·s²','×'+fmt(s*s,4)+'  (mejora la succión)'],
+    ['Ahorro de potencia',fmt(W*(1-s*s*s),4)+' kW'],
+    ['Ahorro anual (16 h/día, $3/kWh)','$'+fmt(W*(1-s*s*s)*16*365*3,5)+' MXN']
+  ]);
+}
+['af-q','af-h','af-w','af-n1','af-n2'].forEach(function(i){$(i).addEventListener('input',afCalc)});
+afCalc();
+
+function smCalc(){
+  var crit=segVal($('sm-seg'));
+  var e=1/Math.max(1e-9,num('sm-esc')), Vp=num('sm-vp');
+  var num_=num('sm-num')*1e-6, nup=num('sm-nup')*1e-6, rm=num('sm-rm'), rp=num('sm-rp'), Fm=num('sm-fm');
+  var Vr,label;
+  if(crit==='re'){Vr=(1/e)*(num_/nup); label='Reynolds  (V_m = V_p·(L_p/L_m)(ν_m/ν_p))'}
+  else{Vr=Math.sqrt(e); label='Froude  (V_m = V_p·√(L_m/L_p))'}
+  var Vm=Vp*Vr;
+  var Fr_=(rp/rm)*Math.pow(1/Vr,2)*Math.pow(1/e,2);   /* F_p / F_m */
+  var Qr=Vr*e*e;                                       /* Q_m / Q_p */
+  var VrRe=(1/e)*(num_/nup), VrFr=Math.sqrt(e);
+  kv($('sm-kv'),[
+    ['Criterio',label],
+    ['Escala geométrica  L<sub>m</sub>/L<sub>p</sub>',fmt(e,4)+'  (1 : '+fmt(1/e,3)+')'],
+    ['Relación de velocidad  V<sub>m</sub>/V<sub>p</sub>',fmt(Vr,4)],
+    ['<b>Velocidad del modelo</b>','<b>'+fmt(Vm,5)+' m/s  ('+fmt(Vm*3.6,4)+' km/h)</b>'],
+    ['Relación de caudal  Q<sub>m</sub>/Q<sub>p</sub>',fmt(Qr,4)+'  (1 : '+fmt(1/Qr,4)+')'],
+    ['<b>Fuerza del prototipo</b>','<b>'+fmt(Fm*Fr_,5)+' N  ('+fmt(Fm*Fr_/1000,4)+' kN)</b>'],
+    ['Relación F<sub>p</sub>/F<sub>m</sub>',fmt(Fr_,4)]
+  ]);
+  $('sm-note').innerHTML='Con <b>Reynolds</b> la velocidad del modelo sería '+fmt(Vp*VrRe,3)+' m/s; con <b>Froude</b>, '+fmt(Vp*VrFr,3)+' m/s. '+
+    'Difieren por un factor de '+fmt(VrRe/VrFr,3)+', así que <b>no se pueden cumplir los dos a la vez</b> con el mismo fluido. '+
+    'Elige Froude cuando haya <b>superficie libre</b> (barcos, vertedores, canales) y Reynolds cuando el flujo esté <b>completamente sumergido</b> (túnel de viento, submarinos, tuberías).';
+}
+seg($('sm-seg'),[{v:'fr',t:'Froude (superficie libre)'},{v:'re',t:'Reynolds (sumergido)'}],'fr',smCalc);
+['sm-esc','sm-vp','sm-num','sm-nup','sm-rm','sm-rp','sm-fm'].forEach(function(i){$(i).addEventListener('input',smCalc)});
+smCalc();
+
+/* ================= TABS ================= */
+var TABS=[
+ ['unidades','Unidades'],['propiedades','Propiedades'],['hidrostatica','Hidrostática'],
+ ['bernoulli','Bernoulli'],['reynolds','Reynolds'],['moody','Moody'],['tuberias','Tuberías'],
+ ['bombas','Bombas'],['externo','Flujo externo'],['adimensionales','Semejanza']];
+var tabsEl=$('tabs');
+tabsEl.innerHTML=TABS.map(function(t,i){
+  return '<button class="tab" role="tab" data-p="'+t[0]+'" aria-selected="'+(i===0?'true':'false')+'">'+t[1]+'</button>';
+}).join('');
+tabsEl.addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b)return;
+  [].forEach.call(tabsEl.children,function(c){c.setAttribute('aria-selected',c===b?'true':'false')});
+  TABS.forEach(function(t){$('p-'+t[0]).hidden=(t[0]!==b.dataset.p)});
+  if(b.dataset.p==='moody')moCalc(false);
+  if(b.dataset.p==='bombas')boCalc();
+});
+
+/* ---------- redibujar en cambio de tema / tamaño ---------- */
+function redraw(){moCalc(false);boCalc()}
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener)mq.addEventListener('change',redraw); else if(mq.addListener)mq.addListener(redraw);}
+var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(redraw,120)});
+setTimeout(redraw,60);
+})();
+</script>
+
+</body>
+</html>

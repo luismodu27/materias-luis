@@ -1,0 +1,210 @@
+/* ============================================================
+   Análisis de Fluidos — hoja de estilo de impresión
+   Carta (215.9 × 279.4 mm) · cuerpo Charter · rótulos DejaVu Sans Mono
+   ============================================================ */
+@page { size: Letter; margin: 18mm 22mm 22mm 22mm; }
+
+:root{
+  --ink:#10181C; --ink-2:#3E4C52; --ink-3:#6B7A80;
+  --rule:#C3CDCF; --rule-2:#DEE5E4; --tint:#F1F4F3;
+  --teal:#0D6266; --vermil:#A63419; --amber:#8C4E00; --azure:#1A4E77;
+  --teal-bg:#E7F0EF; --vermil-bg:#F8ECE8; --amber-bg:#F8F0E4; --azure-bg:#EAF0F5;
+  --serif:"Bitstream Charter","Charter","Liberation Serif","DejaVu Serif",serif;
+  --sans:"DejaVu Sans","Liberation Sans",sans-serif;
+  --mono:"DejaVu Sans Mono","Liberation Mono","Unifont",monospace;
+}
+
+*{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--serif);
+  font-size:10.4pt; line-height:1.52; color:var(--ink);
+  orphans:2; widows:2; text-rendering:optimizeLegibility;
+}
+
+/* ---------------- estructura ---------------- */
+section.chapter{ break-before:page; }
+section.chapter:first-of-type{ break-before:auto; }
+
+h1,h2,h3,h4,h5{ break-after:avoid; break-inside:avoid; margin:0; text-wrap:balance; }
+
+h1{
+  font-family:var(--serif); font-weight:700;
+  font-size:22pt; line-height:1.18; letter-spacing:-.01em;
+  padding-top:6pt; margin-bottom:14pt;
+  border-top:2.2pt solid var(--ink);
+  padding-top:10pt;
+}
+h2{
+  font-family:var(--serif); font-weight:700; font-size:14pt; line-height:1.25;
+  margin:20pt 0 7pt; padding-bottom:3pt; border-bottom:.6pt solid var(--rule);
+}
+h3{
+  font-family:var(--sans); font-weight:700; font-size:10.6pt; line-height:1.3;
+  margin:14pt 0 5pt; color:var(--ink);
+}
+h4{
+  font-family:var(--sans); font-weight:700; font-size:9.6pt;
+  margin:11pt 0 4pt; color:var(--ink-2);
+}
+h5{ font-family:var(--sans); font-weight:700; font-size:9pt; margin:9pt 0 3pt; color:var(--ink-2); }
+
+p{ margin:0 0 7pt; }
+p.lead{ font-size:11.2pt; color:var(--ink-2); margin-bottom:12pt; }
+p.xref{
+  font-family:var(--sans); font-size:9pt; color:var(--teal);
+  background:var(--teal-bg); border-left:2pt solid var(--teal);
+  padding:5pt 8pt; margin:8pt 0 14pt; break-inside:avoid;
+}
+ul,ol{ margin:0 0 8pt; padding-left:17pt; }
+li{ margin-bottom:2.5pt; }
+li>ul,li>ol{ margin-top:2.5pt; }
+hr{ border:none; border-top:.6pt solid var(--rule-2); margin:14pt 0; }
+a{ color:var(--azure); text-decoration:none; border-bottom:.4pt solid rgba(26,78,119,.35); }
+strong,b{ font-weight:700; }
+sub,sup{ font-size:.72em; line-height:0; }
+
+/* ---------------- código y diagramas ---------------- */
+code{
+  font-family:var(--mono); font-size:.87em;
+  background:rgba(16,24,28,.045); padding:.4pt 1.8pt; border-radius:1pt;
+}
+pre{
+  font-family:var(--mono); margin:8pt 0 10pt;
+  background:var(--tint); border:.5pt solid var(--rule);
+  border-left:2pt solid var(--ink-3);
+  padding:7pt 9pt; border-radius:2pt;
+  white-space:pre; overflow:visible;
+}
+pre code{ background:none; border:none; padding:0; font-size:inherit; }
+pre.c1{ font-size:9.4pt; line-height:1.30; }
+pre.c2{ font-size:8.8pt; line-height:1.30; }
+pre.c3{ font-size:8.1pt; line-height:1.28; }
+pre.c4{ font-size:7.4pt; line-height:1.26; }
+pre.keep{ break-inside:avoid; }
+
+/* ---------------- llamados ---------------- */
+.callout{
+  margin:9pt 0 11pt; padding:7pt 10pt; break-inside:avoid;
+  border-left:2.4pt solid var(--rule); background:var(--tint);
+  font-size:9.9pt;
+}
+.callout p:last-child{ margin-bottom:0; }
+.callout p:first-child{ margin-top:0; }
+.callout.warn { border-left-color:var(--vermil); background:var(--vermil-bg); }
+.callout.star { border-left-color:var(--azure);  background:var(--azure-bg); }
+.callout.link { border-left-color:var(--teal);   background:var(--teal-bg); }
+.callout.tip  { border-left-color:var(--amber);  background:var(--amber-bg); }
+.callout table{ font-size:8.4pt; margin:6pt 0 2pt; }
+.callout pre{ background:#fff; }
+
+/* ---------------- tablas ---------------- */
+table{
+  border-collapse:collapse; width:100%; margin:9pt 0 12pt;
+  font-family:var(--sans); font-size:8.5pt; line-height:1.35;
+  font-variant-numeric:tabular-nums;
+}
+thead{ display:table-header-group; }
+tr{ break-inside:avoid; }
+th,td{
+  padding:3.2pt 5pt; text-align:left; vertical-align:top;
+  border-bottom:.4pt solid var(--rule-2);
+  overflow-wrap:anywhere;
+}
+thead th{
+  font-family:var(--sans); font-size:7.8pt; font-weight:700;
+  letter-spacing:.02em; color:var(--ink-2);
+  border-bottom:.9pt solid var(--ink); vertical-align:bottom;
+}
+thead th code{ background:none; padding:0; font-size:.95em; }
+tbody tr:last-child td{ border-bottom:.6pt solid var(--rule); }
+td code, th code{ font-size:.94em; }
+
+/* ---------------- apéndice ---------------- */
+h2.soltitle{
+  font-family:var(--sans); font-size:11.6pt; font-weight:700;
+  border-bottom:none; border-top:1.2pt solid var(--ink);
+  padding-top:7pt; margin-top:22pt;
+}
+.soldash{ color:var(--ink-3); font-weight:400; }
+
+/* ============================================================
+   PORTADA E ÍNDICE (documento aparte, sin folio)
+   ============================================================ */
+body.front{ font-size:10.4pt; }
+
+.cover{
+  height:238mm; display:flex; flex-direction:column; justify-content:space-between;
+  break-after:page; overflow:hidden;
+  background-image:
+    linear-gradient(rgba(16,24,28,.038) .4pt, transparent .4pt),
+    linear-gradient(90deg, rgba(16,24,28,.038) .4pt, transparent .4pt);
+  background-size:5mm 5mm; background-position:0 0;
+}
+.cover-grid{ display:none; }
+.cover-top{ padding-top:6mm; }
+.cover-rule{ height:3pt; background:var(--ink); margin-bottom:5mm; }
+.cover-eyebrow{
+  font-family:var(--mono); font-size:8.6pt; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:20mm;
+}
+.cover h1{
+  border:none; padding:0; margin:0 0 6mm;
+  font-size:44pt; line-height:1.04; letter-spacing:-.022em; font-weight:700;
+}
+.cover .sub{
+  font-family:var(--sans); font-size:13pt; line-height:1.45; color:var(--ink-2);
+  max-width:145mm; margin-bottom:12mm;
+}
+.cover .tagbar{ display:flex; flex-wrap:wrap; gap:3mm; margin-bottom:14mm; }
+.cover .tag{
+  font-family:var(--mono); font-size:7.8pt; letter-spacing:.1em; text-transform:uppercase;
+  border:.7pt solid var(--rule); padding:2.4pt 5pt; color:var(--ink-2); background:#fff;
+}
+.cover-facts{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:5mm;
+  border-top:.7pt solid var(--rule); border-bottom:.7pt solid var(--rule);
+  padding:5mm 0; margin-bottom:9mm;
+}
+.cover-facts .f .n{
+  font-family:var(--mono); font-size:19pt; font-weight:700; line-height:1;
+  display:block; letter-spacing:-.02em;
+}
+.cover-facts .f .l{
+  font-family:var(--mono); font-size:7.2pt; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-top:2.5mm;
+}
+.cover-bottom{ font-family:var(--sans); font-size:8.4pt; color:var(--ink-3); line-height:1.55; }
+.cover-bottom b{ color:var(--ink-2); }
+.cover-bottom a{ border:none; color:var(--azure); }
+
+/* --- índice --- */
+.toc-head{ border-top:2.2pt solid var(--ink); padding-top:10pt; margin-bottom:4mm; }
+.toc-head h1{ border:none; padding:0; margin:0 0 2mm; font-size:22pt; }
+.toc-head p{ font-family:var(--sans); font-size:9pt; color:var(--ink-3); margin:0; }
+.toc{ column-count:2; column-gap:8mm; column-rule:.4pt solid var(--rule-2); margin-top:5mm; }
+.toc .e{
+  display:flex; align-items:baseline; gap:2.5pt;
+  break-inside:avoid; font-size:8.4pt; line-height:1.36;
+}
+.toc .e.l1{
+  font-family:var(--sans); font-weight:700; font-size:8.7pt;
+  margin:3.2mm 0 1mm; break-after:avoid;
+  border-top:.7pt solid var(--ink); padding-top:1.3mm;
+}
+.toc .e.l1:first-child{ margin-top:0; }
+.toc .e.l2{ font-family:var(--serif); padding-left:4mm; color:var(--ink-2); }
+.toc .t{ flex:0 1 auto; }
+.toc .d{
+  flex:1 1 auto; border-bottom:.4pt dotted var(--rule);
+  margin:0 1.5pt 2.6pt;
+}
+.toc .p{
+  font-family:var(--mono); font-size:8.2pt; font-variant-numeric:tabular-nums;
+  color:var(--ink-2); flex:0 0 auto;
+}
+.toc .e.l1 .p{ color:var(--ink); font-weight:700; }
+
+/* marcador invisible para mapear títulos -> página */
+.pm{ font-size:1pt; color:#fff; letter-spacing:0; font-family:var(--mono); }
